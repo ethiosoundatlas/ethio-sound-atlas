@@ -34,7 +34,7 @@ for (const q of queries) {
       title_candidate: item.snippet.title,
       channel_candidate: item.snippet.channelTitle,
       published_at_candidate: item.snippet.publishedAt,
-      query,
+      query: q,
       url: `https://www.youtube.com/watch?v=${item.id.videoId}`,
       review_status: "needs-human-review"
     });
