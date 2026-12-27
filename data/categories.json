@@ -1,0 +1,64 @@
+{
+  "main_sections": [
+    {
+      "id": "traditional-folk",
+      "label": "Traditional & Folk",
+      "description": "Regional, ethnic, ceremonial, dance, folk and oral traditions."
+    },
+    {
+      "id": "classical-heritage",
+      "label": "Classical & Heritage",
+      "description": "Ethiopian classical and historically rooted traditions, plus clearly identified Western classical works by Ethiopian composers and performers."
+    },
+    {
+      "id": "instrumental",
+      "label": "Instrumentals",
+      "description": "Solo instruments, ensembles, orchestral works and instrumental arrangements."
+    },
+    {
+      "id": "contemporary-popular",
+      "label": "Contemporary & Popular",
+      "description": "Pop, jazz, hip-hop, R&B, reggae, electronic and fusion."
+    },
+    {
+      "id": "religious-spiritual",
+      "label": "Religious & Spiritual",
+      "description": "Orthodox, Protestant/Evangelical, Catholic, Islamic devotional and other documented traditions."
+    },
+    {
+      "id": "historical-archive",
+      "label": "Historical Recordings",
+      "description": "Archival and historically significant recordings with provenance."
+    },
+    {
+      "id": "education",
+      "label": "Music Education",
+      "description": "Instrument demonstrations, terminology, rhythm, scales and lessons."
+    }
+  ],
+  "religious_subcategories": [
+    "Ethiopian Orthodox mezmur and liturgical chant",
+    "Protestant and Evangelical gospel, praise and worship",
+    "Catholic hymns and liturgical music",
+    "Islamic devotional music and nasheeds",
+    "Other documented faith and community traditions"
+  ],
+  "content_types": [
+    "Vocal",
+    "Instrumental",
+    "Choral",
+    "Spoken-word",
+    "Mixed"
+  ],
+  "performance_formats": [
+    "Solo",
+    "Duo",
+    "Ensemble",
+    "Orchestra",
+    "Choir",
+    "Live",
+    "Studio",
+    "Field recording"
+  ],
+  "editorial_rule": "Genre/tradition, content type and performance format are separate dimensions. A recording may have multiple applicable tags."
+}

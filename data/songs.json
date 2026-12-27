@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.0",
+  "last_updated": "2026-12-26",
+  "editorial_note": "Starter catalog structure. Verify every recording, date, artist credit, tradition, instrument and rights status before publication.",
+  "songs": [
+    {
+      "id": "sample-001",
+      "title": "Sample record: replace with verified recording",
+      "artist": "Artist name pending verification",
+      "language": "Amharic",
+      "region_or_culture": "To be verified",
+      "genre": [
+        "Traditional"
+      ],
+      "tradition": "Ethiopian traditional music",
+      "content_type": "Vocal",
+      "performance_format": [
+        "Solo"
+      ],
+      "recording_year": null,
+      "release_year": null,
+      "instruments": [],
+      "instrument_notes": "Add only instruments confirmed for this specific recording; distinguish track credits from general artist associations.",
+      "lyrics_status": "Not supplied",
+      "lyrics_url": null,
+      "youtube_url": null,
+      "source_urls": [],
+      "verification_status": "placeholder",
+      "rights_status": "Review required",
+      "notes": "This is a schema example, not a real song recommendation. Replace before launch."
+    }
+  ]
+}

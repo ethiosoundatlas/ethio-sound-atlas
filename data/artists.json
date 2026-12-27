@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0",
+  "artists": [
+    {
+      "id": "alemu-aga",
+      "name": "Alemu Aga",
+      "languages": [
+        "Amharic"
+      ],
+      "traditions": [
+        "Ethiopian traditional music",
+        "Bägänna"
+      ],
+      "bio": "Ethiopian musician and master performer of the bägänna. Expand this profile with carefully sourced dates, career details and recordings.",
+      "bio_status": "starter profile; source review required",
+      "associated_instruments": [
+        "Bägänna"
+      ],
+      "sources": [
+        "https://musicinafrica.net/node/8894",
+        "https://folkways.si.edu/ethiopia-three-chordophone-traditions/world/music/album/smithsonian"
+      ]
+    },
+    {
+      "id": "alemayehu-fantay",
+      "name": "Alemayehu Fantay",
+      "languages": [],
+      "traditions": [
+        "Azmari tradition"
+      ],
+      "bio": "Traditional musician and teacher associated with the Azmari minstrel tradition. Confirm profile details and instrument associations against primary or reputable sources.",
+      "bio_status": "starter profile; source review required",
+      "associated_instruments": [
+        "Masinqo",
+        "Krar",
+        "Washint"
+      ],
+      "sources": [
+        "https://www.fuego.de/artists/alemayehu-fanta"
+      ]
+    }
+  ]
+}

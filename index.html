@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETHIO SOUND ATLAS | Songs, stories & instruments across Ethiopia</title>
+<meta name="description" content="Explore Ethiopian music, artists, instruments, traditions, classical works, instrumentals and religious music.">
+<style>
+:root{--ink:#17221f;--muted:#63716b;--paper:#f6f5ef;--card:#fff;--line:#e2e5dc;--green:#176b50;--gold:#c18b35}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#102e27;color:white;padding:54px max(6vw,22px) 44px}header .eyebrow{color:#e8c783;letter-spacing:.15em;text-transform:uppercase;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(2.2rem,6vw,4.7rem);line-height:1.02;margin:.4rem 0 1rem;letter-spacing:-.045em}header p{max-width:680px;color:#e3ece6;font-size:1.1rem}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}nav a{color:white;text-decoration:none;border:1px solid #55746a;padding:8px 13px;border-radius:99px;font-size:.9rem}
+main{max-width:1180px;margin:auto;padding:34px 22px 70px}.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.panel,.tile,.filters,.song{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.panel h2,.section-title{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0 36px}.tile{min-height:145px}.tile h3{margin:.2rem 0 .45rem}.tile p,.muted{color:var(--muted);margin:.2rem 0}
+.filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:12px;margin:18px 0}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.song h3{margin:0 0 5px}.platform-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.platform-links a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 9px;text-decoration:none;font-size:.82rem;background:#fbfcf9}.platform-links a:hover{border-color:var(--green);background:#edf4ef}.artist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}.artist-card h3{margin:0 0 6px}.source-links{margin-top:10px;font-size:.86rem}.tag{display:inline-block;background:#edf4ef;color:#205b45;border-radius:99px;padding:3px 9px;font-size:.78rem;margin:5px 4px 0 0}
+a{color:var(--green)}.small{font-size:.88rem;color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);text-align:center}
+@media(max-width:720px){.intro{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">A living archive of Ethiopian sound</div>
+<h1>ETHIO SOUND ATLAS</h1>
+<p>Songs, stories &amp; instruments across Ethiopia. Explore music across languages, regions, generations and traditions.</p>
+<nav>
+<a href="#discover">Discover</a><a href="#catalog">Songs</a><a href="#classical">Classical</a><a href="#instrumentals">Instrumentals</a><a href="#religious">Religious</a><a href="#artists">Artists</a><a href="#instruments">Instruments</a><a href="#history">Music history</a>
+</nav>
+</header>
+<main>
+<section class="intro">
+<div class="panel"><h2>More than a playlist</h2><p>Explore Ethiopian music as a living cultural record: traditional and regional sounds, contemporary releases, classical and heritage works, instrumental compositions, religious music and archival recordings.</p><p class="small">Catalog entries should identify their sources and distinguish confirmed track credits from broader artist or ensemble associations.</p></div>
+<div class="panel"><h2>Editorial promise</h2><p>Accuracy before volume. New discoveries are reviewed before publication. Lyrics and recordings are linked to authorized sources rather than copied without permission.</p></div>
+</section>
+<section id="discover"><h2 class="section-title">Explore the atlas</h2><div class="tiles">
+<div class="tile"><h3>Traditional &amp; Folk</h3><p>Regional, ceremonial, dance and oral traditions.</p></div>
+<div class="tile" id="classical"><h3>Classical &amp; Heritage</h3><p>Traditional classical forms, historic compositions and Ethiopian composers.</p></div>
+<div class="tile" id="instrumentals"><h3>Instrumentals</h3><p>Solo instruments, ensembles, orchestral works and instrumental arrangements.</p></div>
+<div class="tile" id="religious"><h3>Religious &amp; Spiritual</h3><p>Orthodox mezmur, Protestant gospel, Catholic hymns, Islamic devotional music and more.</p></div>
+<div class="tile"><h3>Contemporary &amp; Popular</h3><p>Pop, jazz, hip-hop, R&amp;B, reggae, electronic and fusion.</p></div>
+<div class="tile" id="history"><h3>Historical Recordings</h3><p>Archival recordings with dates, provenance and cultural context.</p></div>
+</div></section>
+<section id="catalog"><h2 class="section-title">Music catalog</h2>
+<div class="filters"><input id="q" placeholder="Search title, artist, instrument or keyword"><select id="genre"><option value="">All traditions / genres</option></select><select id="language"><option value="">All languages</option></select><select id="type"><option value="">All content types</option></select></div>
+<div id="results" class="results"><p class="muted">Loading catalog…</p></div>
+</section>
+<section id="artists" style="margin-top:40px"><h2 class="section-title">Artists &amp; composers</h2><p class="muted">Explore sourced biographies, languages, musical traditions and carefully attributed instrument associations. Search each artist across music and social platforms.</p><div id="artist-results" class="artist-grid"><p class="muted">Loading artist profiles…</p></div></section>
+<section id="instruments" style="margin-top:30px"><h2 class="section-title">Instruments &amp; musical knowledge</h2><p class="muted">Document instruments by name, local language, region or community, construction, playing technique, audio examples and reliable references. Avoid assuming an instrument is present on a track without track-specific evidence.</p></section>
+</main>
+<footer>ETHIO SOUND ATLAS · Songs, stories &amp; instruments across Ethiopia</footer>
+<script>
+let songs=[];
+const $=id=>document.getElementById(id);
+const platforms=[
+ ['Spotify',q=>'https://open.spotify.com/search/'+encodeURIComponent(q)],
+ ['Pandora',q=>'https://www.pandora.com/search/'+encodeURIComponent(q)],
+ ['Instagram',q=>'https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(q)],
+ ['TikTok',q=>'https://www.tiktok.com/search?q='+encodeURIComponent(q)],
+ ['Facebook',q=>'https://www.facebook.com/search/top?q='+encodeURIComponent(q)],
+ ['X',q=>'https://x.com/search?q='+encodeURIComponent(q)],
+ ['YouTube',q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)]
+];
+function addPlatformLinks(container,query){
+ const wrap=document.createElement('div');wrap.className='platform-links';wrap.setAttribute('aria-label','Search this '+(container.classList.contains('artist-card')?'artist':'song')+' on other platforms');
+ platforms.forEach(([name,url])=>{const a=document.createElement('a');a.href=url(query);a.target='_blank';a.rel='noopener noreferrer';a.textContent=name;a.setAttribute('aria-label','Search '+query+' on '+name);wrap.appendChild(a)});
+ container.appendChild(wrap);
+}
+function unique(values){return [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+function addOptions(id,values){unique(values).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;$(id).appendChild(o)})}
+function render(){
+ const q=$('q').value.toLowerCase(),g=$('genre').value,l=$('language').value,t=$('type').value;
+ const found=songs.filter(s=>{
+  const hay=[s.title,s.artist,s.language,s.region_or_culture,s.tradition,...(s.genre||[]),...(s.instruments||[]),s.instrument_notes].join(' ').toLowerCase();
+  return (!q||hay.includes(q))&&(!g||(s.genre||[]).includes(g)||s.tradition===g)&&(!l||s.language===l)&&(!t||s.content_type===t);
+ });
+ $('results').innerHTML='';
+ if(!found.length){$('results').innerHTML='<p class="muted">No matching verified catalog entries yet.</p>';return}
+ found.forEach(s=>{
+  const el=document.createElement('article');el.className='song';
+  const title=document.createElement('h3');title.textContent=s.title||'Untitled';el.appendChild(title);
+  const artist=document.createElement('p');artist.className='muted';artist.textContent=s.artist||'Artist unconfirmed';el.appendChild(artist);
+  const meta=document.createElement('p');meta.className='small';meta.textContent=[s.language,s.region_or_culture,s.recording_year||s.release_year].filter(Boolean).join(' · ');el.appendChild(meta);
+  [...(s.genre||[]),s.content_type,...(s.instruments||[])].filter(Boolean).forEach(x=>{const tag=document.createElement('span');tag.className='tag';tag.textContent=x;el.appendChild(tag)});
+  if(s.instrument_notes){const p=document.createElement('p');p.className='small';p.textContent=s.instrument_notes;el.appendChild(p)}
+  if(s.youtube_url){const a=document.createElement('a');a.href=s.youtube_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open recording';el.appendChild(a)}
+  addPlatformLinks(el,[s.title,s.artist].filter(Boolean).join(' '));
+  if(s.verification_status==='placeholder'){const p=document.createElement('p');p.className='small';p.textContent='Sample entry only. Replace before public launch.';el.appendChild(p)}
+  $('results').appendChild(el);
+ });
+}
+fetch('./data/artists.json').then(r=>r.json()).then(data=>{
+ const root=$('artist-results');root.innerHTML='';
+ (data.artists||[]).forEach(artist=>{
+  const card=document.createElement('article');card.className='song artist-card';
+  const name=document.createElement('h3');name.textContent=artist.name||'Artist name pending';card.appendChild(name);
+  if(artist.bio){const bio=document.createElement('p');bio.textContent=artist.bio;card.appendChild(bio)}
+  const details=[...(artist.traditions||[]),...(artist.languages||[]),...(artist.associated_instruments||[])];
+  if(details.length){const p=document.createElement('p');p.className='small';p.textContent=details.join(' · ');card.appendChild(p)}
+  if(artist.bio_status){const status=document.createElement('p');status.className='small';status.textContent=artist.bio_status;card.appendChild(status)}
+  if(artist.sources&&artist.sources.length){const src=document.createElement('div');src.className='source-links';artist.sources.forEach((url,i)=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Source '+(i+1);if(i)src.append(' · ');src.appendChild(a)});card.appendChild(src)}
+  addPlatformLinks(card,artist.name||'');root.appendChild(card);
+ });
+}).catch(()=>{$('artist-results').textContent='Artist profiles could not be loaded.'});
+fetch('./data/songs.json').then(r=>r.json()).then(data=>{
+ songs=data.songs||[];
+ addOptions('genre',songs.flatMap(s=>s.genre||[]).concat(songs.map(s=>s.tradition)));
+ addOptions('language',songs.map(s=>s.language));
+ addOptions('type',songs.map(s=>s.content_type));
+ render();
+}).catch(()=>{$('results').textContent='Catalog could not be loaded.'});
+['q','genre','language','type'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));
+</script>
+</body></html>
