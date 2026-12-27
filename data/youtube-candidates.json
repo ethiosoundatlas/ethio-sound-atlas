@@ -1,0 +1,996 @@
+{
+  "generated_at": "2026-12-27T03:52:41.800Z",
+  "editorial_note": "Discovery candidates only. Verify title, artist, language, tradition, year, instruments and rights before adding to songs.json.",
+  "candidates": [
+    {
+      "video_id": "7Nqt4vRQBFg",
+      "title_candidate": "አሞራው ካሞራ | አስቻለው ፈጠነ | Aschalew FeteneNew Ethiopian Music 2025 (Official Video) | SewMehon Films",
+      "channel_candidate": "Birbaux Records. SewMehon Films",
+      "published_at_candidate": "2025-01-14T17:57:47Z",
+      "query": "Ethiopian traditional music",
+      "url": "https://www.youtube.com/watch?v=7Nqt4vRQBFg",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "uYUS__LY-_0",
+      "title_candidate": "ቢሆን ዘውዴ Bihon Zewdie l ጅንኑ jinenu ጎጃሜ መሆኑ - New Ethiopian Music 2026 (Official Video)",
+      "channel_candidate": "Marda Multimedia / ማርዳ መልቲሚዲያ",
+      "published_at_candidate": "2026-05-15T16:41:43Z",
+      "query": "Ethiopian traditional music",
+      "url": "https://www.youtube.com/watch?v=uYUS__LY-_0",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "J0SR58GB2Jk",
+      "title_candidate": "Bamlak Getnet - Gojame Tebiye | ጎጃሜ ተብዬ - New Ethiopian Music 2025 (Official Video)",
+      "channel_candidate": "Bamlak Getnet",
+      "published_at_candidate": "2025-07-19T18:25:26Z",
+      "query": "Ethiopian traditional music",
+      "url": "https://www.youtube.com/watch?v=J0SR58GB2Jk",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "yKyGPTSiSNI",
+      "title_candidate": "BEST of Ethiopian Bahilawi Music| ባህላዊ ሙዚቃ | Mix By DJ ABRO!",
+      "channel_candidate": "Dj Abro",
+      "published_at_candidate": "2024-11-05T17:30:08Z",
+      "query": "Ethiopian traditional music",
+      "url": "https://www.youtube.com/watch?v=yKyGPTSiSNI",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "301TqL06ZAo",
+      "title_candidate": "Yalemsew Bimrew - Enanu Seqota | ያለምሰው ቢምረው - እናኑ ሰቆጣ | New Ethiopian Music 2026 (Official Video)",
+      "channel_candidate": "Habel Entertainment ",
+      "published_at_candidate": "2026-12-18T15:00:11Z",
+      "query": "Ethiopian traditional music",
+      "url": "https://www.youtube.com/watch?v=301TqL06ZAo",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "QhjEgUpEADA",
+      "title_candidate": "Gizachew Teshome - Geru Mejen - ግዛቸው ተሾመ - ገሩ መጀን - New Ethiopian Music 2022 (Official Video)",
+      "channel_candidate": "Nahom Records Inc",
+      "published_at_candidate": "2022-09-09T16:00:17Z",
+      "query": "Ethiopian traditional music",
+      "url": "https://www.youtube.com/watch?v=QhjEgUpEADA",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "rJl5HCAjCKQ",
+      "title_candidate": "ባህሩ ቀኜ - ተከለከለ አሉ | Bahiru Kegne - Tekelekele Alu AI Cover",
+      "channel_candidate": "Arada AI Beats",
+      "published_at_candidate": "2026-10-19T14:30:09Z",
+      "query": "Ethiopian traditional music",
+      "url": "https://www.youtube.com/watch?v=rJl5HCAjCKQ",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "sIHQTu_IoFo",
+      "title_candidate": "🎵 ዶሮ ዉሃ ጠምቶት 🇪🇹 | Ethiopian Classic Revival | ZemaTone Studio",
+      "channel_candidate": "ZemaTone Studio",
+      "published_at_candidate": "2026-05-14T19:37:11Z",
+      "query": "Ethiopian traditional music",
+      "url": "https://www.youtube.com/watch?v=sIHQTu_IoFo",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "i7_obs4tSdU",
+      "title_candidate": "Girum Wudu - Bua Gojam | ግሩም ውዱ - ቧ ጎጃም  New Ethiopian Music 2026 (Official Video)",
+      "channel_candidate": "Girum Wudu",
+      "published_at_candidate": "2026-10-24T14:59:56Z",
+      "query": "Ethiopian traditional music",
+      "url": "https://www.youtube.com/watch?v=i7_obs4tSdU",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "CzANBg56hFo",
+      "title_candidate": "Ethiopian music: Kassahun Taye - Gonder(ጎንደር) - New Ethiopian Music 2017(Official Video)",
+      "channel_candidate": "Minew Shewa Tube",
+      "published_at_candidate": "2017-10-16T12:57:47Z",
+      "query": "Ethiopian traditional music",
+      "url": "https://www.youtube.com/watch?v=CzANBg56hFo",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "tOxryRyjq9Q",
+      "title_candidate": "The best Ethiopian classical music collection | ክላሲካል |",
+      "channel_candidate": "Daily Music",
+      "published_at_candidate": "2026-07-31T10:01:28Z",
+      "query": "Ethiopian classical music instrumental",
+      "url": "https://www.youtube.com/watch?v=tOxryRyjq9Q",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "o8t9saezDWk",
+      "title_candidate": "ምርጥ የክላሲካል ስብስብ| Best Ethiopian and Eritrean Classical Music Collections",
+      "channel_candidate": "EthioTOPs",
+      "published_at_candidate": "2021-05-01T14:07:01Z",
+      "query": "Ethiopian classical music instrumental",
+      "url": "https://www.youtube.com/watch?v=o8t9saezDWk",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "OrRKJb_NZUI",
+      "title_candidate": "Ethiopian  Classical Music   Instrumental Music Traditional musical instrument",
+      "channel_candidate": "Ethiopian Music",
+      "published_at_candidate": "2022-02-14T12:09:31Z",
+      "query": "Ethiopian classical music instrumental",
+      "url": "https://www.youtube.com/watch?v=OrRKJb_NZUI",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "QTYwruEdctE",
+      "title_candidate": "The best Ethiopian Instrumental Classical Music Part 1",
+      "channel_candidate": "Ethio Classical Music",
+      "published_at_candidate": "2022-02-22T18:33:28Z",
+      "query": "Ethiopian classical music instrumental",
+      "url": "https://www.youtube.com/watch?v=QTYwruEdctE",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "w46xDn2_kCI",
+      "title_candidate": "✨Ethiopian Classical Music✨ ☕ Coffee Ceremony - Buna (1 Hour Relaxing Music🌿 ) ",
+      "channel_candidate": "Jebena Vibes ",
+      "published_at_candidate": "2026-04-30T10:01:35Z",
+      "query": "Ethiopian classical music instrumental",
+      "url": "https://www.youtube.com/watch?v=w46xDn2_kCI",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "QcfJe10VpsE",
+      "title_candidate": "Ethiopian Healing Instrumentals 🌿 Relaxing Traditional Music for Sleep &amp; Meditation",
+      "channel_candidate": "ETHIO - ERITREA REVIEW ",
+      "published_at_candidate": "2026-08-02T13:29:26Z",
+      "query": "Ethiopian classical music instrumental",
+      "url": "https://www.youtube.com/watch?v=QcfJe10VpsE",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "gBFglJSfye0",
+      "title_candidate": "መሳጭ ክላሲካሎች | Ethiopian classical music ",
+      "channel_candidate": "Daily Music",
+      "published_at_candidate": "2026-07-02T07:49:19Z",
+      "query": "Ethiopian classical music instrumental",
+      "url": "https://www.youtube.com/watch?v=gBFglJSfye0",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "XvzYyhyb4XQ",
+      "title_candidate": "የምንጊዜዉም ምርጥና መሳጭ ክላሲካል Best Ethiopian Classical music",
+      "channel_candidate": "Dan Ab",
+      "published_at_candidate": "2026-05-22T13:12:26Z",
+      "query": "Ethiopian classical music instrumental",
+      "url": "https://www.youtube.com/watch?v=XvzYyhyb4XQ",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "OYgfeRo0zHE",
+      "title_candidate": "12 Hours of Ethiopian Classical &amp; Instrumental Music/New Ethiopian Music Video 2026",
+      "channel_candidate": "Ethio Classical Zone",
+      "published_at_candidate": "2025-03-02T07:02:32Z",
+      "query": "Ethiopian classical music instrumental",
+      "url": "https://www.youtube.com/watch?v=OYgfeRo0zHE",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "VIMzVqzBqGM",
+      "title_candidate": "ከቃል ወዲያ… | Beyond Words | Ethiopian Tizita Instrumental Music | Relaxing Ethiopian Melodies",
+      "channel_candidate": "SAMI T INSTRUMENTALS",
+      "published_at_candidate": "2026-11-14T12:00:16Z",
+      "query": "Ethiopian classical music instrumental",
+      "url": "https://www.youtube.com/watch?v=VIMzVqzBqGM",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "UmatvIZYHME",
+      "title_candidate": "NeyZema | Full Ethiopian Instrumental Album | Krar • Begena • Masinqo • Jazz",
+      "channel_candidate": "NeyZema",
+      "published_at_candidate": "2026-03-20T00:00:40Z",
+      "query": "Ethiopian instrumental music krar masenqo begena",
+      "url": "https://www.youtube.com/watch?v=UmatvIZYHME",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "jz77mjFyM0A",
+      "title_candidate": "Ethiopian Classical Music  | 1 Hour Traditional Instrumental Music | Krar, Masenqo &amp; Flute",
+      "channel_candidate": " Ethio Instrumental",
+      "published_at_candidate": "2026-10-28T18:50:17Z",
+      "query": "Ethiopian instrumental music krar masenqo begena",
+      "url": "https://www.youtube.com/watch?v=jz77mjFyM0A",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "JGBj3_v8vfM",
+      "title_candidate": "LIVE: Best Ethiopian Tizita Instrumental Classical  Timeless Masinqo, Krar, Washint, Kebero &amp; Begena",
+      "channel_candidate": "ZemaYared Record Label",
+      "published_at_candidate": "2026-10-04T19:37:34Z",
+      "query": "Ethiopian instrumental music krar masenqo begena",
+      "url": "https://www.youtube.com/watch?v=JGBj3_v8vfM",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "5X79SiumKdA",
+      "title_candidate": "ETHIOPIAN CAFÉ · Krar, Masenqo &amp; Washint · 1 Hour of Authentic Traditional Habesha Music",
+      "channel_candidate": "A-I-M-U-S-I-C",
+      "published_at_candidate": "2026-07-27T18:00:09Z",
+      "query": "Ethiopian instrumental music krar masenqo begena",
+      "url": "https://www.youtube.com/watch?v=5X79SiumKdA",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "qt4vxcm81k0",
+      "title_candidate": "Ethiopian Style.No Vocal Music.Krar, Masenqo, Begena, Washint, Kebero, Dawuro, Kabaro, Tsenatsil",
+      "channel_candidate": "No Vocal Music",
+      "published_at_candidate": "2025-11-27T21:40:31Z",
+      "query": "Ethiopian instrumental music krar masenqo begena",
+      "url": "https://www.youtube.com/watch?v=qt4vxcm81k0",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "2BVV0zD1nfQ",
+      "title_candidate": "🟢🟡🔴 Best Ethiopian Instrumental | Washint, Begena &amp; Masinko – A Slow Sonic Expression of Nostalgia",
+      "channel_candidate": "GTM – Ethiopian & World Fusion Instrumental Music",
+      "published_at_candidate": "2026-05-28T12:00:10Z",
+      "query": "Ethiopian instrumental music krar masenqo begena",
+      "url": "https://www.youtube.com/watch?v=2BVV0zD1nfQ",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "lCNKIy2Q1-I",
+      "title_candidate": "Ethiopian Instrumental music collection #music #ethiopia #amharicmusic #flute #masinko #ዋሽንት #በገና",
+      "channel_candidate": "Relaxing music & ተፈጥሮ",
+      "published_at_candidate": "2026-10-15T10:45:25Z",
+      "query": "Ethiopian instrumental music krar masenqo begena",
+      "url": "https://www.youtube.com/watch?v=lCNKIy2Q1-I",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "uK_yPgjhHmg",
+      "title_candidate": "2 Hours of Ethiopian Instrumental Music — Tizita, Krar &amp; Ethio-Jazz for Study and Relaxation",
+      "channel_candidate": "Nati Agame",
+      "published_at_candidate": "2026-10-12T01:40:27Z",
+      "query": "Ethiopian instrumental music krar masenqo begena",
+      "url": "https://www.youtube.com/watch?v=uK_yPgjhHmg",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "DIH4gMHMnBU",
+      "title_candidate": "Best Ethiopian Tizita Instrumental Classical: Masinqo, Krar, Washint, Kebero &amp; Begena | ትዝታ ክላሲካል",
+      "channel_candidate": "ZemaYared Record Label",
+      "published_at_candidate": "2026-09-28T14:28:13Z",
+      "query": "Ethiopian instrumental music krar masenqo begena",
+      "url": "https://www.youtube.com/watch?v=DIH4gMHMnBU",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "whydPx_lSDg",
+      "title_candidate": "Ethiopia 1955 | 2 Hrs of Masenqo, Krar, Begena Harp of David, Kebero Drums, and Lalibela Music",
+      "channel_candidate": "Around This Dot",
+      "published_at_candidate": "2026-06-28T11:30:12Z",
+      "query": "Ethiopian instrumental music krar masenqo begena",
+      "url": "https://www.youtube.com/watch?v=whydPx_lSDg",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "0cYyqC0yV_s",
+      "title_candidate": "🛑 የቅዱስ ገብርኤል የኦርቶዶክስ ተዋሕዶ መዝሙሮች ስብስብ | Saint Gabriel Ethiopian Orthodox Mezmur Collection",
+      "channel_candidate": "Wudase Mezmur ውዳሴ መዝሙር Zemari Solomon Abubeker",
+      "published_at_candidate": "2026-12-26T13:00:33Z",
+      "query": "Ethiopian Orthodox mezmur",
+      "url": "https://www.youtube.com/watch?v=0cYyqC0yV_s",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "fVyGdv03bgs",
+      "title_candidate": "🔴 ከኃጢአተኛው ድንኳን ዘማሪ ዲ/ን አቤል መክብብ|Kehatiyategnaw Dinkuan| EOTC Orthodox Mezmur",
+      "channel_candidate": "ስቡሕ ሚዲያ \"Sebuh Media\"",
+      "published_at_candidate": "2024-04-10T05:24:09Z",
+      "query": "Ethiopian Orthodox mezmur",
+      "url": "https://www.youtube.com/watch?v=fVyGdv03bgs",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "NCteItZAp4U",
+      "title_candidate": "የኪዳነ ምሕረት መዝሙሮች ስብስብ || Ye Kidane Mihret Mezmur collection | Orthodox Mezmur",
+      "channel_candidate": "ናብሊስ ሚዲያ Nablis Media",
+      "published_at_candidate": "2026-12-25T03:29:34Z",
+      "query": "Ethiopian Orthodox mezmur",
+      "url": "https://www.youtube.com/watch?v=NCteItZAp4U",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "baD7QvQYJGw",
+      "title_candidate": "የመልአኩ ቅዱስ ሚካኤል የማለዳ መዝሙሮች ስብስብ | Saint Michael Non-Stop Ethiopian Orthodox Mezmur 2026",
+      "channel_candidate": "wudase media - ውዳሴ ሚዲያ Zemari Solomon Abubeker",
+      "published_at_candidate": "2026-12-21T02:45:31Z",
+      "query": "Ethiopian Orthodox mezmur",
+      "url": "https://www.youtube.com/watch?v=baD7QvQYJGw",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "aM-r-4Pt5YE",
+      "title_candidate": "የጻድቁ አቡነ አረጋዊ የማለዳ መዝሙሮች ስብስብ | Abune Aregawi Non-Stop Ethiopian Orthodox Mezmur 2026",
+      "channel_candidate": "wudase media - ውዳሴ ሚዲያ Zemari Solomon Abubeker",
+      "published_at_candidate": "2026-12-23T02:45:10Z",
+      "query": "Ethiopian Orthodox mezmur",
+      "url": "https://www.youtube.com/watch?v=aM-r-4Pt5YE",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "zLlsP-KYH50",
+      "title_candidate": "የማይሰለቹ ዘወትር የሚደመጡ &quot;የማለዳ ምስጋናዎች  | Ethiopian Orthodox  Tewahedo Morning Mezmur",
+      "channel_candidate": "Bethel | ቤት-ኤል ",
+      "published_at_candidate": "2026-06-09T02:11:36Z",
+      "query": "Ethiopian Orthodox mezmur",
+      "url": "https://www.youtube.com/watch?v=zLlsP-KYH50",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "8DANMADUdew",
+      "title_candidate": "🙏 የማይሰለቹ የማለዳ ምስጋናዎች | የኢትዮጵያ ኦርቶዶክስ መዝሙራት | Ethiopian Orthodox Mezmur",
+      "channel_candidate": "ኤል ቲዩብ -Eal Tube",
+      "published_at_candidate": "2026-12-22T17:36:31Z",
+      "query": "Ethiopian Orthodox mezmur",
+      "url": "https://www.youtube.com/watch?v=8DANMADUdew",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "PUSsXDq5WL4",
+      "title_candidate": "አንቺን የያዘ ሰው ምን ይጎልበታል | በዘማሪ ዲያቆን ፍሬዘር ደሳለኝ @21media27",
+      "channel_candidate": "21 MEDIA ሃያ አንድ ሚዲያ",
+      "published_at_candidate": "2026-08-05T15:54:41Z",
+      "query": "Ethiopian Orthodox mezmur",
+      "url": "https://www.youtube.com/watch?v=PUSsXDq5WL4",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "7AHfmsaiP4k",
+      "title_candidate": "የቅድስት ሥላሴ የማለዳ መዝሙሮች ስብስብ | Kidist Selassie Non-Stop Ethiopian Orthodox Mezmur 2026",
+      "channel_candidate": "wudase media - ውዳሴ ሚዲያ Zemari Solomon Abubeker",
+      "published_at_candidate": "2026-12-16T02:45:01Z",
+      "query": "Ethiopian Orthodox mezmur",
+      "url": "https://www.youtube.com/watch?v=7AHfmsaiP4k",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "qnROAhMlBfw",
+      "title_candidate": "🛑 የጽዮን ማርያም መዝሙሮች ስብስብ | Non-Stop Orthodox Mezmur Collection",
+      "channel_candidate": "Wudase Mezmur ውዳሴ መዝሙር Zemari Solomon Abubeker",
+      "published_at_candidate": "2026-11-28T13:00:36Z",
+      "query": "Ethiopian Orthodox mezmur",
+      "url": "https://www.youtube.com/watch?v=qnROAhMlBfw",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "zKDs9ifFy1o",
+      "title_candidate": "Kaleab Mengistu @ Kingdom Sound Worship Night 2024 &#39;&#39; Eyemarkegn  &#39;&#39; Original Song By Aster Abebe",
+      "channel_candidate": "Kingdom Sound",
+      "published_at_candidate": "2024-10-31T08:15:08Z",
+      "query": "Ethiopian gospel worship music",
+      "url": "https://www.youtube.com/watch?v=zKDs9ifFy1o",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "R6-vuz3X8_8",
+      "title_candidate": "እጅግ ልቀህ | ARGITU MISGANA | Created For Worship | Ejig Likeh | Org. Song By Eyob Ali",
+      "channel_candidate": "CFW WORSHIP MINISTRY ",
+      "published_at_candidate": "2026-09-16T04:12:58Z",
+      "query": "Ethiopian gospel worship music",
+      "url": "https://www.youtube.com/watch?v=R6-vuz3X8_8",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "IEtHocltbhg",
+      "title_candidate": "ሰው ሳያውቀኝ | ARGITU MISGANA | Created For Worship | Sew Sayawkegn | Org. Song By Daniel Amdemichael",
+      "channel_candidate": "CFW WORSHIP MINISTRY ",
+      "published_at_candidate": "2026-10-12T03:57:47Z",
+      "query": "Ethiopian gospel worship music",
+      "url": "https://www.youtube.com/watch?v=IEtHocltbhg",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "Q9in5fwzfvA",
+      "title_candidate": "YESHUA (LIVE) IN ETHIOPIA | Hiyab Gabriel &amp; Kingdom Sound",
+      "channel_candidate": "Hiyab Gabriel",
+      "published_at_candidate": "2026-09-30T16:30:17Z",
+      "query": "Ethiopian gospel worship music",
+      "url": "https://www.youtube.com/watch?v=Q9in5fwzfvA",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "JYkNbBJEHhM",
+      "title_candidate": "መሥዋዕት #Meswaet | Singer Bereket_Tesfaye | Original Song By :- Singer Hana tekle &amp; Samuel T/Michael",
+      "channel_candidate": "Doriel Ministry",
+      "published_at_candidate": "2026-08-11T04:30:06Z",
+      "query": "Ethiopian gospel worship music",
+      "url": "https://www.youtube.com/watch?v=JYkNbBJEHhM",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "u1eRV2uKMBA",
+      "title_candidate": "𝗡𝗔𝗭𝗔𝗥𝗘𝗧𝗛 𝗘𝗠𝗠𝗔𝗡𝗨𝗘𝗟 𝗞𝗔𝗕𝗢𝗗 𝗖𝗛𝗢𝗜𝗥 ‘’አልቆምም’’ New Amazing Ethiopian Gospel Song 2019",
+      "channel_candidate": "HONEST PICTURES",
+      "published_at_candidate": "2019-04-22T04:28:24Z",
+      "query": "Ethiopian gospel worship music",
+      "url": "https://www.youtube.com/watch?v=u1eRV2uKMBA",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "jUTfJuubgkE",
+      "title_candidate": "Kingdom Sound Live Worship Songs - 2025",
+      "channel_candidate": "Kingdom Sound",
+      "published_at_candidate": "2025-12-13T04:30:35Z",
+      "query": "Ethiopian gospel worship music",
+      "url": "https://www.youtube.com/watch?v=jUTfJuubgkE",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "34IvJZEJo54",
+      "title_candidate": "የቱ ጀግና ነው | Mintesnot Gemechu | Created For Worship |Org. Song By Bereket Tesfaye &amp; Yidnekachew Teka",
+      "channel_candidate": "CFW WORSHIP MINISTRY ",
+      "published_at_candidate": "2026-05-26T03:59:22Z",
+      "query": "Ethiopian gospel worship music",
+      "url": "https://www.youtube.com/watch?v=34IvJZEJo54",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "GvLNJf4j9dY",
+      "title_candidate": "ታማኝ | Mintesnot Gemechu | Created For Worship 2025 | Tamagn | Live Worship",
+      "channel_candidate": "CFW WORSHIP MINISTRY ",
+      "published_at_candidate": "2025-08-30T10:36:47Z",
+      "query": "Ethiopian gospel worship music",
+      "url": "https://www.youtube.com/watch?v=GvLNJf4j9dY",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "RqMnpIDnjzI",
+      "title_candidate": "Bethlehem Tamerat ft  Efrem Alemu New 2016",
+      "channel_candidate": "HENOCK TESFU",
+      "published_at_candidate": "2016-03-14T17:03:02Z",
+      "query": "Ethiopian gospel worship music",
+      "url": "https://www.youtube.com/watch?v=RqMnpIDnjzI",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "_wQMEceatZ0",
+      "title_candidate": "መካሪዬ ||  አዲስ መዝሙር || በዘማሪ አልዓዛር ፍቃዱ || Mekariye || New song || Alazar fikadu",
+      "channel_candidate": "ሰላም ካቶሊክ ቴሌቪዥን | PAX Catholic Television ",
+      "published_at_candidate": "2023-01-03T20:12:37Z",
+      "query": "Ethiopian Catholic hymn",
+      "url": "https://www.youtube.com/watch?v=_wQMEceatZ0",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "-rxQPgkRrjQ",
+      "title_candidate": "ላመሰግንህ በቂ ነህ | ዘማሪ አልዓዛር ፍቃዱ |  2017 ዓ.ም | | Lamesegneh Beki Neh | by Alazar Fikadu | 2025 G.C.",
+      "channel_candidate": "ሰላም ካቶሊክ ቴሌቪዥን | PAX Catholic Television ",
+      "published_at_candidate": "2025-07-05T17:00:06Z",
+      "query": "Ethiopian Catholic hymn",
+      "url": "https://www.youtube.com/watch?v=-rxQPgkRrjQ",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "rnXbQ2aQ-JI",
+      "title_candidate": "Mezmur - Limenayen Sile Sema ልመናዬ ስለሰማ catholic mezmur",
+      "channel_candidate": "CATHOLIC MEZMUR",
+      "published_at_candidate": "2012-09-13T15:14:25Z",
+      "query": "Ethiopian Catholic hymn",
+      "url": "https://www.youtube.com/watch?v=rnXbQ2aQ-JI",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "rgetJ0qEKxM",
+      "title_candidate": "ይጣፍጥና ይመርና | መድኃኒቴ ነህ || Yitaftna Yimerna | Medhanite Neh",
+      "channel_candidate": "Ethiopian Catholic Charismatic",
+      "published_at_candidate": "2025-06-03T20:26:23Z",
+      "query": "Ethiopian Catholic hymn",
+      "url": "https://www.youtube.com/watch?v=rgetJ0qEKxM",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "pDoWc5mdRtQ",
+      "title_candidate": "Mezmur Non stop 12 hours Catholic Mezmur",
+      "channel_candidate": "CATHOLIC MEZMUR",
+      "published_at_candidate": "2022-12-27T09:45:17Z",
+      "query": "Ethiopian Catholic hymn",
+      "url": "https://www.youtube.com/watch?v=pDoWc5mdRtQ",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "gF154WYVONs",
+      "title_candidate": "🔴የተመራረጡ የማለዳ የ#ምሥጋና መዝሙሮች ||NON STOP ETHIOPIA CATHOLIC CHURCH MEZMUR COLLECTIONS 2024🔴",
+      "channel_candidate": "CATHOLIC MEZMUR HAWASSA",
+      "published_at_candidate": "2024-03-20T17:34:09Z",
+      "query": "Ethiopian Catholic hymn",
+      "url": "https://www.youtube.com/watch?v=gF154WYVONs",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "UAuIinR-jTM",
+      "title_candidate": "መፅናኛዬ Metsinagnayie የድብረትየ ቅዱስ ዮሴፍ ካቶሊክ ቤተ ክርስቲያን መዘምራን",
+      "channel_candidate": "CATHOLIC MEZMUR",
+      "published_at_candidate": "2023-06-08T17:30:11Z",
+      "query": "Ethiopian Catholic hymn",
+      "url": "https://www.youtube.com/watch?v=UAuIinR-jTM",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "lQBvGVdUDOs",
+      "title_candidate": "Gerimuni (ገሪሙኒ) By Choir Ldeta Mariam Mekelle",
+      "channel_candidate": "Mezmur Catholic",
+      "published_at_candidate": "2016-08-30T14:48:25Z",
+      "query": "Ethiopian Catholic hymn",
+      "url": "https://www.youtube.com/watch?v=lQBvGVdUDOs",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "rypprHDdaOg",
+      "title_candidate": "ካቶሊክ  መዝሙር አልለወጥ ያለ አባ ተስፋዬ catolic mezmur alilewet yale aba tesfaye",
+      "channel_candidate": "የሮዛሪ ድምፅ | Voice of Rosary",
+      "published_at_candidate": "2018-09-25T07:31:14Z",
+      "query": "Ethiopian Catholic hymn",
+      "url": "https://www.youtube.com/watch?v=rypprHDdaOg",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "itaxFkkdjKs",
+      "title_candidate": "New Mezmur በፊትህ ቆሜ አለው/Zemari Bantayewu Shewaye and Zemari Melaku Yohanes",
+      "channel_candidate": "CATHOLIC MEZMUR",
+      "published_at_candidate": "2020-04-01T22:50:23Z",
+      "query": "Ethiopian Catholic hymn",
+      "url": "https://www.youtube.com/watch?v=itaxFkkdjKs",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "5UVo35nLztU",
+      "title_candidate": "𝐍𝐞𝐰 𝐄𝐭𝐡𝐢𝐨𝐩𝐢𝐚𝐧 𝐍𝐞𝐬𝐡𝐢𝐝𝐚 🎶 Latest Ethiopian Neshida 2026 | Beautiful Islamic Nasheed | Heart Touching",
+      "channel_candidate": "𝐊𝐔𝐒𝐇 𝐑𝐄𝐀𝐂𝐓𝐒",
+      "published_at_candidate": "2026-07-26T02:58:19Z",
+      "query": "Ethiopian Islamic devotional nasheed",
+      "url": "https://www.youtube.com/watch?v=5UVo35nLztU",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "keOoHZ2cCBo",
+      "title_candidate": "New Ethiopian Nasheed 2022  | Munshid Tofik Yusuf - Yelebie Tegagn | አዲስ ነሺዳ በሙሺድ ተውፊቅ ዪሱፍ - የልቤ ጠጋኝ",
+      "channel_candidate": "Tofik Yusuf",
+      "published_at_candidate": "2022-03-29T17:35:04Z",
+      "query": "Ethiopian Islamic devotional nasheed",
+      "url": "https://www.youtube.com/watch?v=keOoHZ2cCBo",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "MDQvrZMu6gM",
+      "title_candidate": "እንደፈቃድህ | Endefeqadih | ተውፊቅ ዩሱፍ እና ኢምራን ጧሂር | አዲስ ነሺዳ በምርኩዝ ፕላስ መድረክ New Ethiopian Neshida #ምርኩዝ32",
+      "channel_candidate": "Minber Records",
+      "published_at_candidate": "2025-11-19T17:07:50Z",
+      "query": "Ethiopian Islamic devotional nasheed",
+      "url": "https://www.youtube.com/watch?v=MDQvrZMu6gM",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "rKXHIWp3RTs",
+      "title_candidate": "#sabr Tofik Yusuf - sabr | ቶፊቅ ዩሱፍ - #ሰብር  (Official music Video) #nasheed",
+      "channel_candidate": "Tofik Yusuf",
+      "published_at_candidate": "2023-09-14T16:01:23Z",
+      "query": "Ethiopian Islamic devotional nasheed",
+      "url": "https://www.youtube.com/watch?v=rKXHIWp3RTs",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "-ENWPSQXeNo",
+      "title_candidate": "ሙሐመድ ነቢና ﷺ  | ምርኩዝ 31 | &quot;የከውኑ ሞገስ 7&quot; | የኅብረት ነሺዳ | New Ethiopian Nesheed #ሙሐመድ #ነቢና #ምርኩዝ31",
+      "channel_candidate": "Minber TV",
+      "published_at_candidate": "2025-08-26T18:00:00Z",
+      "query": "Ethiopian Islamic devotional nasheed",
+      "url": "https://www.youtube.com/watch?v=-ENWPSQXeNo",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "hoR0Xw3YUno",
+      "title_candidate": "Muaz Habib  -Quratel Ayeni  - New Amharic Nasheed  - ሙአዝ ሀቢብ - ነሺዳ ቁረተል ዓይኒየሀበሻ ቀዬ (2)2018",
+      "channel_candidate": "Muaz Habib",
+      "published_at_candidate": "2026-02-25T17:50:06Z",
+      "query": "Ethiopian Islamic devotional nasheed",
+      "url": "https://www.youtube.com/watch?v=hoR0Xw3YUno",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "Tzj0cTLG2VA",
+      "title_candidate": "Tofik Yusuf &amp; Asmamaw Ahmed - We Are Muslims | ሙስሊሞች ነን - ቶፊቅ  &amp; አስማማው | New Ethiopian Nasheed 2023",
+      "channel_candidate": "Tofik Yusuf",
+      "published_at_candidate": "2023-04-17T14:24:38Z",
+      "query": "Ethiopian Islamic devotional nasheed",
+      "url": "https://www.youtube.com/watch?v=Tzj0cTLG2VA",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "2kJuIpjRDjw",
+      "title_candidate": "Fidake ፊዳከ(Official) new amazing video clip ምርጥ አዲስ ቪዲዮ ክሊፕ",
+      "channel_candidate": "Betibeb Islamic Center",
+      "published_at_candidate": "2015-07-18T10:21:32Z",
+      "query": "Ethiopian Islamic devotional nasheed",
+      "url": "https://www.youtube.com/watch?v=2kJuIpjRDjw",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "vs-RZZwlnMI",
+      "title_candidate": "ኑር አምባ | ዋሪዳ 6 | NUR AMBA | WARIDA 6 | NEW ETHIOPIAN MENZUMA\\NESHIDA | አዲስ መንዙማ\\ነሺዳ",
+      "channel_candidate": "Muaz Habib",
+      "published_at_candidate": "2023-09-26T15:46:57Z",
+      "query": "Ethiopian Islamic devotional nasheed",
+      "url": "https://www.youtube.com/watch?v=vs-RZZwlnMI",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "lNZk3poWxr4",
+      "title_candidate": "ሙዓዝ ሀቢብ ቁረተል ዓይኒ በግጥም (የሀበሻ ቀዬ 2 ) ነሺዳ በግጥም MUAZ HABIB QURETEL AYNE YEHABESHA QEYE 2 lyrics",
+      "channel_candidate": "Muaz Habib",
+      "published_at_candidate": "2026-04-01T05:56:20Z",
+      "query": "Ethiopian Islamic devotional nasheed",
+      "url": "https://www.youtube.com/watch?v=lNZk3poWxr4",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "71Xqly8ocTo",
+      "title_candidate": "Volume 9 - Ethiopian Jazz X Soul Music",
+      "channel_candidate": "LofiAddis",
+      "published_at_candidate": "2025-05-21T15:00:23Z",
+      "query": "Ethiopian jazz orchestra",
+      "url": "https://www.youtube.com/watch?v=71Xqly8ocTo",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "HPovNO8fj54",
+      "title_candidate": "Ethiopian Jazz × Soul Vol. 1 | Smooth Afro Soul Sessions | የኢትዮጵያ ጃዝ እና ሶል (Lofi Abyssinia)",
+      "channel_candidate": "LoFi Abyssinia",
+      "published_at_candidate": "2026-01-26T12:00:25Z",
+      "query": "Ethiopian jazz orchestra",
+      "url": "https://www.youtube.com/watch?v=HPovNO8fj54",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "u5UEJvX46rE",
+      "title_candidate": "THE FORBIDDEN FREQUENCY: 1 Hour of Hypnotic Ethiopian Jazz Noir 🇪🇹🎷",
+      "channel_candidate": "Jazz World",
+      "published_at_candidate": "2025-12-27T22:29:23Z",
+      "query": "Ethiopian jazz orchestra",
+      "url": "https://www.youtube.com/watch?v=u5UEJvX46rE",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "XIlYRR6i_WE",
+      "title_candidate": "KEBELE RADIO | ZENA | YUSUF&#39;S GIDIR GAR",
+      "channel_candidate": "kebeleradio",
+      "published_at_candidate": "2026-01-25T15:00:06Z",
+      "query": "Ethiopian jazz orchestra",
+      "url": "https://www.youtube.com/watch?v=XIlYRR6i_WE",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "ReI05rhEvDA",
+      "title_candidate": "ቴዎድሮስና ደረጀ መኰንን ከሸበሌ ባንድ ጋር - The world Is Me And You ዓለም እኔና አንቺ [Ethiopia] Ethio Jazz (1973)",
+      "channel_candidate": "Music for empty rooms",
+      "published_at_candidate": "2021-12-08T19:45:00Z",
+      "query": "Ethiopian jazz orchestra",
+      "url": "https://www.youtube.com/watch?v=ReI05rhEvDA",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "Wym4PTn4CEw",
+      "title_candidate": "Admas | Live at Addis Jazz Festival 2026 | አድማስ - አዲስ ጃዝ ፌስቲቫል 2018 ዓ/ም",
+      "channel_candidate": "Muzikawi",
+      "published_at_candidate": "2026-08-11T16:00:22Z",
+      "query": "Ethiopian jazz orchestra",
+      "url": "https://www.youtube.com/watch?v=Wym4PTn4CEw",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "mo5QywHt5fo",
+      "title_candidate": "Ethiopian Jazz w/ The Grey Area [Through The Years]",
+      "channel_candidate": "Noods Radio",
+      "published_at_candidate": "2022-04-06T09:00:31Z",
+      "query": "Ethiopian jazz orchestra",
+      "url": "https://www.youtube.com/watch?v=mo5QywHt5fo",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "Z-NGDx0Sb14",
+      "title_candidate": "Why Your Brain Loves Ethiopian Jazz at 2 AM?",
+      "channel_candidate": "GTM – Ethiopian & World Fusion Instrumental Music",
+      "published_at_candidate": "2026-04-21T12:01:04Z",
+      "query": "Ethiopian jazz orchestra",
+      "url": "https://www.youtube.com/watch?v=Z-NGDx0Sb14",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "8mdur7R_t3I",
+      "title_candidate": "Ethio-Jazz | የኢትዮ ጃዝ - የቡና ቤት ቆይታዎች - በአዶርሲ ኮፊ  | Coffee Shop Sessions at Adorsi Coffee",
+      "channel_candidate": "Bunna ቡና",
+      "published_at_candidate": "2026-03-19T14:00:06Z",
+      "query": "Ethiopian jazz orchestra",
+      "url": "https://www.youtube.com/watch?v=8mdur7R_t3I",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "QWvMteCIB2I",
+      "title_candidate": "Shadows in Tatiq: Forgotten Tapes of 1974 | Ethio-Jazz &amp; Hypnotic Nostalgia",
+      "channel_candidate": "Ethiopian Jazz Rhythms & Night Grooves",
+      "published_at_candidate": "2026-11-25T12:00:20Z",
+      "query": "Ethiopian jazz orchestra",
+      "url": "https://www.youtube.com/watch?v=QWvMteCIB2I",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "J8hv7mDIYX8",
+      "title_candidate": "Aadam Mohaammad fi Halimaa Abdalla Shubbittuu (Official Video) New Ethiopian Oromo Music",
+      "channel_candidate": "Adem Mohammed Arba",
+      "published_at_candidate": "2024-10-01T14:10:50Z",
+      "query": "Afaan Oromo traditional music",
+      "url": "https://www.youtube.com/watch?v=J8hv7mDIYX8",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "JBk4ZI0kLjE",
+      "title_candidate": "Ibroo Ibsaa - Kaamolee  - (Official Video) 2025",
+      "channel_candidate": "Ibro Ibsa Official ",
+      "published_at_candidate": "2025-08-08T14:50:14Z",
+      "query": "Afaan Oromo traditional music",
+      "url": "https://www.youtube.com/watch?v=JBk4ZI0kLjE",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "mTKJtvISGLA",
+      "title_candidate": "Eskindir Tamiruu - Lash Godhi - New Cultural Oromo music - 2022",
+      "channel_candidate": "Zay Tube",
+      "published_at_candidate": "2022-04-19T16:56:48Z",
+      "query": "Afaan Oromo traditional music",
+      "url": "https://www.youtube.com/watch?v=mTKJtvISGLA",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "gliv_skuGL8",
+      "title_candidate": "Haacaaluu Hundeessaa - Maalan Jira...?  NEW AFAN OROMO OFFICIAL MUSIC VIDEO 2015",
+      "channel_candidate": "Hiriya Pictures",
+      "published_at_candidate": "2015-06-04T09:59:05Z",
+      "query": "Afaan Oromo traditional music",
+      "url": "https://www.youtube.com/watch?v=gliv_skuGL8",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "ia8EtZ0lxTc",
+      "title_candidate": "Aadam Mohaammad fi Haliimaa Abdallaa Leelloo Tiyya New Ethiopia Gujii Oromoo Music Video 2026.",
+      "channel_candidate": "Adem Mohammed Arba",
+      "published_at_candidate": "2026-09-29T15:11:06Z",
+      "query": "Afaan Oromo traditional music",
+      "url": "https://www.youtube.com/watch?v=ia8EtZ0lxTc",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "ayvlFp4rteo",
+      "title_candidate": "Tadele Gemechu -Utubaa- Sherere - (Official Video 2026)",
+      "channel_candidate": "Tadele Gemechu",
+      "published_at_candidate": "2026-05-10T20:19:20Z",
+      "query": "Afaan Oromo traditional music",
+      "url": "https://www.youtube.com/watch?v=ayvlFp4rteo",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "VGDfMclpp_c",
+      "title_candidate": "Goobee New Oromo Music 2024",
+      "channel_candidate": "OMS Media",
+      "published_at_candidate": "2024-09-06T15:57:45Z",
+      "query": "Afaan Oromo traditional music",
+      "url": "https://www.youtube.com/watch?v=VGDfMclpp_c",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "sDMcIEdE8Ow",
+      "title_candidate": "Oromo Music Collection| Oromo classical music 2025 | Sirboota Afaan Oromo",
+      "channel_candidate": "Oromo Vibes 🎶🎧",
+      "published_at_candidate": "2023-10-20T02:00:15Z",
+      "query": "Afaan Oromo traditional music",
+      "url": "https://www.youtube.com/watch?v=sDMcIEdE8Ow",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "-MMKD0SAitw",
+      "title_candidate": "Bonsa Adem  -  ARSITTII (Official Music Video)",
+      "channel_candidate": "Vision Entertainment",
+      "published_at_candidate": "2026-10-29T16:58:06Z",
+      "query": "Afaan Oromo traditional music",
+      "url": "https://www.youtube.com/watch?v=-MMKD0SAitw",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "bGIFxeQWWiE",
+      "title_candidate": "Faaxumaa Ahmaddiin_Jiraa Anniyyaa New Ethiopian Oromo Music 2026(Official music)",
+      "channel_candidate": "Faaxumaa Ahmadin Official Entertainment ",
+      "published_at_candidate": "2026-05-09T16:18:22Z",
+      "query": "Afaan Oromo traditional music",
+      "url": "https://www.youtube.com/watch?v=bGIFxeQWWiE",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "6JcZYsUXZeY",
+      "title_candidate": "Tigrigna Kuda Guayla Music- Berhane Gebremariam",
+      "channel_candidate": "John Gebre",
+      "published_at_candidate": "2012-09-15T11:39:39Z",
+      "query": "Tigrigna traditional music",
+      "url": "https://www.youtube.com/watch?v=6JcZYsUXZeY",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "3V8jSQ6kpvQ",
+      "title_candidate": "Gebrehiwet Gebremaryam(mrach) Guramayle -ገ/ሂወት ገ/ማርያም(ምራጭ) ጉራማይለ New Tigrigna Music 2024",
+      "channel_candidate": "Suba Entertainment",
+      "published_at_candidate": "2024-01-05T15:03:08Z",
+      "query": "Tigrigna traditional music",
+      "url": "https://www.youtube.com/watch?v=3V8jSQ6kpvQ",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "eyMghQ4eAYI",
+      "title_candidate": "Kinfe Gebregergis - Ati Shikorina / New Ethiopian Tigrigna Music (Official Video)",
+      "channel_candidate": "Liham Melody",
+      "published_at_candidate": "2018-07-13T11:36:10Z",
+      "query": "Tigrigna traditional music",
+      "url": "https://www.youtube.com/watch?v=eyMghQ4eAYI",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "dZW7CekKLbo",
+      "title_candidate": "Ethiopian Music : Tsigabu Teshale Shambel (ሻምበል) New Ethiopian Tigrigna Music 2019 (Official Video)",
+      "channel_candidate": "Waliya Entertainment",
+      "published_at_candidate": "2019-01-07T14:50:09Z",
+      "query": "Tigrigna traditional music",
+      "url": "https://www.youtube.com/watch?v=dZW7CekKLbo",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "fXz3au1uyXw",
+      "title_candidate": "Aregawi Tesfay (Wedi Babu)&quot;ሙድ ኣይትሓዚ&quot; ኣረጋዊ ተስፋይ ሓዱሽ ትግርኛ ደርፊ 2015 New Tigrigna Traditional Music 2023",
+      "channel_candidate": "Suzan Multimedia",
+      "published_at_candidate": "2023-03-31T13:00:08Z",
+      "query": "Tigrigna traditional music",
+      "url": "https://www.youtube.com/watch?v=fXz3au1uyXw",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "pw84QxcPhC4",
+      "title_candidate": "Samsom Hagos - Alganeshey | ኣልጋነሸይ &quot;New Eritrean Tigrigna Music 2026 (Official Music Video)",
+      "channel_candidate": "Maeken Bahli",
+      "published_at_candidate": "2026-04-11T14:09:32Z",
+      "query": "Tigrigna traditional music",
+      "url": "https://www.youtube.com/watch?v=pw84QxcPhC4",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "xpygCcOR_9s",
+      "title_candidate": "Siktit | ስክትት - New Tigrigna Music 2026 - Temesgen Teklay - New Tigrigna Traditional Music",
+      "channel_candidate": "Shro Entertainment",
+      "published_at_candidate": "2025-04-27T12:09:15Z",
+      "query": "Tigrigna traditional music",
+      "url": "https://www.youtube.com/watch?v=xpygCcOR_9s",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "vMaMUEXn50k",
+      "title_candidate": "Tamrat Gebreslassie - Ftaw | ፍታው / Ethiopian Tigrigna Music 2019 (Official Video)",
+      "channel_candidate": "Liham Melody",
+      "published_at_candidate": "2019-09-09T12:43:32Z",
+      "query": "Tigrigna traditional music",
+      "url": "https://www.youtube.com/watch?v=vMaMUEXn50k",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "YkNqkhbfZis",
+      "title_candidate": "Sify Sify  | ስፍይ ስፍይ - Teklehaymanot Kinfe - New Tigrigna music - New Tigrigna music 2024",
+      "channel_candidate": "Shro Entertainment",
+      "published_at_candidate": "2024-05-05T09:01:04Z",
+      "query": "Tigrigna traditional music",
+      "url": "https://www.youtube.com/watch?v=YkNqkhbfZis",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "qDQhZf93RGs",
+      "title_candidate": "Gebru Fano - Kiela (Official Video) | Ethiopian Tigrigna Music",
+      "channel_candidate": "ADMAS MUSIC",
+      "published_at_candidate": "2019-08-30T11:34:23Z",
+      "query": "Tigrigna traditional music",
+      "url": "https://www.youtube.com/watch?v=qDQhZf93RGs",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "xbmWn_79MpE",
+      "title_candidate": "Waha Leyabe -  Marta Getachew (Ethiopian Somali Music)",
+      "channel_candidate": "addismood",
+      "published_at_candidate": "2010-05-14T17:26:05Z",
+      "query": "Somali Ethiopian music",
+      "url": "https://www.youtube.com/watch?v=xbmWn_79MpE",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "zG0ZG11qcgk",
+      "title_candidate": "Yared Negu ft. Rayvanny_  Somalia |  ሶማሊያ _ New Ethiopian Music ( Official Video)",
+      "channel_candidate": "ADMAS MUSIC",
+      "published_at_candidate": "2022-09-02T14:00:27Z",
+      "query": "Somali Ethiopian music",
+      "url": "https://www.youtube.com/watch?v=zG0ZG11qcgk",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "gkcT7Q52yns",
+      "title_candidate": "New Ethiopian Music 2019 - Tsion Aseffa (NINI) - Sumaliye | ሱማሊየ Somali Song",
+      "channel_candidate": "East African Media",
+      "published_at_candidate": "2019-05-24T14:10:56Z",
+      "query": "Somali Ethiopian music",
+      "url": "https://www.youtube.com/watch?v=gkcT7Q52yns",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "XZDMKt57bMc",
+      "title_candidate": "Hees Cusub oo Somali-Ethiopian ah nala waddaaga fadlan",
+      "channel_candidate": "Somali Tube",
+      "published_at_candidate": "2014-10-06T21:16:59Z",
+      "query": "Somali Ethiopian music",
+      "url": "https://www.youtube.com/watch?v=XZDMKt57bMc",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "3G_1yQD7LbU",
+      "title_candidate": "Habashi Somali",
+      "channel_candidate": "liban farah",
+      "published_at_candidate": "2006-04-08T11:39:13Z",
+      "query": "Somali Ethiopian music",
+      "url": "https://www.youtube.com/watch?v=3G_1yQD7LbU",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "WUAGsO0J3uw",
+      "title_candidate": "EM75 Yeshi Tadesse   somaligna anigo Ethiopian Music",
+      "channel_candidate": "ESATMusiqa",
+      "published_at_candidate": "2012-02-15T11:15:32Z",
+      "query": "Somali Ethiopian music",
+      "url": "https://www.youtube.com/watch?v=WUAGsO0J3uw",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "F-B-XT6OhLg",
+      "title_candidate": "Ethiopian Singing somali song AMAZING beautiful Voice",
+      "channel_candidate": "Curubo Films HD",
+      "published_at_candidate": "2020-05-22T11:00:48Z",
+      "query": "Somali Ethiopian music",
+      "url": "https://www.youtube.com/watch?v=F-B-XT6OhLg",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "6c1jWu3eCoM",
+      "title_candidate": "NAJMO NASHAAD HIT SONG UTUMA HEELADA MUSIC VIDEO 2023",
+      "channel_candidate": "Goodax Media Production",
+      "published_at_candidate": "2022-12-23T16:38:17Z",
+      "query": "Somali Ethiopian music",
+      "url": "https://www.youtube.com/watch?v=6c1jWu3eCoM",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "Q9ejG0gqWBk",
+      "title_candidate": "chunchun  maqani isi _ Abdi number 7  _new music 2026 Music Reimagined - Tiktok trend Music",
+      "channel_candidate": "Yope records ♪",
+      "published_at_candidate": "2026-02-28T12:15:03Z",
+      "query": "Somali Ethiopian music",
+      "url": "https://www.youtube.com/watch?v=Q9ejG0gqWBk",
+      "review_status": "needs-human-review"
+    },
+    {
+      "video_id": "YqedAyCCn60",
+      "title_candidate": "Somali Ethiopian mix,Keenee by Elsabet Teame ft Mustafe Idiris",
+      "channel_candidate": "Hala Ya Hala Media",
+      "published_at_candidate": "2016-04-10T18:42:39Z",
+      "query": "Somali Ethiopian music",
+      "url": "https://www.youtube.com/watch?v=YqedAyCCn60",
+      "review_status": "needs-human-review"
+    }
+  ]
+}
