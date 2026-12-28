@@ -1,20 +1,19 @@
-// Only the documented GOV.UK Content API is called. No secrets, third-party
+// Only the documented GOV.UK Content API is called. Reviewed events are read locally. No secrets, third-party
 // HTML, medical judgments, raw JSON, or user submissions are published.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import crypto from 'node:crypto';
 import {publicFetch} from './security.mjs';
+import {renderEvents} from './render-events.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const endpoint='https://www.gov.uk/api/content/foreign-travel-advice/ethiopia';
 const start=name=>'<!--ESA_GOV_'+name+'_START-->', end=name=>'<!--ESA_GOV_'+name+'_END-->';
 const advicePath='/foreign-travel-advice/ethiopia';
 function sourceTimestamp(payload,now){
  const t=payload?.public_updated_at;
- const notice=payload?.withdrawn_notice;
- const hasWithdrawalNotice=notice!=null && (typeof notice!=='object' || Array.isArray(notice) || Object.keys(notice).length>0);
- if(payload?.base_path!==advicePath || payload?.withdrawn===true || hasWithdrawalNotice || typeof t!=='string' || t.length>40 ||
-    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/.test(t))return null;
+ if(payload?.base_path!==advicePath || payload?.withdrawn_notice || typeof t!=='string' || t.length>40 ||
+   !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/.test(t))return null;
  const ms=Date.parse(t);
  return Number.isFinite(ms)&&ms>=Date.UTC(2000,0,1)&&ms<=now.getTime()+60000?new Date(ms).toISOString():null;
 }
@@ -34,7 +33,7 @@ export function renderStatus(html,payload,now=new Date()){
  return html;
 }
 const sha=raw=>crypto.createHash('sha256').update(raw).digest('hex');
-export async function stage({source=path.join(root,'docs'),target=path.join(root,'_atlas_site'),manifest=path.join(root,'atlas-automation','manifest.json'),fetcher=publicFetch(['www.gov.uk']),now=new Date()}={}){
+export async function stage({source=path.join(root,'docs'),target=path.join(root,'_atlas_site'),manifest=path.join(root,'atlas-automation','manifest.json'),fetcher=publicFetch(['www.gov.uk']),now=new Date(),eventFile=path.join(root,'atlas-automation','approved-events.json')}={}){
  const m=JSON.parse(await fs.readFile(manifest,'utf8'));
  const allowed=Object.keys(m).sort();
  if(!allowed.length||allowed.length>500||allowed.some(n=>!(/^(?:[a-z0-9-]+\.html|styles\.css|client\.js|robots\.txt|CNAME|\.nojekyll)$/.test(n))))throw Error('Invalid manifest');
@@ -61,6 +60,10 @@ export async function stage({source=path.join(root,'docs'),target=path.join(root
   if(resp.ok)payload=await resp.json();
  }catch{ /* Fail closed with dated check failure and the source link. */ }
  output.set('alerts.html',Buffer.from(renderStatus(output.get('alerts.html').toString('utf8'),payload,now)));
+ const eventStat=await fs.lstat(eventFile);
+ if(!eventStat.isFile()||eventStat.isSymbolicLink()||eventStat.size>256*1024)throw Error('Invalid reviewed event file');
+ const events=JSON.parse(await fs.readFile(eventFile,'utf8'));
+ output.set('events.html',Buffer.from(renderEvents(output.get('events.html').toString('utf8'),events,now)));
  // No staging output is published until all release files are checked.
  await fs.mkdir(target,{recursive:false,mode:0o755});
  for(const [name,raw] of output)await fs.writeFile(path.join(target,name),raw,{flag:'wx'});
