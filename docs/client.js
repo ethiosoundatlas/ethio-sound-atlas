@@ -104,3 +104,95 @@ if(watchRegion){
   });
  }
 }
+
+// Latest music pilot: nothing contacts Cloudflare until the user agrees.
+// No visitor-controlled upstream URLs, cookies, persistence, or injected HTML.
+if ($('latest-load')) {
+ const FEED='https://atlas-music-feed.ethiosoundatlas.workers.dev/latest';
+ const SOURCE_NAMES=new Map([
+  ['UCeBWIR6qAv2itoiDWO4FHow','Nahom Records'],
+  ['UCiu1YzJ2yO1Df8XhWEmANFw','Mastewal Eyayu'],
+  ['UCyvGWLn_pitjjpqJyfEHKAg','Mesfin Gutu'],
+  ['UCW_7ra6eKI7trb-bAzGjEQg','Kibrom Birhane']
+ ]);
+ const load=$('latest-load'),refresh=$('latest-refresh'),section=$('latest-feed'),status=$('latest-status'),
+  checkedLabel=$('latest-checked'),controls=$('latest-controls'),search=$('latest-search'),
+  channel=$('latest-channel'),list=$('latest-items'),empty=$('latest-empty');
+ const DAY=86400000,DELAY=8*3600000,MAX_BYTES=128*1024;
+ const fmt=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'});
+ let snapshot=null,agreed=false,busy=false;
+ const dateValue=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)?Date.parse(v):NaN;
+ const normalize=s=>s.normalize('NFKC').toLowerCase().trim();
+ const text=(tag,value,classes)=>{const node=document.createElement(tag);node.textContent=value;if(classes)node.className=classes;return node;};
+ function setStatus(message,state='ok'){status.textContent=message;status.dataset.state=state;}
+ function discard(message){
+  snapshot=null;list.replaceChildren();controls.hidden=true;empty.hidden=true;checkedLabel.textContent='';
+  setStatus(message,'error');
+ }
+ function parseSnapshot(data){
+  const now=Date.now(),checked=dateValue(data?.checked_at),expires=dateValue(data?.expires_at);
+  if(data?.schema_version!==1||!['ok','delayed'].includes(data?.status)||data.source!=='YouTube'||
+   !Number.isFinite(checked)||checked>now+60000||expires!==checked+DAY||expires<=now||
+   !Array.isArray(data.items)||data.items.length>24)throw Error('Snapshot unavailable or invalid');
+  const seen=new Set(),items=[];
+  for(const item of data.items){
+   const name=SOURCE_NAMES.get(item?.channel_id),id=item?.video_id,title=item?.title,published=dateValue(item?.published_at);
+   if(!name||item.channel!==name||typeof id!=='string'||!/^[A-Za-z0-9_-]{11}$/.test(id)||seen.has(id)||
+    typeof title!=='string'||!title.trim()||title.length>500||/[\u0000-\u001f\u007f]/.test(title)||
+    !Number.isFinite(published)||published>checked||published<checked-30*DAY||
+    item.url!=='https://www.youtube.com/watch?v='+id)throw Error('Invalid item');
+   seen.add(id);items.push({id,channel_id:item.channel_id,name,title,published});
+  }
+  items.sort((a,b)=>b.published-a.published);
+  return {checked,expires,items};
+ }
+ function render(){
+  if(!snapshot)return;
+  const now=Date.now();
+  if(now>=snapshot.expires){discard('The last metadata snapshot expired. Check for updates or visit the selected channels directly.');return;}
+  const delayed=now-snapshot.checked>DELAY;
+  checkedLabel.textContent='Metadata checked '+fmt.format(snapshot.checked)+' (your local time).';
+  const q=normalize(search.value.slice(0,200));
+  const recent=snapshot.items.filter(i=>i.published>=now-30*DAY);
+  const visible=recent.filter(i=>(!channel.value||i.channel_id===channel.value)&&normalize(i.title+' '+i.name).includes(q));
+  const count=visible.length+' of '+recent.length+' available uploads.';
+  setStatus(delayed?'Refresh delayed. Showing the last unexpired snapshot. '+count:count,delayed?'delayed':'ok');
+  const fragment=document.createDocumentFragment();
+  for(const item of visible){
+   const card=document.createElement('article');card.className='card latest-upload';
+   card.append(text('span',item.name+' · YouTube','pill'));
+   const title=text('h3',item.title);title.dir='auto';card.append(title);
+   const date=text('p','Video published: '+new Intl.DateTimeFormat(undefined,{dateStyle:'medium'}).format(item.published));card.append(date);
+   const actions=document.createElement('div');actions.className='actions';
+   const link=text('a','Watch on YouTube ↗','btn secondary small');link.href='https://www.youtube.com/watch?v='+item.id;
+   link.target='_blank';link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';
+   actions.append(link);card.append(actions);fragment.append(card);
+  }
+  list.replaceChildren(fragment);controls.hidden=false;empty.hidden=visible.length!==0;
+  empty.textContent=recent.length?'No uploads match these filters.':'No eligible recent uploads were found in the current snapshot.';
+ }
+ async function requestSnapshot(){
+  if(!agreed||busy)return;
+  busy=true;refresh.disabled=true;load.disabled=true;
+  section.hidden=false;setStatus('Checking the cached music feed…');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  try{
+   const reply=await fetch(FEED,{method:'GET',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+   if(!reply.ok||!reply.body||!/^application\/json(?:;|$)/i.test(reply.headers.get('content-type')||''))throw Error('Feed not available');
+   const reader=reply.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});
+   let size=0,raw='';
+   try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;
+    if(size>MAX_BYTES){await reader.cancel();throw Error('Feed too large');}raw+=decoder.decode(value,{stream:true});}raw+=decoder.decode();}
+   finally{reader.releaseLock();}
+   snapshot=parseSnapshot(JSON.parse(raw));render();
+  }catch{discard('The music feed is currently unavailable. Try again later or visit the selected channels below.');}
+  finally{clearTimeout(timer);busy=false;refresh.disabled=false;load.disabled=false;}
+ }
+ load.disabled=false;
+ load.addEventListener('click',()=>{agreed=true;load.textContent='Reload uploads';requestSnapshot();});
+ refresh.addEventListener('click',requestSnapshot);
+ search.addEventListener('input',render);channel.addEventListener('change',render);
+ // Do not poll upstream; clear expired items and indicate delayed data while open.
+ setInterval(()=>{if(snapshot)render();},60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&snapshot)render();});
+}
