@@ -1,0 +1,160 @@
+name: Atlas music channel validation
+
+# Pilot only: test the reviewed channel IDs using official YouTube metadata APIs.
+# Never save, print or publish video metadata, audio, images, or API credentials.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: atlas-music-channel-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Verify pilot music channels
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check channel uploads and video availability
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          // Pilot source identities were researched outside the API.
+          const sources = [
+            // https://rosteratlas.app/labels/nahom-records-inc
+            {name: 'Nahom Records', id: 'UCeBWIR6qAv2itoiDWO4FHow'},
+            // https://mastewaleyayu.com/music
+            {name: 'Mastewal Eyayu', id: 'UCiu1YzJ2yO1Df8XhWEmANFw'},
+            // https://ethiopiangospelmusic.net/solo/mesfin-gutu/
+            {name: 'Mesfin Gutu', id: 'UCyvGWLn_pitjjpqJyfEHKAg'},
+            // https://shoutoutla.com/meet-kibrom-birhane-musician/
+            {name: 'Kibrom Birhane', id: 'UCW_7ra6eKI7trb-bAzGjEQg'}
+          ];
+          const key = process.env.YOUTUBE_API_KEY;
+          const channelId = /^UC[A-Za-z0-9_-]{22}$/;
+          const videoId = /^[A-Za-z0-9_-]{11}$/;
+          const playlistId = /^[A-Za-z0-9_-]{2,80}$/;
+          const limit = 256 * 1024;
+          const fail = (message) => { console.error(message); process.exit(1); };
+          if (!key || !/^[A-Za-z0-9_-]{20,128}$/.test(key)) {
+            fail('Missing or invalid YOUTUBE_API_KEY repository secret.');
+          }
+          if (!sources.every(s => channelId.test(s.id)) ||
+              new Set(sources.map(s => s.id)).size !== sources.length) {
+            fail('Invalid pilot channel configuration.');
+          }
+
+          // API endpoints and request parameters are controlled by this code.
+          // All data remains in memory; no request URLs contain credentials.
+          async function get(method, params, maxItems) {
+            if (!['channels','playlistItems','videos'].includes(method)) fail('Invalid API endpoint.');
+            const url = new URL('https://www.googleapis.com/youtube/v3/' + method);
+            url.search = new URLSearchParams(params);
+            let body;
+            try {
+              const res = await fetch(url, {
+                method: 'GET',
+                redirect: 'error',
+                headers: {'x-goog-api-key': key, 'Accept': 'application/json'},
+                signal: AbortSignal.timeout(20000)
+              });
+              if (!res.ok) fail(method + ': HTTP ' + res.status + '. Check quota, API access or source availability.');
+              const type = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+              if (type !== 'application/json' || !res.body) fail(method + ': unexpected response format.');
+              const reader = res.body.getReader();
+              let size = 0;
+              const parts = [];
+              while (true) {
+                const {done, value} = await reader.read();
+                if (done) break;
+                size += value.byteLength;
+                if (size > limit) {
+                  await reader.cancel();
+                  fail(method + ': response exceeded size limit.');
+                }
+                parts.push(Buffer.from(value));
+              }
+              body = JSON.parse(Buffer.concat(parts).toString('utf8'));
+            } catch {
+              fail(method + ': request or JSON validation failed.');
+            }
+            const expectedKind = {channels:'youtube#channelListResponse',
+              playlistItems:'youtube#playlistItemListResponse', videos:'youtube#videoListResponse'}[method];
+            if (body?.kind !== expectedKind || !Array.isArray(body.items) || body.items.length > maxItems) {
+              fail(method + ': unexpected response shape.');
+            }
+            return body.items;
+          }
+
+          // Batch all channel IDs in one request; require an exact identity match.
+          const channels = await get('channels', {
+            part: 'contentDetails',
+            id: sources.map(s => s.id).join(','),
+            fields: 'kind,items(id,contentDetails(relatedPlaylists(uploads)))'
+          }, sources.length);
+          const byId = new Map();
+          for (const c of channels) {
+            const uploads = c?.contentDetails?.relatedPlaylists?.uploads;
+            if (!sources.some(s => s.id === c?.id) ||
+                byId.has(c.id) || typeof uploads !== 'string' || !playlistId.test(uploads)) {
+              fail('Channel metadata did not match the reviewed source list.');
+            }
+            byId.set(c.id, uploads);
+          }
+          if (byId.size !== sources.length) fail('One or more reviewed channels could not be resolved.');
+          if (new Set(byId.values()).size !== sources.length) fail('Unexpected duplicate uploads playlist.');
+
+          // One small uploads page per channel; no broad keyword searches.
+          const candidates = new Map();
+          for (const source of sources) {
+            const items = await get('playlistItems', {
+              part: 'contentDetails',
+              playlistId: byId.get(source.id),
+              maxResults: '10',
+              fields: 'kind,items(contentDetails(videoId))'
+            }, 10);
+            for (const item of items) {
+              const id = item?.contentDetails?.videoId;
+              if (typeof id !== 'string' || !videoId.test(id)) fail('Malformed uploads playlist item.');
+              if (!candidates.has(id)) candidates.set(id, new Set());
+              candidates.get(id).add(source.id);
+            }
+            // Log only the independently researched source name, not API metadata.
+            console.log('Resolved and checked uploads playlist: ' + source.name);
+          }
+          if (!candidates.size || candidates.size > 40) fail('No usable video IDs in the pilot sample.');
+
+          // Re-check public availability and actual uploading channel.
+          // A missing item may have become private or unavailable; do not include it.
+          const videos = await get('videos', {
+            part: 'snippet,status',
+            id: [...candidates.keys()].join(','),
+            fields: 'kind,items(id,snippet(channelId,title,publishedAt,categoryId,liveBroadcastContent),status(privacyStatus))'
+          }, candidates.size);
+          const seen = new Set();
+          let eligible = false;
+          const now = Date.now();
+          for (const v of videos) {
+            const s = v?.snippet;
+            if (!candidates.has(v?.id) || seen.has(v.id)) fail('Unexpected video response identity.');
+            seen.add(v.id);
+            // Ignore non-public, mismatched, live/upcoming and non-music-tagged videos.
+            if (v?.status?.privacyStatus !== 'public' ||
+                !candidates.get(v.id).has(s?.channelId) ||
+                s?.categoryId !== '10' || s?.liveBroadcastContent !== 'none') continue;
+            const t = Date.parse(s?.publishedAt);
+            if (typeof s?.title !== 'string' || !s.title.trim() ||
+                typeof s?.publishedAt !== 'string' || !Number.isFinite(t) || t > now + 60000) {
+              fail('Unexpected public music video metadata format.');
+            }
+            eligible = true;
+          }
+          if (!eligible) fail('No eligible public music-tagged videos in the pilot sample.');
+          console.log('Pilot channel, uploads and public music video metadata validation passed.');
+          console.log('No API response, titles, video IDs, credentials, or media were stored or published.');
+          JS
