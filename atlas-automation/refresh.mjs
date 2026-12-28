@@ -12,8 +12,18 @@ const start=name=>'<!--ESA_GOV_'+name+'_START-->', end=name=>'<!--ESA_GOV_'+name
 const advicePath='/foreign-travel-advice/ethiopia';
 function sourceTimestamp(payload,now){
  const t=payload?.public_updated_at;
- if(payload?.base_path!==advicePath || payload?.withdrawn_notice || typeof t!=='string' || t.length>40 ||
+ const notice=payload?.withdrawn_notice;
+ const hasWithdrawalNotice=notice!=null &&
+   (typeof notice!=='object' ||
+    Array.isArray(notice) ||
+    Object.keys(notice).length>0);
+
+ if(payload?.base_path!==advicePath ||
+   payload?.withdrawn===true ||
+   hasWithdrawalNotice ||
+   typeof t!=='string' || t.length>40 ||
    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/.test(t))return null;
+
  const ms=Date.parse(t);
  return Number.isFinite(ms)&&ms>=Date.UTC(2000,0,1)&&ms<=now.getTime()+60000?new Date(ms).toISOString():null;
 }
