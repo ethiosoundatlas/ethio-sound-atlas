@@ -1,0 +1,70 @@
+// Only the documented GOV.UK Content API is called. No secrets, third-party
+// HTML, medical judgments, raw JSON, or user submissions are published.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import crypto from 'node:crypto';
+import {publicFetch} from './security.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const endpoint='https://www.gov.uk/api/content/foreign-travel-advice/ethiopia';
+const start=name=>'<!--ESA_GOV_'+name+'_START-->', end=name=>'<!--ESA_GOV_'+name+'_END-->';
+const advicePath='/foreign-travel-advice/ethiopia';
+function sourceTimestamp(payload,now){
+ const t=payload?.public_updated_at;
+ if(payload?.base_path!==advicePath || payload?.withdrawn_notice || typeof t!=='string' || t.length>40 ||
+   !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/.test(t))return null;
+ const ms=Date.parse(t);
+ return Number.isFinite(ms)&&ms>=Date.UTC(2000,0,1)&&ms<=now.getTime()+60000?new Date(ms).toISOString():null;
+}
+export function renderStatus(html,payload,now=new Date()){
+ const checked=now.toISOString();
+ let date='Not available',status='Source check failed at '+checked+'. Open the official source.';
+ const stamp=sourceTimestamp(payload,now);
+ if(stamp){
+  date=stamp;
+  status='Source metadata checked '+checked+'. This is not an assessment of safety.';
+ }
+ for(const [name,value] of [['STATUS',status],['DATE',date]]){
+  const a=start(name),b=end(name),i=html.indexOf(a),j=html.indexOf(b);
+  if(i<0||j<i||html.indexOf(a,i+a.length)>=0||html.indexOf(b,j+b.length)>=0)throw Error('Expected exactly one source metadata slot');
+  html=html.slice(0,i+a.length)+value+html.slice(j);
+ }
+ return html;
+}
+const sha=raw=>crypto.createHash('sha256').update(raw).digest('hex');
+export async function stage({source=path.join(root,'docs'),target=path.join(root,'_atlas_site'),manifest=path.join(root,'atlas-automation','manifest.json'),fetcher=publicFetch(['www.gov.uk']),now=new Date()}={}){
+ const m=JSON.parse(await fs.readFile(manifest,'utf8'));
+ const allowed=Object.keys(m).sort();
+ if(!allowed.length||allowed.length>500||allowed.some(n=>!(/^(?:[a-z0-9-]+\.html|styles\.css|client\.js|robots\.txt|CNAME|\.nojekyll)$/.test(n))))throw Error('Invalid manifest');
+ const sourceStat=await fs.lstat(source);
+ if(!sourceStat.isDirectory()||sourceStat.isSymbolicLink())throw Error('Invalid public source directory');
+ const names=(await fs.readdir(source)).sort();
+ if(JSON.stringify(allowed)!==JSON.stringify(names))throw Error('Unexpected or missing public files; regenerate automation manifest when upgrading.');
+ const output=new Map();
+ for(const n of names){
+  const f=path.join(source,n),st=await fs.lstat(f);
+  if(!st.isFile()||st.isSymbolicLink()||st.size>10*1024*1024)throw Error('Unexpected file type or size');
+  const raw=await fs.readFile(f);
+  // GitHub web entry can leave a single newline in .nojekyll. Treat only
+  // empty or newline-only markers as equivalent to the reviewed empty file.
+  if(n==='.nojekyll'&&m[n]===sha(Buffer.alloc(0))&&[ '', '\n', '\r\n' ].includes(raw.toString('utf8'))){
+   output.set(n,Buffer.alloc(0));continue;
+  }
+  if(sha(raw)!==m[n])throw Error('Public file changed from reviewed release: '+n);
+  output.set(n,raw);
+ }
+ let payload=null;
+ try{
+  const resp=await fetcher(endpoint,{signal:AbortSignal.timeout(12000)});
+  if(resp.ok)payload=await resp.json();
+ }catch{ /* Fail closed with dated check failure and the source link. */ }
+ output.set('alerts.html',Buffer.from(renderStatus(output.get('alerts.html').toString('utf8'),payload,now)));
+ // No staging output is published until all release files are checked.
+ await fs.mkdir(target,{recursive:false,mode:0o755});
+ for(const [name,raw] of output)await fs.writeFile(path.join(target,name),raw,{flag:'wx'});
+ return Boolean(sourceTimestamp(payload,now));
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ try{const ok=await stage();console.log(ok?'GOV.UK metadata checked; staged approved files.':'GOV.UK not available; staged source link and explicit failed-check status.');if(process.argv.includes('--verify')&&!ok)process.exitCode=1;}
+ catch(e){console.error('Build blocked: '+e.message);process.exitCode=1}
+}
