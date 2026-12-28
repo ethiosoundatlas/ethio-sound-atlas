@@ -50,3 +50,22 @@
 @media(max-width:960px){.home-split,.v32-hero .hero-grid{grid-template-columns:1fr}.home-split{gap:0}.quote-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.v32-hero .imageframe{min-height:260px}}
 @media(max-width:550px){.marketrow{padding-inline:12px;gap:8px}.market-label{max-width:60px;white-space:normal;font-size:.66rem;line-height:1.2}.market-status{display:none}.v32-hero .imageframe{min-height:195px}.v32-hero{padding-block:24px}.release-line{align-items:flex-start;flex-direction:column;gap:5px}.home-split .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-split .feature{padding:12px;min-height:140px}.home-split .feature h3{font-size:1.05rem}.quote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.region-choice{grid-template-columns:1fr;gap:8px}.watch-card{grid-template-columns:52px minmax(0,1fr);gap:12px}.watch-date{padding:10px 5px}.watch-date strong{font-size:1.6rem}.watch-card h3{font-size:1.2rem}.sitehead .navrow{gap:16px}.topactions{max-width:150px}}
 .gain{color:#18613d}.loss{color:#a53133}.market-quote small{font-size:.73rem}.marketrow .market-quote small{white-space:nowrap}
+
+/* Latest music pilot: scope all layout changes to the new page. */
+.latest-music-page .latest-panel{position:relative;margin-bottom:12px;max-width:100%}
+.latest-music-page .latest-panel h2{font-size:1.42rem}
+.latest-music-page .latest-panel p{max-width:950px}
+.latest-music-page .latest-attribution{display:inline-block;margin-bottom:6px}
+.latest-music-page .latest-attribution img{width:196px;height:70px;object-fit:contain}
+.latest-music-page .latest-privacy-details{max-width:980px;border-top:1px solid var(--line);padding:12px 0}
+.latest-music-page .latest-privacy-details summary{cursor:pointer;font-weight:700;color:#185845}
+.latest-music-page .latest-consent-actions{margin-top:6px}
+.latest-music-page .latest-controls{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.latest-music-page .latest-status{margin:10px 0;color:var(--muted)}
+.latest-music-page .latest-status[data-state="error"],.latest-music-page .latest-status[data-state="delayed"]{color:#744c20;background:#fff0d4;border:1px solid #e3c999;border-radius:9px;padding:10px 13px}
+.latest-music-page .latest-upload{display:flex;flex-direction:column;gap:6px}
+.latest-music-page .latest-upload h3{line-height:1.4;overflow-wrap:anywhere}
+.latest-music-page .latest-upload .actions{margin-top:auto}
+.latest-music-page .latest-upload .pill{align-self:flex-start}
+.latest-music-page [hidden]{display:none!important}
+@media(max-width:650px){.latest-music-page .latest-controls{grid-template-columns:minmax(0,1fr)}}
