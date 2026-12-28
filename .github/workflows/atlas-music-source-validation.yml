@@ -1,0 +1,102 @@
+name: Atlas music source validation
+
+# Connection and response-shape test only. No discovery data is persisted.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: atlas-music-source-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate YouTube metadata access
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Test restricted YouTube Data API key
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          const fail = (message) => {
+            console.error(message);
+            process.exit(1);
+          };
+          const key = process.env.YOUTUBE_API_KEY;
+          if (!key) fail('Missing repository secret YOUTUBE_API_KEY.');
+          if (!/^[A-Za-z0-9_-]{20,128}$/.test(key)) {
+            fail('Unexpected API key format. Check the stored secret.');
+          }
+
+          // One metadata search; no media, artwork, captions, or audio.
+          // The API key is passed only in a header, never in the URL.
+          const url = new URL('https://www.googleapis.com/youtube/v3/search');
+          url.search = new URLSearchParams({
+            part: 'snippet',
+            type: 'video',
+            q: 'Ethiopian music',
+            maxResults: '5',
+            fields: 'kind,items(id(kind,videoId),snippet(channelId,title,publishedAt))'
+          });
+          const limit = 256 * 1024;
+
+          try {
+            const response = await fetch(url, {
+              method: 'GET',
+              redirect: 'error',
+              headers: {
+                'x-goog-api-key': key,
+                'Accept': 'application/json'
+              },
+              signal: AbortSignal.timeout(20000)
+            });
+            if (!response.ok) {
+              if (response.status === 400) fail('YouTube API returned HTTP 400. Check the API request or key.');
+              if (response.status === 401 || response.status === 403) {
+                fail('YouTube API access denied. Check API enablement, key restrictions and quota.');
+              }
+              if (response.status === 429) fail('YouTube API rate limit reached.');
+              fail('YouTube API returned an unsuccessful HTTP status.');
+            }
+            const type = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+            if (type !== 'application/json' || !response.body) fail('Unexpected API response format.');
+            const reader = response.body.getReader();
+            const chunks = [];
+            let size = 0;
+            while (true) {
+              const {done, value} = await reader.read();
+              if (done) break;
+              size += value.byteLength;
+              if (size > limit) {
+                await reader.cancel();
+                fail('YouTube API response exceeded the allowed size.');
+              }
+              chunks.push(Buffer.from(value));
+            }
+            const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+            if (body?.kind !== 'youtube#searchListResponse' ||
+                !Array.isArray(body.items) || body.items.length === 0 ||
+                body.items.length > 5 ||
+                !body.items.every(item =>
+                  item?.id?.kind === 'youtube#video' &&
+                  /^[A-Za-z0-9_-]{11}$/.test(item.id.videoId) &&
+                  /^UC[A-Za-z0-9_-]{22}$/.test(item?.snippet?.channelId) &&
+                  typeof item?.snippet?.title === 'string' &&
+                  item.snippet.title.trim().length > 0 &&
+                  typeof item?.snippet?.publishedAt === 'string' &&
+                  Number.isFinite(Date.parse(item.snippet.publishedAt))
+                )) {
+              fail('YouTube returned no usable search metadata or an unexpected response shape.');
+            }
+            // Do not print API data or the key, or write artifacts or files.
+            console.log('YouTube API connection and video metadata format verified.');
+            console.log('No candidate data was retained or published.');
+          } catch {
+            fail('YouTube request or response validation failed. Check network access or response format.');
+          }
+          JS
