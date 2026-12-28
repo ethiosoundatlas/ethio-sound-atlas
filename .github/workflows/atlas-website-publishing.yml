@@ -1,7 +1,9 @@
 name: Atlas website publishing
 
-# Stage 2: manual testing only. Nothing publishes unless explicitly selected.
+# Scheduled publishing and optional manual publishing.
 on:
+  schedule:
+    - cron: '23 */6 * * *'
   workflow_dispatch:
     inputs:
       publish:
@@ -42,7 +44,7 @@ jobs:
   deploy:
     name: Publish verified website
     needs: build
-    if: github.ref == 'refs/heads/main' && inputs.publish == true
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
