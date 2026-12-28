@@ -1,0 +1,77 @@
+name: Atlas advisory source validation
+
+# Manual, metadata-schema diagnostics only. No source text is retained or published.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    name: Check U.S. and Canadian official advisory APIs
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout reviewed repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Inspect public response schemas without retaining source content
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import {publicFetch} from './atlas-automation/security.mjs';
+          const sources=[
+            {name:'United States',url:'https://cadataapi.state.gov/api/TravelAdvisories',host:'cadataapi.state.gov'},
+            {name:'Canada',url:'https://www.international.gc.ca/opendata/data/v2/countries',host:'www.international.gc.ca'}
+          ];
+          const type=v=>v===null?'null':Array.isArray(v)?'array':typeof v;
+          const safeKeys=o=>Object.keys(o).filter(k=>/^[a-zA-Z_][a-zA-Z0-9_-]{0,55}$/.test(k)).slice(0,35);
+          const shape=o=>safeKeys(o).map(k=>k+':'+type(o[k])).join(', ');
+          const isTarget=s=>typeof s==='string'&&(
+            /^(?:ethiopia|federal democratic republic of ethiopia|éthiopie|ET|ETH)$/iu.test(s.trim())||
+            /^(?:ethiopia|éthiopie)\s+-/iu.test(s.trim())||
+            /^https:\/\/(?:travel\.state\.gov|travel\.gc\.ca)\/[^?#]*?(?:destination\.eth\.html|\/ethiopia(?:\.html)?)(?:[?#]|$)/iu.test(s)
+          );
+          function findCandidates(root){
+            const found=[],visited=new Set(); let count=0;
+            function visit(v,depth){
+              if(!v||typeof v!=='object'||depth>7||visited.has(v)||count++>15000)return;
+              visited.add(v);
+              if(Array.isArray(v)){
+                for(const x of v.slice(0,3000))visit(x,depth+1);
+                return;
+              }
+              for(const [k,x] of Object.entries(v).slice(0,3000)){
+                if(/^(?:et|eth|ethiopia)$/i.test(k)&&x&&typeof x==='object')found.push(x);
+              }
+              if(Object.values(v).some(isTarget))found.push(v);
+              for(const x of Object.values(v).slice(0,3000))visit(x,depth+1);
+            }
+            visit(root,0);
+            return [...new Set(found)].slice(0,3);
+          }
+          async function check(s){
+            console.log(s.name+': requesting documented public endpoint.');
+            try{
+              const resp=await publicFetch([s.host])(s.url,{signal:AbortSignal.timeout(12000)});
+              if(!resp.ok){console.warn('::warning title='+s.name+' source validation::HTTP '+(Number.isInteger(resp.status)?resp.status:'failure')+'; no advisory data retained.');return;}
+              const data=await resp.json();
+              console.log(s.name+': JSON parsed; root type '+type(data));
+              if(data&&typeof data==='object'&&!Array.isArray(data))console.log(s.name+': root field types: '+shape(data));
+              if(Array.isArray(data))console.log(s.name+': item count '+data.length);
+              const found=findCandidates(data);
+              console.log(s.name+': Ethiopia candidate record count (capped at three): '+found.length);
+              for(const item of found)console.log(s.name+': candidate field types: '+shape(item));
+              if(!found.length)console.warn('::warning title='+s.name+' source validation::Could not identify Ethiopia from the supported identity hints. Keep direct-link status.');
+            }catch{
+              console.warn('::warning title='+s.name+' source validation::Endpoint response unavailable, unsupported or over size limit. Keep direct-link status.');
+            }
+          }
+          await Promise.all(sources.map(check));
+          console.log('Diagnostic complete. No source text, advisory levels, raw responses, credentials or website artifacts were retained or published.');
+          JS
