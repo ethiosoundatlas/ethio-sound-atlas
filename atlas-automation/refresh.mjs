@@ -13,23 +13,15 @@ const advicePath='/foreign-travel-advice/ethiopia';
 function sourceTimestamp(payload,now){
  const t=payload?.public_updated_at;
  const notice=payload?.withdrawn_notice;
- const hasWithdrawalNotice=notice!=null &&
-   (typeof notice!=='object' ||
-    Array.isArray(notice) ||
-    Object.keys(notice).length>0);
-
- if(payload?.base_path!==advicePath ||
-   payload?.withdrawn===true ||
-   hasWithdrawalNotice ||
-   typeof t!=='string' || t.length>40 ||
+ const hasWithdrawalNotice=notice!=null && (typeof notice!=='object' || Array.isArray(notice) || Object.keys(notice).length>0);
+ if(payload?.base_path!==advicePath || payload?.withdrawn===true || hasWithdrawalNotice || typeof t!=='string' || t.length>40 ||
    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/.test(t))return null;
-
  const ms=Date.parse(t);
  return Number.isFinite(ms)&&ms>=Date.UTC(2000,0,1)&&ms<=now.getTime()+60000?new Date(ms).toISOString():null;
 }
 export function renderStatus(html,payload,now=new Date()){
  const checked=now.toISOString();
- let date='Not available',status='Source check failed at '+checked+'. Open the official source.';
+ let date='Not available',status='Source temporarily unavailable or could not be validated. Attempted '+checked+'. Consult the official source directly.';
  const stamp=sourceTimestamp(payload,now);
  if(stamp){
   date=stamp;
@@ -79,7 +71,19 @@ export async function stage({source=path.join(root,'docs'),target=path.join(root
  for(const [name,raw] of output)await fs.writeFile(path.join(target,name),raw,{flag:'wx'});
  return Boolean(sourceTimestamp(payload,now));
 }
+// Package integrity and reviewed event validation remain fatal. A remote advisory
+// failure has its own explicit unavailable state; never republish a stale date.
+export async function runPublishing(options={},logger=console){
+ try{
+  const ok=await stage(options);
+  if(ok)logger.log('GOV.UK metadata checked; staged approved files.');
+  else logger.warn('::warning title=Official UK travel metadata unavailable::Source date withheld; direct official link retained. Approved website package staged.');
+  return 0;
+ }catch(e){
+  logger.error('Build blocked: '+e.message);
+  return 1;
+ }
+}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- try{const ok=await stage();console.log(ok?'GOV.UK metadata checked; staged approved files.':'GOV.UK not available; staged source link and explicit failed-check status.');if(process.argv.includes('--verify')&&!ok)process.exitCode=1;}
- catch(e){console.error('Build blocked: '+e.message);process.exitCode=1}
+ process.exitCode=await runPublishing();
 }
