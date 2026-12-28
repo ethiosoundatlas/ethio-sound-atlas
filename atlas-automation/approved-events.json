@@ -45,6 +45,36 @@
       "source": "Eventbrite",
       "source_url": "https://www.eventbrite.com/e/abdu-kiar-concert-tickets-2007182344424",
       "reviewed_on": "2026-12-28"
+    },
+    {
+      "id": "globalfest-either-orchestra-nyc-2027",
+      "status": "approved",
+      "title": "Either/Orchestra at globalFEST",
+      "category": "Festival",
+      "venue": "David Geffen Hall, Lincoln Center",
+      "city": "New York, NY, USA",
+      "organizer": "globalFEST and Lincoln Center",
+      "start": "2027-01-17T19:00:00-05:00",
+      "end": null,
+      "timezone": "America/New_York",
+      "source": "Lincoln Center",
+      "source_url": "https://lincolncenter.org/series/lincoln-center-presents/globalfest-320",
+      "reviewed_on": "2026-12-28"
+    },
+    {
+      "id": "debre-damo-vinterjazz-copenhagen-2027",
+      "status": "approved",
+      "title": "Vinterjazz: Debre Damo Dining Orchestra",
+      "category": "Concert",
+      "venue": "Spillestedet Stengade",
+      "city": "Copenhagen, Denmark",
+      "organizer": "Spillestedet Stengade",
+      "start": "2027-01-29T20:00:00+01:00",
+      "end": "2027-01-30T02:00:00+01:00",
+      "timezone": "Europe/Copenhagen",
+      "source": "Spillestedet Stengade",
+      "source_url": "https://www.stengade.dk/show/2027/1/29/vinterjazz-debre-damo-dining-orchestra",
+      "reviewed_on": "2026-12-28"
     }
   ]
 }

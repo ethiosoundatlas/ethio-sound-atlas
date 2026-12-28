@@ -23,6 +23,29 @@ for(const root of document.querySelectorAll('[data-filter-root]')){
 }
 for(const e of document.querySelectorAll('[data-event-end]'))if(!(Date.parse(e.dataset.eventEnd)>Date.now()&&Date.parse(e.dataset.eventExpiry)>Date.now()))e.hidden=true;
 const $=id=>document.getElementById(id);
+// Progressive enhancement: without JS, the navigation remains visible.
+const menu=$('menu-toggle'),nav=$('atlas-nav');
+if(menu&&nav){
+ const narrow=matchMedia('(max-width: 760px)'),more=nav.querySelector('.more-menu');
+ const close=()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('menu-open');if(more)more.open=false;};
+ menu.hidden=false;nav.classList.add('nav-enhanced');close();
+ menu.addEventListener('click',()=>{if(menu.getAttribute('aria-expanded')==='true')close();else{menu.setAttribute('aria-expanded','true');nav.classList.add('menu-open');}});
+ narrow.addEventListener('change',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(more?.open){more.open=false;more.querySelector('summary').focus();}else if(narrow.matches&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus();}}});
+ document.addEventListener('click',e=>{if(more?.open&&!more.contains(e.target))more.open=false;});
+}
+function expireEvents(){
+ for(const root of document.querySelectorAll('[data-reviewed-events]')){
+  const entries=[...root.querySelectorAll('[data-event-end]')];
+  for(const e of entries)e.hidden=!(Date.parse(e.dataset.eventEnd)>Date.now()&&Date.parse(e.dataset.eventExpiry)>Date.now());
+  const empty=root.querySelector('[data-reviewed-empty]'),count=root.querySelector('[data-reviewed-count]');
+  const visible=entries.filter(e=>!e.hidden).length;
+  if(empty)empty.hidden=visible!==0;
+  if(count)count.textContent=visible+' current listing'+(visible===1?'':'s');
+ }
+}
+expireEvents();setInterval(expireEvents,60000);
+
 if($('fx-data')){
  const {rates,date}=JSON.parse($('fx-data').dataset.json);
  const age=date?Date.now()-Date.parse(date+'T00:00:00Z'):Infinity, fresh=Number.isFinite(age)&&age>=-86400000&&age<4*86400000;
@@ -41,14 +64,31 @@ if($('fx-data')){
  $('threshold-clear').addEventListener('click',()=>{try{localStorage.removeItem(key);threshold=null;$('threshold-value').value='';check()}catch{$('threshold-result').textContent='Browser storage unavailable.'}});check();
 }
 if($('submit-form')){
- const form=$('submit-form');
+ const form=$('submit-form');let prepared=null;
+ form.addEventListener('input',()=>{prepared=null;$('submission-draft').hidden=true;$('submit-status').textContent='';});
+ $('copy-submission').addEventListener('click',async()=>{
+  if(!prepared)return;
+  try{await navigator.clipboard.writeText($('submission-message').value);$('submit-status').textContent='Message copied. Open your email app, paste and send.'}
+  catch{$('submission-message').focus();$('submission-message').select();$('submit-status').textContent='Select and copy the prepared message manually.'}
+ });
+ $('download-submission').addEventListener('click',()=>{
+  if(!prepared)return;
+  const blob=new Blob([JSON.stringify(prepared,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='ethio-sound-atlas-submission.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('submit-status').textContent='Optional JSON file downloaded. The submission has not been sent.';
+ });
+
  form.addEventListener('submit',e=>{
  e.preventDefault();
  const fd=new FormData(form),field=k=>String(fd.get(k)||'').trim(),data={type:field('type'),title:field('title'),source:field('source'),event_details:field('event_details'),tickets:field('tickets'),notes:field('notes')};
  const valid=v=>{try{const u=new URL(v);return v.length<=1000&&!/[\u0000-\u0020\u007f\\]/.test(v)&&u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&/^([a-z0-9-]+\.)+[a-z][a-z0-9-]*$/.test(u.hostname)&&!(/\.(local|localhost|internal|lan|home|test|invalid|onion|arpa)$/.test(u.hostname))}catch{return false}};
  const textOK=(v,n)=>v.length<=n&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(v);
- if(!['Event','Artist','Recording','Film','Fashion','Broadcast','Announcement','Correction','Other'].includes(data.type)||!data.title||!data.notes||!textOK(data.title,180)||!textOK(data.event_details,240)||!textOK(data.notes,1600)||!fd.get('confirm')||!valid(data.source)||(data.tickets&&!valid(data.tickets))){$('submit-status').textContent='Check the required fields, limits and public HTTPS links.';return}
- const blob=new Blob([JSON.stringify({schema:'esa-submission-v1',status:'pending',created_at:new Date().toISOString(),...data},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ethio-sound-atlas-submission.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('submit-status').textContent='Submission file prepared. It has not been sent or published.';
+ if(!['Event','Artist','Recording','Film','Fashion','Broadcast','Announcement','Correction','Other'].includes(data.type)||!data.title||!data.notes||!textOK(data.title,180)||!textOK(data.event_details,240)||!textOK(data.notes,1600)||!fd.get('confirm')||!valid(data.source)||(data.tickets&&!valid(data.tickets))){prepared=null;$('submission-draft').hidden=true;$('submit-status').textContent='Check the required fields, limits and public HTTPS links.';return}
+ prepared={schema:'esa-submission-v1',status:'pending',created_at:new Date().toISOString(),...data};
+ $('submission-message').value=['Ethio Sound Atlas submission','Type: '+data.type,'Title: '+data.title,'Official source: '+data.source,'Event details: '+(data.event_details||'Not provided'),'Tickets: '+(data.tickets||'Not provided'),'Notes: '+data.notes].join('\n');
+ $('submission-draft').hidden=false;$('submit-status').textContent='Message prepared. Copy it into an email to Atlas and send it yourself.';
+ $('submission-message').focus();
+
  });
  form.querySelector('button[type=submit]').disabled=false;
 }
@@ -196,3 +236,85 @@ if ($('latest-load')) {
  setInterval(()=>{if(snapshot)render();},60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&snapshot)render();});
 }
+
+// Clock and Ethiopian calendar: no geolocation, network, storage or remote data.
+// Explicitly verify calendar support; never show Gregorian dates as Ethiopian.
+(function atlasClock(){
+ const header=document.getElementById('atlas-header-clock');
+ const grid=document.getElementById('clock-grid');
+ if(!header&&!grid)return;
+ const zones=new Set(['Africa/Addis_Ababa','America/New_York','Europe/London','Asia/Dubai','America/Toronto','Africa/Nairobi']);
+ const addis='Africa/Addis_Ababa';
+ const format=document.getElementById('clock-format'),formatField=document.getElementById('clock-format-field');
+ const status=document.getElementById('clock-status'),ethiopic=document.getElementById('ethiopic-date'),native=document.getElementById('ethiopic-native'),gregorian=document.getElementById('gregorian-date');
+ let clockFormatters=[],headerFormatter,gregorianFormat,ethiopicFormat,amharicFormat;
+ const makeTime=(zone,hour12,seconds=false)=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit',...(seconds?{second:'2-digit'}:{}),...(hour12?{hour12:true}:{hourCycle:'h23'})});
+ const makeDate=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ function calendarFormat(locale){
+  const f=new Intl.DateTimeFormat(locale,{calendar:'ethiopic',timeZone:addis,year:'numeric',month:'long',day:'numeric',numberingSystem:'latn'});
+  return f.resolvedOptions().calendar==='ethiopic'?f:null;
+ }
+ function offsetFormat(zone){
+  try{return new Intl.DateTimeFormat('en-US',{timeZone:zone,timeZoneName:'shortOffset'})}
+  catch{return new Intl.DateTimeFormat('en-US',{timeZone:zone,timeZoneName:'short'})}
+ }
+ function configure(){
+  if(!grid)return;
+  const hour12=format.value!=='24';
+  clockFormatters=[...grid.querySelectorAll('[data-clock-zone]')].map(card=>{
+   const zone=card.dataset.clockZone;
+   if(!zones.has(zone))throw Error('Unknown clock zone');
+   return {card,time:makeTime(zone,hour12,true),date:makeDate(zone),offset:offsetFormat(zone)};
+  });
+ }
+ function renderCalendar(now){
+  gregorian.textContent=gregorianFormat.format(now);
+  if(!ethiopicFormat){ethiopic.textContent='Ethiopian calendar unavailable on this browser';native.hidden=true;return}
+  const parts=ethiopicFormat.formatToParts(now);
+  const part=type=>parts.find(x=>x.type===type)?.value;
+  const month=part('month'),day=part('day'),year=part('year');
+  ethiopic.textContent=month&&day&&year?month+' '+day+', '+year+' E.C.':'Ethiopian calendar unavailable on this browser';
+  if(amharicFormat&&month&&day&&year){native.textContent=amharicFormat.format(now);native.hidden=false;}else native.hidden=true;
+ }
+ function render(){
+  const now=new Date();
+  if(!Number.isFinite(now.getTime()))throw Error('Invalid device time');
+  if(header&&headerFormatter){header.textContent='Addis '+headerFormatter.format(now);header.dateTime=now.toISOString();header.hidden=false;}
+  if(!grid)return;
+  for(const {card,time,date,offset} of clockFormatters){
+   const t=card.querySelector('[data-clock-time]');t.textContent=time.format(now);t.dateTime=now.toISOString();
+   card.querySelector('[data-clock-date]').textContent=date.format(now);
+   card.querySelector('[data-clock-offset]').textContent=offset.formatToParts(now).find(x=>x.type==='timeZoneName')?.value||'Local time';
+  }
+  renderCalendar(now);
+ }
+ function fail(){
+  if(header)header.hidden=true;
+  if(grid){grid.hidden=true;formatField.hidden=true;status.hidden=false;status.textContent='Current time could not be displayed. Check your browser and device clock.';ethiopic.textContent='Unavailable';native.hidden=true;gregorian.textContent='Unavailable';}
+ }
+ try{
+  if(header)headerFormatter=makeTime(addis,true);
+  if(grid){
+   gregorianFormat=new Intl.DateTimeFormat('en-US',{timeZone:addis,calendar:'gregory',weekday:'long',month:'long',day:'numeric',year:'numeric'});
+   try{ethiopicFormat=calendarFormat('en-US');amharicFormat=calendarFormat('am-ET');if(amharicFormat&&!amharicFormat.resolvedOptions().locale.startsWith('am'))amharicFormat=null;}catch{ethiopicFormat=null;amharicFormat=null;}
+   configure();grid.hidden=false;formatField.hidden=false;status.hidden=true;
+   format.addEventListener('change',()=>{try{configure();render()}catch{fail()}});
+  }
+  render();setInterval(()=>{try{render()}catch{fail()}},grid?1000:15000);
+ }catch{fail()}
+})();
+
+// Homepage market references: accessible native horizontal scrolling, no data fetch.
+// The current release never invents market quotes or performs automatic scrolling.
+(function marketPreview(){
+ const bar=document.getElementById('market-preview'),list=document.getElementById('market-preview-quotes'),button=document.getElementById('market-preview-toggle');
+ if(!bar||!list||!button)return;
+ button.hidden=false;
+ button.addEventListener('click',()=>{
+  const expanded=button.getAttribute('aria-expanded')==='true';
+  list.hidden=expanded;
+  if(expanded)bar.classList.add('market-preview-collapsed');else bar.classList.remove('market-preview-collapsed');
+  button.setAttribute('aria-expanded',String(!expanded));
+  button.textContent=expanded?'Show':'Hide';
+ });
+})();
