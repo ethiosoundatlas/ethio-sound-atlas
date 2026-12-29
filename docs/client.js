@@ -16,10 +16,25 @@ const homeSearch=document.getElementById('atlas-search-form');
 if(homeSearch){homeSearch.addEventListener('submit',e=>{e.preventDefault();location.assign('search.html?q='+encodeURIComponent(homeSearch.elements.q.value.slice(0,200)))});homeSearch.querySelector('button[type=submit]').disabled=false;}
 for(const root of document.querySelectorAll('[data-filter-root]')){
  const input=root.querySelector('[data-search-input]'), selects=[...root.querySelectorAll('[data-filter]')],items=[...root.querySelectorAll('[data-item]')];
- const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().trim();
+ const normalize=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
  const params=new URLSearchParams(location.search);input.value=(params.get('q')||'').slice(0,200);
- function update(){const q=normalize(input.value);let count=0;for(const item of items){const match=(!item.dataset.broadcastDate||Date.parse(item.dataset.broadcastDate+'T00:00:00Z')+2*86400000>Date.now())&&normalize(item.dataset.search).includes(q)&&selects.every(s=>!s.value||item.dataset[s.dataset.filter]===s.value);item.hidden=!match;if(match)count++}root.querySelector('[data-count]').textContent=count+' of '+items.length+' entries';root.querySelector('[data-empty]').hidden=count!==0;}
- input.addEventListener('input',update);selects.forEach(s=>s.addEventListener('change',update));root.querySelector('[data-reset]').addEventListener('click',()=>{input.value='';selects.forEach(s=>s.value='');update()});update();
+ const az=root.querySelector('[data-artist-az]'), directory=root.querySelector('[data-artist-directory]'), letters=az?[...az.querySelectorAll('[data-letter]')]:[];
+ let initial='';
+ if(directory&&az){
+  const name=item=>item.querySelector('.directory-name')?.textContent||'';
+  // The source is already alphabetical; new entries are sorted again at runtime.
+  items.sort((a,b)=>name(a).localeCompare(name(b),'en',{sensitivity:'base'}));
+  for(const item of items){item.dataset.initial=normalize(name(item)).charAt(0).toUpperCase();directory.append(item);}
+  for(const button of letters){button.disabled=Boolean(button.dataset.letter&&!items.some(item=>item.dataset.initial===button.dataset.letter));button.addEventListener('click',()=>{initial=button.dataset.letter;update();});}
+  az.hidden=false;
+ }
+ function update(){
+  const q=normalize(input.value);let count=0;
+  for(const item of items){const match=(!item.dataset.broadcastDate||Date.parse(item.dataset.broadcastDate+'T00:00:00Z')+2*86400000>Date.now())&&normalize(item.dataset.search).includes(q)&&selects.every(s=>!s.value||item.dataset[s.dataset.filter]===s.value)&&(!initial||item.dataset.initial===initial);item.hidden=!match;if(match)count++}
+  for(const button of letters)button.setAttribute('aria-pressed',String(button.dataset.letter===initial));
+  root.querySelector('[data-count]').textContent=count+' of '+items.length+(directory?' artists':' entries');root.querySelector('[data-empty]').hidden=count!==0;
+ }
+ input.addEventListener('input',update);selects.forEach(s=>s.addEventListener('change',update));root.querySelector('[data-reset]').addEventListener('click',()=>{input.value='';selects.forEach(s=>s.value='');initial='';update()});update();
 }
 for(const e of document.querySelectorAll('[data-event-end]'))if(!(Date.parse(e.dataset.eventEnd)>Date.now()&&Date.parse(e.dataset.eventExpiry)>Date.now()))e.hidden=true;
 const $=id=>document.getElementById(id);
@@ -31,7 +46,7 @@ if(menu&&nav){
  menu.hidden=false;nav.classList.add('nav-enhanced');close();
  menu.addEventListener('click',()=>{if(menu.getAttribute('aria-expanded')==='true')close();else{menu.setAttribute('aria-expanded','true');nav.classList.add('menu-open');}});
  narrow.addEventListener('change',close);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(more?.open){more.open=false;more.querySelector('summary').focus();}else if(narrow.matches&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus();}}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(nav.querySelector('[data-nav-panel]:not([hidden])')||document.getElementById('atlas-quick-dialog')?.open)return;if(more?.open){more.open=false;more.querySelector('summary').focus();}else if(narrow.matches&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus();}}});
  document.addEventListener('click',e=>{if(more?.open&&!more.contains(e.target))more.open=false;});
 }
 function expireEvents(){
@@ -304,17 +319,128 @@ if ($('latest-load')) {
  }catch{fail()}
 })();
 
-// Homepage market references: accessible native horizontal scrolling, no data fetch.
-// The current release never invents market quotes or performs automatic scrolling.
+// Market source carousel: never fetch or fabricate quotes. Move between existing
+// references slowly; honor reduced motion, focus, pointer and pause controls.
 (function marketPreview(){
  const bar=document.getElementById('market-preview'),list=document.getElementById('market-preview-quotes'),button=document.getElementById('market-preview-toggle');
  if(!bar||!list||!button)return;
+ const controls=document.getElementById('atlas-market-rotation'),prev=document.getElementById('atlas-market-prev'),next=document.getElementById('atlas-market-next'),pause=document.getElementById('atlas-market-pause');
  button.hidden=false;
  button.addEventListener('click',()=>{
   const expanded=button.getAttribute('aria-expanded')==='true';
   list.hidden=expanded;
+  if(controls)controls.hidden=expanded;
   if(expanded)bar.classList.add('market-preview-collapsed');else bar.classList.remove('market-preview-collapsed');
-  button.setAttribute('aria-expanded',String(!expanded));
-  button.textContent=expanded?'Show':'Hide';
+  button.setAttribute('aria-expanded',String(!expanded));button.textContent=expanded?'Show':'Hide';
  });
+ if(!controls||!prev||!next||!pause||typeof matchMedia!=='function')return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=reduce.matches,hover=false,focused=false,interacting=false;
+ const state=()=>{pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Resume market ticker':'Pause market ticker');pause.setAttribute('aria-pressed',String(paused));};
+ const max=()=>Math.max(0,list.scrollWidth-list.clientWidth);
+ function move(dir){
+  if(list.hidden||max()<2)return;
+  const first=list.querySelector('.market-preview-quote'),step=first?.getBoundingClientRect().width||120;
+  let dest=dir>0?(list.scrollLeft>=max()-2?0:Math.min(max(),list.scrollLeft+step)):(list.scrollLeft<=2?max():Math.max(0,list.scrollLeft-step));
+  list.scrollTo({left:dest,behavior:reduce.matches?'instant':'smooth'});
+ }
+ controls.hidden=false;state();
+ prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+ pause.addEventListener('click',()=>{paused=!paused;state();});
+ list.addEventListener('pointerenter',()=>{hover=true;});list.addEventListener('pointerleave',()=>{hover=false;});
+ list.addEventListener('focusin',()=>{focused=true;});list.addEventListener('focusout',e=>{if(!list.contains(e.relatedTarget))focused=false;});
+ list.addEventListener('pointerdown',()=>{interacting=true;});
+ document.addEventListener('pointerup',()=>{interacting=false;});document.addEventListener('pointercancel',()=>{interacting=false;});
+ reduce.addEventListener?.('change',e=>{if(e.matches){paused=true;state();}});
+ setInterval(()=>{if(!paused&&!hover&&!focused&&!interacting&&!document.hidden&&!list.hidden&&max()>2)move(1);},4200);
+})();
+// V3.4 interface language pilot. Only tagged UI strings switch; the original
+// article language remains untouched. Preference stays on the visitor's device.
+(function atlasInterfaceLanguage(){
+ const control=document.getElementById('atlas-interface-language');if(!control)return;
+ const notice=document.getElementById('atlas-language-notice');
+ const translated=Array.from(document.querySelectorAll('[data-am]')).map(el=>({el,en:el.textContent,am:el.dataset.am}));
+ const key='esa-interface-language';
+ function apply(value){const am=value==='am';control.value=am?'am':'en';
+  for(const {el,en,am:label} of translated){el.textContent=am?label:en;el.lang=am?'am':'en';}
+  if(notice)notice.hidden=!am;
+  const search=document.querySelector('#atlas-search-form input');if(search){search.placeholder=am?'አርቲስቶችን፣ ሙዚቃን ወይም ባህልን ፈልግ':'Search artists, recordings or culture';search.lang=am?'am':'en';}
+ }
+ let saved='en';try{saved=localStorage.getItem(key)||'en'}catch{}
+ if(!['en','am'].includes(saved))saved='en';
+ control.disabled=false;apply(saved);
+ control.addEventListener('change',()=>{apply(control.value);try{localStorage.setItem(key,control.value)}catch{}});
+})();
+
+// Contextual navigation: top-level anchors still navigate directly. Buttons
+// disclose the supplementary menus; hover is enabled only on fine pointers.
+(function atlasContextMenus(){
+ const nav=document.getElementById('atlas-nav');if(!nav)return;
+ const groups=Array.from(nav.querySelectorAll('[data-atlas-menu]')).map(root=>({root,button:root.querySelector('[data-nav-disclose]'),panel:root.querySelector('[data-nav-panel]')}));
+ if(!groups.length||typeof matchMedia!=='function')return;
+ const desktop=matchMedia('(min-width:761px) and (hover:hover) and (pointer:fine)');
+ let active=null,timer;
+ function cancel(){if(timer!==undefined){clearTimeout(timer);timer=undefined;}}
+ function close(restore=false){
+  cancel();if(!active)return;
+  const n=active;active=null;n.button.setAttribute('aria-expanded','false');n.panel.hidden=true;n.root.classList.remove('flyout-active');
+  if(restore)n.button.focus();
+ }
+ function open(n){cancel();if(active===n)return;close();active=n;n.panel.hidden=false;n.button.setAttribute('aria-expanded','true');n.root.classList.add('flyout-active');}
+ function deferClose(n){cancel();timer=setTimeout(()=>{if(active===n&&!n.root.contains(document.activeElement))close();},300);}
+ for(const n of groups){
+  if(!n.button||!n.panel)continue;
+  n.button.hidden=false;
+  n.button.addEventListener('click',()=>active===n?close():open(n));
+  n.root.addEventListener('pointerenter',e=>{if(desktop.matches&&e.pointerType==='mouse')open(n);});
+  n.root.addEventListener('pointerleave',e=>{if(desktop.matches&&e.pointerType==='mouse')deferClose(n);});
+  n.panel.addEventListener('pointerenter',cancel);
+  n.panel.addEventListener('pointerleave',e=>{if(desktop.matches&&e.pointerType==='mouse')deferClose(n);});
+ }
+ nav.addEventListener('focusout',e=>{if(active&&!active.root.contains(e.relatedTarget))close();});
+ document.addEventListener('click',e=>{if(active&&!active.root.contains(e.target))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){close(true);}});
+ const mobile=document.getElementById('menu-toggle');mobile?.addEventListener('click',()=>{if(mobile.getAttribute('aria-expanded')==='false')close();});
+ desktop.addEventListener?.('change',()=>close());
+})();
+
+// Fast local catalog suggestions. All result labels are rendered as text and
+// every destination is restricted to a known relative HTML page and optional q.
+(function atlasQuickSearch(){
+ const trigger=document.getElementById('atlas-quick-search'),dialog=document.getElementById('atlas-quick-dialog'),input=document.getElementById('atlas-quick-input'),list=document.getElementById('atlas-quick-results'),status=document.getElementById('atlas-quick-status'),all=document.getElementById('atlas-quick-all'),closer=document.getElementById('atlas-quick-close');
+ if(!trigger||!dialog||!input||!list||!status||!all||!closer||typeof dialog.showModal!=='function'||typeof ATLAS_SEARCH_INDEX==='undefined')return;
+ const filters=Array.from(dialog.querySelectorAll('[data-quick-kind]'));
+ const norm=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
+ const validKinds=new Set(['Artist','Music','Watch','Events','Culture','Community','Archive','Guide']);
+ const validPath=/^[a-z0-9-]+\.html(?:\?q=[A-Za-z0-9_%+.'’(),:;!~*\-]*)?$/u;
+ const items=ATLAS_SEARCH_INDEX.filter(x=>x&&validKinds.has(x.kind)&&typeof x.title==='string'&&typeof x.path==='string'&&validPath.test(x.path));
+ const current=x=>!x.until||Date.parse(x.until+'T00:00:00Z')+2*86400000>Date.now();
+ const labels={Artist:'Artist',Music:'Music',Watch:'Watch',Events:'Events',Culture:'Culture',Community:'Community',Archive:'Archive',Guide:'Guide'};
+ let kind='All';
+ function dest(path){if(document.body.dataset.atlasPreview==='true'){const url=new URL(path,'https://ethiosoundatlas.com/');const section={'/community.html':'#preview-community','/archive.html':'#preview-archive','/contact.html':'#preview-contact'}[url.pathname];return section||url.href;}return path;}
+ function render(){
+  const q=norm(input.value).slice(0,200),terms=q.split(/\s+/).filter(Boolean);
+  const candidates=items.filter(x=>current(x)&&(kind==='All'||x.kind===kind)&&terms.every(t=>norm(x.title+' '+x.terms+' '+x.description).includes(t)));
+  if(q)candidates.sort((a,b)=>Number(!norm(a.title).startsWith(q))-Number(!norm(b.title).startsWith(q))||Number(!norm(a.title).includes(q))-Number(!norm(b.title).includes(q)));
+  const result=candidates.slice(0,10);list.replaceChildren();
+  for(const item of result){
+   const li=document.createElement('li'),a=document.createElement('a'),left=document.createElement('div'),name=document.createElement('strong'),desc=document.createElement('small'),tag=document.createElement('span');
+   a.href=dest(item.path);name.textContent=item.title;desc.textContent=item.description;tag.textContent=labels[item.kind];tag.className='quick-kind';
+   left.append(name,desc);a.append(left,tag);li.append(a);list.append(li);
+   a.addEventListener('click',()=>{if(dialog.open)dialog.close();});
+  }
+  status.textContent=q?(candidates.length?candidates.length+' matching '+(candidates.length===1?'entry':'entries')+' · showing '+result.length:'No matching entries. Try a different title or category.'):(result.length?'Explore '+(kind==='All'?'the catalog':kind.toLowerCase())+' · '+result.length+' suggestions':'No reviewed entries in this category yet.');
+  all.href=dest('search.html'+(input.value.trim()?'?q='+encodeURIComponent(input.value.trim().slice(0,200)):''));
+ }
+ trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls',dialog.id);
+ trigger.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();if(!dialog.open){dialog.showModal();render();input.focus();}
+ });
+ closer.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>trigger.focus());
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();}});
+ input.addEventListener('input',render);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();location.assign(all.href);}if(e.key==='ArrowDown'){const first=list.querySelector('a');if(first){e.preventDefault();first.focus();}}});
+ filters.forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.quickKind;for(const f of filters)f.setAttribute('aria-pressed',String(f===b));render();}));
 })();
