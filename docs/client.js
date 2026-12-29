@@ -18,6 +18,7 @@ for(const root of document.querySelectorAll('[data-filter-root]')){
  const input=root.querySelector('[data-search-input]'), selects=[...root.querySelectorAll('[data-filter]')],items=[...root.querySelectorAll('[data-item]')];
  const normalize=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
  const params=new URLSearchParams(location.search);input.value=(params.get('q')||'').slice(0,200);
+ if(root.hasAttribute?.('data-media-library')&&['audio','video'].includes(params.get('type'))){const format=selects.find(s=>s.dataset.filter==='mediaType');if(format)format.value=params.get('type');}
  const az=root.querySelector('[data-artist-az]'), directory=root.querySelector('[data-artist-directory]'), letters=az?[...az.querySelectorAll('[data-letter]')]:[];
  let initial='';
  if(directory&&az){
@@ -30,7 +31,7 @@ for(const root of document.querySelectorAll('[data-filter-root]')){
  }
  function update(){
   const q=normalize(input.value);let count=0;
-  for(const item of items){const match=(!item.dataset.broadcastDate||Date.parse(item.dataset.broadcastDate+'T00:00:00Z')+2*86400000>Date.now())&&normalize(item.dataset.search).includes(q)&&selects.every(s=>!s.value||item.dataset[s.dataset.filter]===s.value)&&(!initial||item.dataset.initial===initial);item.hidden=!match;if(match)count++}
+  for(const item of items){const match=(!item.dataset.broadcastDate||Date.parse(item.dataset.broadcastDate+'T00:00:00Z')+2*86400000>Date.now())&&normalize(item.dataset.search).includes(q)&&selects.every(s=>!s.value||item.dataset[s.dataset.filter]===s.value)&&(!initial||item.dataset.initial===initial);item.hidden=!match;if(!match&&item.dataset.mediaType)item.querySelector('audio,video')?.pause();if(match)count++}
   for(const button of letters)button.setAttribute('aria-pressed',String(button.dataset.letter===initial));
   root.querySelector('[data-count]').textContent=count+' of '+items.length+(directory?' artists':' entries');root.querySelector('[data-empty]').hidden=count!==0;
  }
@@ -175,7 +176,7 @@ if ($('latest-load')) {
   channel=$('latest-channel'),list=$('latest-items'),empty=$('latest-empty');
  const DAY=86400000,DELAY=8*3600000,MAX_BYTES=128*1024;
  const fmt=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'});
- let snapshot=null,agreed=false,busy=false;
+ let snapshot=null,agreed=false,busy=false,lastAttempt=0;
  const dateValue=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)?Date.parse(v):NaN;
  const normalize=s=>s.normalize('NFKC').toLowerCase().trim();
  const text=(tag,value,classes)=>{const node=document.createElement(tag);node.textContent=value;if(classes)node.className=classes;return node;};
@@ -228,7 +229,7 @@ if ($('latest-load')) {
  }
  async function requestSnapshot(){
   if(!agreed||busy)return;
-  busy=true;refresh.disabled=true;load.disabled=true;
+  busy=true;lastAttempt=Date.now();refresh.disabled=true;load.disabled=true;
   section.hidden=false;setStatus('Checking the cached music feed…');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
   try{
@@ -247,9 +248,11 @@ if ($('latest-load')) {
  load.addEventListener('click',()=>{agreed=true;load.textContent='Reload uploads';requestSnapshot();});
  refresh.addEventListener('click',requestSnapshot);
  search.addEventListener('input',render);channel.addEventListener('change',render);
- // Do not poll upstream; clear expired items and indicate delayed data while open.
- setInterval(()=>{if(snapshot)render();},60000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&snapshot)render();});
+ // After consent, request only the existing cached snapshot, at most every 30 minutes while visible.
+ // The Worker handles upstream metadata checks. Never load or fetch recordings here.
+ function refreshVisible(){if(snapshot)render();if(agreed&&!document.hidden&&!busy&&Date.now()-lastAttempt>=30*60000)requestSnapshot();}
+ setInterval(refreshVisible,60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVisible();});
 }
 
 // Clock and Ethiopian calendar: no geolocation, network, storage or remote data.
@@ -406,13 +409,74 @@ if ($('latest-load')) {
 
 // Fast local catalog suggestions. All result labels are rendered as text and
 // every destination is restricted to a known relative HTML page and optional q.
+// In-page playback is restricted to the reviewed, build-generated index.
+// Public discovery metadata can never create a player by itself.
+const AtlasPlayback=(()=>{
+ const dialog=document.getElementById('atlas-playback-dialog');
+ const entries=typeof ATLAS_PLAYBACK_INDEX==='undefined'?[]:ATLAS_PLAYBACK_INDEX;
+ const idPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+ const types={mp3:['audio','audio/mpeg'],wav:['audio','audio/wav'],ogg:['audio','audio/ogg'],m4a:['audio','audio/mp4'],mp4:['video','video/mp4'],webm:['video','video/webm']};
+ const byId=new Map(),byPath=new Map(),byVideo=new Map();
+ for(const e of entries){
+  if(!e||typeof e.id!=='string'||!idPattern.test(e.id)||e.id.length>64||typeof e.title!=='string'||typeof e.creator!=='string'||e.path!=='media.html#media-'+e.id||byId.has(e.id)||!(e.recording===null||/^recording-[a-z0-9-]+\.html$/.test(e.recording)))continue;
+  if(e.transport==='local'){
+   const ext=typeof e.src==='string'?e.src.split('.').at(-1):'',type=types[ext];
+   if(!type||type[0]!==e.kind||type[1]!==e.mime||e.src!=='atlas-media-'+e.id+'.'+ext||(e.captions!==null&&(e.kind!=='video'||e.captions?.src!=='atlas-media-'+e.id+'.vtt'||!/^([a-z]{2,3})(-[A-Z]{2})?$/.test(e.captions?.language))))continue;
+  }else if(e.transport==='embed'){
+   if(e.kind!=='video'||e.recording!==null||!/^[A-Za-z0-9_-]{11}$/.test(e.video_id))continue;
+   byVideo.set(e.video_id,e);
+  }else continue;
+  byId.set(e.id,e);
+  for(const path of [e.path,e.recording].filter(Boolean)){if(!byPath.has(path))byPath.set(path,[]);byPath.get(path).push(e);}
+ }
+ if(!dialog||typeof dialog.showModal!=='function')return {addFor(){},byVideo(){return null}};
+ const title=document.getElementById('atlas-playback-title'),credit=document.getElementById('atlas-playback-credit'),body=document.getElementById('atlas-playback-body'),close=document.getElementById('atlas-playback-close'),status=document.getElementById('atlas-playback-status');
+ if(!title||!credit||!body||!close||!status)return {addFor(){},byVideo(){return null}};
+ let active=null,lastButton=null,player=null;
+ const stop=()=>{if(player){if(player.localName==='audio'||player.localName==='video'){player.pause();player.removeAttribute('src');player.load();}player.remove();player=null;}body.replaceChildren();status.textContent='';active=null;};
+ const button=(entry,label)=>{const b=document.createElement('button');b.className='btn small atlas-play-action';b.type='button';b.dataset.playbackId=entry.id;b.textContent=label||(entry.kind==='audio'?'Listen':'Watch');b.setAttribute('aria-label',b.textContent+' '+entry.title+' on Atlas');return b;};
+ function addFor(container,path){
+  for(const e of byPath.get(path)||[]){if(Array.from(container.querySelectorAll('[data-playback-id]')).some(b=>b.dataset.playbackId===e.id))continue;container.append(button(e));}
+ }
+ function open(entry,trigger){
+  stop();lastButton=trigger;
+  const quick=document.getElementById('atlas-quick-dialog');
+  if(quick?.open)quick.close();
+  for(const other of document.querySelectorAll('audio,video'))other.pause();
+  title.textContent=entry.title;credit.textContent=entry.creator;active=entry;
+  if(entry.transport==='local'){
+   player=document.createElement(entry.kind);player.controls=true;player.preload='metadata';player.src=entry.src;player.setAttribute('aria-label',entry.title);
+   if(entry.kind==='video'){player.playsInline=true;if(entry.captions){const track=document.createElement('track');track.kind='captions';track.src=entry.captions.src;track.srclang=entry.captions.language;track.label='Captions';track.default=true;player.append(track);}}
+   player.addEventListener('error',()=>{status.textContent='Playback unavailable in this browser. Please contact Atlas.';});
+   body.append(player);
+  }else{
+   const note=document.createElement('p'),load=document.createElement('button'),source=document.createElement('a');
+   note.textContent='This reviewed video plays using YouTube. Load it only if you agree to connect to YouTube; its own privacy terms apply.';
+   load.type='button';load.className='btn';load.textContent='Load video';
+   source.className='btn secondary small';source.textContent='Original source ↗';source.href='https://www.youtube.com/watch?v='+entry.video_id;source.target='_blank';source.rel='noopener noreferrer';
+   load.addEventListener('click',()=>{if(active!==entry||player)return;const frame=document.createElement('iframe');frame.title=entry.title;frame.src='https://www.youtube-nocookie.com/embed/'+entry.video_id;frame.allowFullscreen=true;frame.allow='encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';frame.className='atlas-video-frame';player=frame;load.replaceWith(frame);status.textContent='Use the video player controls to watch.';});
+   body.append(note,load,source);
+  }
+  if(!dialog.open)dialog.showModal();close.focus();
+ }
+ close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>{stop();if(lastButton?.isConnected&&lastButton.getClientRects().length)lastButton.focus();else document.getElementById('atlas-quick-search')?.focus();});
+ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-playback-id]');if(!b)return;const entry=byId.get(b.dataset.playbackId);if(!entry)return;e.preventDefault();open(entry,b);});
+ for(const b of document.querySelectorAll('[data-playback-id]'))if(byId.has(b.dataset.playbackId))b.disabled=false;
+ for(const card of document.querySelectorAll('.card.record')){
+  const a=card.querySelector('a[href^="recording-"],a[href^="media.html#media-"]');if(a)addFor(card,a.getAttribute('href'));
+ }
+ for(const link of document.querySelectorAll('.artist-recording-links a[href^="recording-"]'))addFor(link.parentElement,link.getAttribute('href'));
+ return {addFor,byVideo:id=>byVideo.get(id)||null,button};
+})();
+
 (function atlasQuickSearch(){
  const trigger=document.getElementById('atlas-quick-search'),dialog=document.getElementById('atlas-quick-dialog'),input=document.getElementById('atlas-quick-input'),list=document.getElementById('atlas-quick-results'),status=document.getElementById('atlas-quick-status'),all=document.getElementById('atlas-quick-all'),closer=document.getElementById('atlas-quick-close');
  if(!trigger||!dialog||!input||!list||!status||!all||!closer||typeof dialog.showModal!=='function'||typeof ATLAS_SEARCH_INDEX==='undefined')return;
  const filters=Array.from(dialog.querySelectorAll('[data-quick-kind]'));
  const norm=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
  const validKinds=new Set(['Artist','Music','Watch','Events','Culture','Community','Archive','Guide']);
- const validPath=/^[a-z0-9-]+\.html(?:\?q=[A-Za-z0-9_%+.'’(),:;!~*\-]*)?$/u;
+ const validPath=/^(?:[a-z0-9-]+\.html(?:\?q=[A-Za-z0-9_%+.'’(),:;!~*\-]*)?|media\.html#media-[a-z0-9-]+)$/u;
  const items=ATLAS_SEARCH_INDEX.filter(x=>x&&validKinds.has(x.kind)&&typeof x.title==='string'&&typeof x.path==='string'&&validPath.test(x.path));
  const current=x=>!x.until||Date.parse(x.until+'T00:00:00Z')+2*86400000>Date.now();
  const labels={Artist:'Artist',Music:'Music',Watch:'Watch',Events:'Events',Culture:'Culture',Community:'Community',Archive:'Archive',Guide:'Guide'};
@@ -426,7 +490,7 @@ if ($('latest-load')) {
   for(const item of result){
    const li=document.createElement('li'),a=document.createElement('a'),left=document.createElement('div'),name=document.createElement('strong'),desc=document.createElement('small'),tag=document.createElement('span');
    a.href=dest(item.path);name.textContent=item.title;desc.textContent=item.description;tag.textContent=labels[item.kind];tag.className='quick-kind';
-   left.append(name,desc);a.append(left,tag);li.append(a);list.append(li);
+   left.append(name,desc);a.append(left,tag);li.append(a);if(typeof AtlasPlayback!=='undefined')AtlasPlayback.addFor(li,item.path);list.append(li);
    a.addEventListener('click',()=>{if(dialog.open)dialog.close();});
   }
   status.textContent=q?(candidates.length?candidates.length+' matching '+(candidates.length===1?'entry':'entries')+' · showing '+result.length:'No matching entries. Try a different title or category.'):(result.length?'Explore '+(kind==='All'?'the catalog':kind.toLowerCase())+' · '+result.length+' suggestions':'No reviewed entries in this category yet.');
@@ -443,4 +507,100 @@ if ($('latest-load')) {
  input.addEventListener('input',render);
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();location.assign(all.href);}if(e.key==='ArrowDown'){const first=list.querySelector('a');if(first){e.preventDefault();first.focus();}}});
  filters.forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.quickKind;for(const f of filters)f.setAttribute('aria-pressed',String(f===b));render();}));
+})();
+
+// Native Atlas players: one active player, no autoplay, no third-party embeds.
+(function atlasMediaPlayers(){
+ const library=document.querySelector('[data-media-library],[data-recording-media]');if(!library)return;
+ const players=Array.from(library.querySelectorAll('audio,video'));
+ for(const player of players){
+  player.addEventListener('play',()=>{for(const other of players)if(other!==player)other.pause();});
+  const unavailable=()=>{const row=player.closest('.atlas-media-card');if(!row||row.querySelector('[data-playback-error]'))return;const p=document.createElement('p');p.dataset.playbackError='';p.className='notice';p.setAttribute('role','status');p.textContent='This file could not be played in your browser. Please contact Atlas if the problem persists.';player.after(p);};
+  player.addEventListener('error',unavailable);
+  for(const src of player.querySelectorAll('source'))src.addEventListener('error',unavailable);
+ }
+})();
+
+// Local-only contributor preview. No upload endpoint, no localStorage, no
+// third-party requests. Object URLs are revoked whenever preview is replaced.
+(function atlasMediaSubmission(){
+ const file=document.getElementById('media-local-file'),preview=document.getElementById('media-local-preview'),status=document.getElementById('media-local-status'),clear=document.getElementById('media-local-clear');
+ const form=document.getElementById('media-contribution-form'),prepare=document.getElementById('media-prepare'),draft=document.getElementById('media-contribution-draft'),message=document.getElementById('media-contribution-message'),result=document.getElementById('media-contribution-status'),copy=document.getElementById('media-copy-draft'),email=document.getElementById('media-open-email');
+ if(!file||!preview||!status||!clear||!form||!prepare||!draft||!message||!result||!copy||!email)return;
+ const formats=new Map([['mp3','audio'],['m4a','audio'],['wav','audio'],['ogg','audio'],['mp4','video'],['webm','video']]);
+ let objectURL=null,player=null,selected=null;
+ const tidy=(v,n)=>String(v||'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/gu,'').trim().slice(0,n);
+ function invalidate(){draft.hidden=true;message.value='';result.textContent='';email.href='mailto:ethiosoundatlas@gmail.com';}
+ function dispose(){if(player){player.pause();player.removeAttribute('src');player.load();player=null;}if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}selected=null;preview.replaceChildren();preview.hidden=true;clear.hidden=true;}
+ function reset(){dispose();file.value='';status.textContent='No file selected.';invalidate();}
+ file.addEventListener('change',()=>{
+  dispose();invalidate();
+  const f=file.files?.[0];if(!f){status.textContent='No file selected.';return;}
+  const ext=f.name.split('.').at(-1).toLowerCase(),kind=formats.get(ext);
+  if(!kind||f.size<1||f.size>20*1024*1024){status.textContent='Choose a supported audio or video file no larger than 20 MB.';file.value='';return;}
+  // A device file is previewed only on explicit selection; the browser decodes it.
+  try{
+   objectURL=URL.createObjectURL(f);player=document.createElement(kind);player.controls=true;player.preload='metadata';if(kind==='video')player.playsInline=true;
+   player.src=objectURL;player.setAttribute('aria-label','Private preview of '+tidy(f.name,120));player.addEventListener('error',()=>{status.textContent='Your browser could not play this file. Try another supported encoding.';});
+   preview.append(player);preview.hidden=false;clear.hidden=false;selected={name:tidy(f.name,120),kind,size:f.size};
+   status.textContent='Local preview: '+selected.name+' · '+(f.size/1024/1024).toFixed(2)+' MB. Not uploaded.';
+  }catch{dispose();status.textContent='Local preview is unavailable on this device.';}
+ });
+ clear.addEventListener('click',reset);
+ form.addEventListener('input',invalidate);
+ prepare.disabled=false;
+ form.addEventListener('submit',e=>{
+  e.preventDefault();invalidate();
+  const fd=new FormData(form),title=tidy(fd.get('title'),180),creator=tidy(fd.get('creator'),120),category=tidy(fd.get('category'),40),description=tidy(fd.get('description'),650),access=tidy(fd.get('accessibility'),3000);
+  if(!title||!creator||!description||!access||!['Music','Dance','Celebrations','Travel','Stories','Interviews','Heritage'].includes(category)||!fd.get('confirm')){result.textContent='Complete all fields and confirm your permission to submit.';return;}
+  const body=['Media contribution for editorial review','Title: '+title,'Public credit: '+creator,'Category: '+category,'Description: '+description,'Accessibility description / transcript: '+access,'File: '+(selected?selected.name+' ('+selected.kind+', '+(selected.size/1024/1024).toFixed(2)+' MB; not attached)':'I will arrange file transfer'),'I confirm I own this material or have permission for public playback on Ethio Sound Atlas. Please provide instructions for secure file transfer and rights review.'].join('\n\n');
+  message.value=body;email.href='mailto:ethiosoundatlas@gmail.com?subject='+encodeURIComponent('Atlas media contribution: '+title.slice(0,80))+'&body='+encodeURIComponent(body);
+  draft.hidden=false;result.textContent='Draft prepared locally. Nothing has been sent or uploaded.';
+ });
+ copy.addEventListener('click',async()=>{if(draft.hidden)return;try{await navigator.clipboard.writeText(message.value);result.textContent='Draft copied. Nothing has been sent.';}catch{message.focus();message.select();result.textContent='Copy the selected draft manually.';}});
+ window.addEventListener('pagehide',dispose);
+ window.addEventListener('pageshow',e=>{if(e.persisted)reset();});
+})();
+
+// Consent-gated, cached discovery. Query terms stay in the visitor's browser.
+(function atlasVideoDiscovery(){
+ const root=document.getElementById('discover-videos'),load=document.getElementById('atlas-discover-load'),input=document.getElementById('atlas-discover-query'),results=document.getElementById('atlas-discover-results'),status=document.getElementById('atlas-discover-status');
+ if(!root||!load||!input||!results||!status)return;
+ const normalize=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
+ const query=new URLSearchParams(location.search).get('q');if(query)input.value=query.slice(0,200);
+ const catalog=document.querySelector('main > [data-filter-root] [data-search-input]');
+ if(catalog)catalog.addEventListener('input',()=>{input.value=catalog.value.slice(0,200);render();});
+ let items=[],checked=null,expires=0;
+ function render(){
+  results.replaceChildren();if(!checked)return;
+  if(expires<=Date.now()){checked=null;items=[];status.textContent='The saved video listings have expired. Load again to refresh.';return;}
+  const words=normalize(input.value).split(/\s+/).filter(Boolean);
+  const found=items.filter(x=>words.every(w=>normalize(x.title+' '+x.channel).includes(w)));
+  status.textContent=found.length+' matching public '+(found.length===1?'listing':'listings')+' · showing '+Math.min(24,found.length)+' · Snapshot '+new Date(checked).toLocaleString();
+  for(const item of found.slice(0,24)){
+   const card=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),a=document.createElement('a');
+   card.className='card atlas-discovery-card';h.textContent=item.title;p.textContent=item.channel+' · '+new Date(item.published_at).toLocaleDateString();
+   a.className='btn secondary small';a.textContent='Original source ↗';a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';
+   card.append(h,p);
+   const approved=AtlasPlayback.byVideo(item.video_id);if(approved)card.append(AtlasPlayback.button(approved,'Watch on Atlas'));
+   card.append(a);results.append(card);
+  }
+ }
+ input.addEventListener('input',render);
+ load.addEventListener('click',async()=>{
+  if(load.disabled)return;
+  load.disabled=true;status.textContent='Loading cached public video listings…';results.replaceChildren();
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+   const response=await fetch('https://atlas-music-feed.ethiosoundatlas.workers.dev/discover',{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+   if(!response.ok||!response.body)throw Error('Unavailable');
+   const reader=response.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});let raw='',n=0;
+   try{while(true){const chunk=await reader.read();if(chunk.done)break;n+=chunk.value.byteLength;if(n>262144){await reader.cancel();throw Error('Too large');}raw+=decoder.decode(chunk.value,{stream:true});}raw+=decoder.decode();}finally{reader.releaseLock();}
+   const data=JSON.parse(raw),now=Date.now(),start=Date.parse(data.checked_at),end=Date.parse(data.expires_at);
+   if(data.schema_version!==1||data.source!=='YouTube'||!['ok','delayed'].includes(data.status)||!Number.isFinite(start)||start>now+60000||end!==start+36*3600000||end<=now||!Array.isArray(data.items)||data.items.length>130)throw Error('Invalid snapshot');
+   const clean=(v,max)=>typeof v==='string'&&v.length>0&&v.length<=max&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(v),ids=new Set();
+   for(const x of data.items){if(!x||!clean(x.title,500)||!clean(x.channel,200)||!/^[A-Za-z0-9_-]{11}$/.test(x.video_id)||ids.has(x.video_id)||!/^UC[A-Za-z0-9_-]{22}$/.test(x.channel_id)||x.url!=='https://www.youtube.com/watch?v='+x.video_id||!Number.isFinite(Date.parse(x.published_at))||Date.parse(x.published_at)>start)throw Error('Invalid entry');ids.add(x.video_id);}
+   items=data.items;checked=start;expires=end;load.textContent='Refresh listings';render();
+  }catch{items=[];checked=null;results.replaceChildren();status.textContent='Video discovery is unavailable right now. The Atlas catalog is still available. Try again later.';}finally{clearTimeout(timeout);load.disabled=false;}
+ });
 })();
