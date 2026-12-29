@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import crypto from 'node:crypto';
 import {publicFetch} from './security.mjs';
 import {renderEvents,renderHomeEvents,renderArchiveEvents} from './render-events.mjs';
+import {stageReviewedMedia} from './render-media.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const endpoint='https://www.gov.uk/api/content/foreign-travel-advice/ethiopia';
 const start=name=>'<!--ESA_GOV_'+name+'_START-->', end=name=>'<!--ESA_GOV_'+name+'_END-->';
@@ -35,7 +36,7 @@ export function renderStatus(html,payload,now=new Date()){
  return html;
 }
 const sha=raw=>crypto.createHash('sha256').update(raw).digest('hex');
-export async function stage({source=path.join(root,'docs'),target=path.join(root,'_atlas_site'),manifest=path.join(root,'atlas-automation','manifest.json'),fetcher=publicFetch(['www.gov.uk']),now=new Date(),eventFile=path.join(root,'atlas-automation','approved-events.json')}={}){
+export async function stage({source=path.join(root,'docs'),target=path.join(root,'_atlas_site'),manifest=path.join(root,'atlas-automation','manifest.json'),fetcher=publicFetch(['www.gov.uk']),now=new Date(),eventFile=path.join(root,'atlas-automation','approved-events.json'),mediaFile=path.join(root,'atlas-automation','approved-media.json'),embedFile=path.join(root,'atlas-automation','approved-embeds.json'),mediaDirectory=path.join(root,'atlas-automation','media')}={}){
  const m=JSON.parse(await fs.readFile(manifest,'utf8'));
  const allowed=Object.keys(m).sort();
  if(!allowed.length||allowed.length>500||allowed.some(n=>!(/^(?:[a-z0-9-]+\.html|styles\.css|client\.js|robots\.txt|krar-photo\.jpg|atlas-logo\.svg|atlas-search-index\.js|artist-photo-(?:mulatu\.jpg|emahoy\.png|aster\.jpg|mahmoud\.jpg)|CNAME|\.nojekyll)$/.test(n))))throw Error('Invalid manifest');
@@ -68,6 +69,7 @@ export async function stage({source=path.join(root,'docs'),target=path.join(root
  output.set('events.html',Buffer.from(renderEvents(output.get('events.html').toString('utf8'),events,now)));
  output.set('index.html',Buffer.from(renderHomeEvents(output.get('index.html').toString('utf8'),events,now)));
  output.set('archive.html',Buffer.from(renderArchiveEvents(output.get('archive.html').toString('utf8'),events,now)));
+ await stageReviewedMedia({output,mediaFile,embedFile,mediaDirectory,now});
  // No staging output is published until all release files are checked.
  await fs.mkdir(target,{recursive:false,mode:0o755});
  for(const [name,raw] of output)await fs.writeFile(path.join(target,name),raw,{flag:'wx'});
