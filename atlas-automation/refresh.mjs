@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import crypto from 'node:crypto';
 import {publicFetch} from './security.mjs';
-import {renderEvents,renderHomeEvents} from './render-events.mjs';
+import {renderEvents,renderHomeEvents,renderArchiveEvents} from './render-events.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const endpoint='https://www.gov.uk/api/content/foreign-travel-advice/ethiopia';
 const start=name=>'<!--ESA_GOV_'+name+'_START-->', end=name=>'<!--ESA_GOV_'+name+'_END-->';
@@ -38,7 +38,7 @@ const sha=raw=>crypto.createHash('sha256').update(raw).digest('hex');
 export async function stage({source=path.join(root,'docs'),target=path.join(root,'_atlas_site'),manifest=path.join(root,'atlas-automation','manifest.json'),fetcher=publicFetch(['www.gov.uk']),now=new Date(),eventFile=path.join(root,'atlas-automation','approved-events.json')}={}){
  const m=JSON.parse(await fs.readFile(manifest,'utf8'));
  const allowed=Object.keys(m).sort();
- if(!allowed.length||allowed.length>500||allowed.some(n=>!(/^(?:[a-z0-9-]+\.html|styles\.css|client\.js|robots\.txt|krar-photo\.jpg|CNAME|\.nojekyll)$/.test(n))))throw Error('Invalid manifest');
+ if(!allowed.length||allowed.length>500||allowed.some(n=>!(/^(?:[a-z0-9-]+\.html|styles\.css|client\.js|robots\.txt|krar-photo\.jpg|atlas-logo\.svg|atlas-search-index\.js|artist-photo-(?:mulatu\.jpg|emahoy\.png|aster\.jpg|mahmoud\.jpg)|CNAME|\.nojekyll)$/.test(n))))throw Error('Invalid manifest');
  const sourceStat=await fs.lstat(source);
  if(!sourceStat.isDirectory()||sourceStat.isSymbolicLink())throw Error('Invalid public source directory');
  const names=(await fs.readdir(source)).sort();
@@ -67,6 +67,7 @@ export async function stage({source=path.join(root,'docs'),target=path.join(root
  const events=JSON.parse(await fs.readFile(eventFile,'utf8'));
  output.set('events.html',Buffer.from(renderEvents(output.get('events.html').toString('utf8'),events,now)));
  output.set('index.html',Buffer.from(renderHomeEvents(output.get('index.html').toString('utf8'),events,now)));
+ output.set('archive.html',Buffer.from(renderArchiveEvents(output.get('archive.html').toString('utf8'),events,now)));
  // No staging output is published until all release files are checked.
  await fs.mkdir(target,{recursive:false,mode:0o755});
  for(const [name,raw] of output)await fs.writeFile(path.join(target,name),raw,{flag:'wx'});
