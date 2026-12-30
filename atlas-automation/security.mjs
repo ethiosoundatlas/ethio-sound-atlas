@@ -29,13 +29,13 @@ export async function resolvePublic(host, resolver=new Resolver({timeout:3000,tr
  if(!addresses.length||addresses.some(a=>!isPublicIPv4(a)))throw Error('Blocked non-public DNS address');
  return addresses[0];
 }
-export function validateReply(headers,limit=MAX_JSON_BYTES){
+export function validateReply(headers,limit=MAX_JSON_BYTES,format='json'){
  const type=String(headers['content-type']||'').split(';')[0].toLowerCase().trim();
- if(type!=='application/json'&&!/^application\/[a-z0-9.+-]+\+json$/.test(type))throw Error('Unexpected response content type');
+ if(format==='xml'?!['application/rss+xml','application/atom+xml','application/xml','text/xml'].includes(type):type!=='application/json'&&!/^application\/[a-z0-9.+-]+\+json$/.test(type))throw Error('Unexpected response content type');
  if(headers['content-encoding']&&headers['content-encoding']!=='identity')throw Error('Compressed response rejected');
  if(headers['content-length']&&(!/^\d+$/.test(String(headers['content-length']))||Number(headers['content-length'])>limit))throw Error('Response too large');
 }
-export function publicFetch(hosts,{limit=MAX_JSON_BYTES,timeout=15000}={}){
+export function publicFetch(hosts,{limit=MAX_JSON_BYTES,timeout=15000,format='json'}={}){
  return async (value,opts={})=>{
   const safe=safePublicURL(value,hosts);
   if(!safe)throw Error('Blocked external URL');
@@ -43,13 +43,13 @@ export function publicFetch(hosts,{limit=MAX_JSON_BYTES,timeout=15000}={}){
   // Resolve once, validate, then pin the connection to that IP while retaining
   // certificate verification for the original approved DNS hostname.
   return new Promise((resolve,reject)=>{
-   const req=https.request(u,{method:'GET',agent:false,family:4,autoSelectFamily:false,lookup:(_hostname,options,callback)=>options?.all?callback(null,[{address,family:4}]):callback(null,address,4),headers:{Accept:'application/json','Accept-Encoding':'identity','User-Agent':'EthioSoundAtlas/3.1'},minVersion:'TLSv1.2',rejectUnauthorized:true,signal:opts.signal},res=>{
+   const req=https.request(u,{method:'GET',agent:false,family:4,autoSelectFamily:false,lookup:(_hostname,options,callback)=>options?.all?callback(null,[{address,family:4}]):callback(null,address,4),headers:{Accept:format==='xml'?'application/rss+xml, application/xml, text/xml':'application/json','Accept-Encoding':'identity','User-Agent':'EthioSoundAtlas/3.1'},minVersion:'TLSv1.2',rejectUnauthorized:true,signal:opts.signal},res=>{
     const status=res.statusCode||0;
     if(status!==200){res.destroy();resolve({ok:false,status,json:async()=>{throw Error('Request failed')}});return}
-    try{validateReply(res.headers,limit)}catch(e){res.destroy();reject(e);return}
+    try{validateReply(res.headers,limit,format)}catch(e){res.destroy();reject(e);return}
     let bytes=0;const parts=[];
     res.on('data',chunk=>{bytes+=chunk.length;if(bytes>limit){req.destroy(Error('Response too large'));return}parts.push(chunk)});
-    res.on('end',()=>{try{const body=JSON.parse(Buffer.concat(parts).toString('utf8'));resolve({ok:true,status,json:async()=>body})}catch{reject(Error('Invalid JSON response'))}});
+    res.on('end',()=>{try{const raw=Buffer.concat(parts).toString('utf8');if(format==='xml'){resolve({ok:true,status,text:async()=>raw});return}const body=JSON.parse(raw);resolve({ok:true,status,json:async()=>body})}catch{reject(Error('Invalid JSON response'))}});
     res.on('error',()=>reject(Error('Response interrupted')));res.on('aborted',()=>reject(Error('Response interrupted')));
    });
    const timer=setTimeout(()=>req.destroy(Error('Request timed out')),timeout);

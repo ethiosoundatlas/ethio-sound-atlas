@@ -447,3 +447,54 @@
 @media(max-width:690px){.world-clock-page .calendar-v36{grid-template-columns:minmax(0,1fr)}.world-clock-page .clock-grid{gap:13px}.world-city-section .clock-section-head{align-items:flex-start}.clock-section-controls{margin-top:8px}.clock-card-info{padding:16px}.clock-visual-card .clock-value{font-size:clamp(1.35rem,4.2vw,2rem)}}
 @media(max-width:490px){.world-clock-page .clock-grid{grid-template-columns:minmax(0,1fr)}.calendar-month-panel{padding:15px}.calendar-month-navigation{gap:5px}.calendar-today-button{padding:0 7px}.clock-visual-card .clock-value{font-size:2.2rem}.clock-card-info{padding:18px}.clock-photo-controls button{height:40px;min-width:39px}.clock-photo-slide figcaption{max-width:calc(100% - 148px)}}
 @media(prefers-reduced-motion:reduce){.clock-photo-slide{transition:none}}
+
+/* V3.6: Ethiopic date first; publisher headline filters and gallery viewing. */
+.calendar-today{padding:clamp(20px,3vw,38px)}
+.calendar-today .ethiopic-native{margin:0;color:#fffdf3;font-size:clamp(1.05rem,2.05vw,1.65rem);line-height:1.45;font-weight:700;letter-spacing:0;overflow-wrap:normal}
+.calendar-today .ethiopic-date{margin-top:9px;color:#f3d491;font-size:clamp(1.05rem,2vw,1.35rem);letter-spacing:0;line-height:1.35}
+.news-filter{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 7px}
+.news-filter label{font-size:.84rem;font-weight:700;display:grid;gap:5px;min-width:180px;flex:0 1 240px}
+.news-filter select{width:100%;padding:10px;color:#163b30;border:1px solid #c8d4c6;border-radius:8px;background:#fffefb}
+.news-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:.76rem;color:#495c52}
+.news-feed-card{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.news-feed-card h3{line-height:1.4;margin:0}
+.news-feed-card a{margin-top:auto;text-decoration:underline}
+.news-grid [hidden],.news-filter[hidden]{display:none!important}
+
+.clock-photo-slide img:not([src]){visibility:hidden}
+.clock-photo-slide figcaption{max-width:calc(100% - 161px)}
+.photo-dialog{width:min(96vw,1020px);max-height:94vh;padding:18px;border:1px solid #b4c5b5;border-radius:16px;background:#fffdf4;color:#143b30}
+.photo-dialog::backdrop{background:#081b17e6}
+.photo-dialog-head,.photo-dialog-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.photo-dialog-head h2{margin:0;font-size:1.2rem}
+.photo-dialog img{display:block;width:100%;height:min(68vh,650px);object-fit:contain;background:#102f29;border-radius:9px;margin:12px 0}
+.photo-dialog button{border:1px solid #c7d2bf;background:#eef1e6;border-radius:8px;padding:11px 16px;color:#173d30;font-weight:700}
+.photo-dialog p{margin:5px 0 12px}
+@media(max-width:490px){.clock-photo-slide figcaption{font-size:.64rem;max-width:calc(100% - 149px)}}
+/* Home instrument gallery: stable image area with readable source caption. */
+.hero-photo-gallery{min-width:0;isolation:isolate;border:1px solid #718770;border-radius:19px;overflow:hidden;background:#143d31;box-shadow:0 10px 26px #081d1750}
+.hero-picture{height:clamp(280px,36vw,410px);position:relative;background:#17362d;overflow:hidden;isolation:isolate}
+.hero-photo-slide{position:absolute;inset:0;margin:0;opacity:0;z-index:0;pointer-events:none;transition:opacity .65s ease}
+.hero-photo-slide.is-active{opacity:1;z-index:1}
+.hero-photo-slide img{width:100%;height:100%;object-fit:cover;object-position:center 37%}
+.hero-photo-slide img:not([src]){visibility:hidden}
+.hero-gallery-controls{display:flex;align-items:center;gap:5px;position:absolute;right:12px;bottom:12px;z-index:2;background:#102e27ed;color:#fff;border:1px solid #ffffff30;border-radius:11px;padding:4px}
+.hero-gallery-controls button{min-width:35px;height:33px;border:0;border-radius:7px;background:transparent;color:#fff;font-size:1.25rem}
+.hero-gallery-controls #hero-photo-pause{font-size:.78rem;font-weight:700;padding:0 9px;border-left:1px solid #ffffff3b}
+.hero-gallery-controls button:hover{background:#ffffff30}
+.hero-gallery-controls span{font-size:.75rem;font-variant-numeric:tabular-nums}
+.hero-instrument-caption{min-height:130px;background:#12382e;padding:14px 16px;color:#fff4df;border-top:1px solid #81936755}
+.hero-instrument-caption h2{color:#f4dfb0;font-size:1.09rem;font-weight:750;margin:0 0 5px;line-height:1.35}
+.hero-instrument-caption p{font-size:.8rem;line-height:1.5;color:#eff3e8;margin:0 0 7px}
+.hero-instrument-caption small{display:block;color:#b5cbbd;font-size:.67rem;line-height:1.4}
+.hero-instrument-caption a{color:#f0dca8;text-decoration:underline}
+.hero-instrument-caption .instrument-notes{font-size:.7rem;white-space:nowrap}
+.hero-gallery-controls[hidden],.hero-instrument-caption [hidden]{display:none!important}
+@media(max-width:960px){.hero-picture{height:clamp(240px,53vw,420px)}}
+@media(prefers-reduced-motion:reduce){.hero-photo-slide{transition:none}}
+
+.calendar-today{container-type:inline-size}
+.calendar-today .ethiopic-native{white-space:nowrap;font-size:clamp(.9rem,1.7vw,1.4rem)}
+@supports(font-size:1cqi){.calendar-today .ethiopic-native{font-size:clamp(.9rem,4.5cqi,1.4rem)}}
+@media(max-width:340px){.calendar-today .ethiopic-native{white-space:normal}}
+.hero-instrument-caption{min-height:142px}
