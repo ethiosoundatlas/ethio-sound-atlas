@@ -385,3 +385,65 @@
 
 /* Ethiopian flag accent: top-to-bottom green, yellow, red. */
 .v34-header::after{content:"";display:block;width:100%;height:9px;background:linear-gradient(to bottom,#078930 0 33.333%,#FCDD09 33.333% 66.666%,#DA121A 66.666% 100%);pointer-events:none}
+
+/* V3.5.3: Calendar and city gallery. All imagery is local. */
+.world-clock-page .calendar-v36{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);padding:0;gap:0;background:var(--paper);border:1px solid #c9d4c5;overflow:hidden;border-radius:23px;box-shadow:0 10px 35px #173c3010}
+.calendar-today{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(24px,5vw,52px);background:radial-gradient(ellipse at 90% 12%,#41654f 0,transparent 55%),#123c30;color:#fffef4;border-top:4px solid #d9b66c}
+.calendar-date-label{text-transform:uppercase;letter-spacing:.15em;font-size:.79rem;font-weight:750;color:#f3d491}
+.calendar-today .calendar-city-label{color:#d1e3d5;margin:8px 0 18px;font-size:.86rem}
+.calendar-today .ethiopic-date{color:#fffdf3;font-size:clamp(2rem,4.6vw,3.3rem);font-weight:780;line-height:1.12;margin:0;letter-spacing:-.05em;overflow-wrap:normal}
+.calendar-today .ethiopic-native{color:#f5dba1;margin:8px 0 0;font-size:clamp(1rem,2.1vw,1.35rem)}
+.calendar-gregorian{border-top:1px solid #b6c4ae55;padding-top:20px;margin-top:25px}
+.calendar-gregorian h3{color:#c7dace;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.calendar-gregorian .gregorian-date{color:#fafff4;font-size:clamp(1.04rem,2.4vw,1.55rem);font-weight:650;margin-top:8px}
+.calendar-today .calendar-local-note{font-size:.79rem;color:#c5d6c4;margin:18px 0 0}
+.calendar-month-panel{padding:clamp(16px,2.5vw,32px);min-width:0}
+.calendar-mode-row{display:inline-flex;background:#eef1e7;border:1px solid #dce1d5;padding:4px;border-radius:9px;gap:4px}
+.calendar-mode-row button{border:0;background:transparent;font-size:.85rem;color:#496054;font-weight:700;border-radius:6px;padding:8px 13px;min-height:36px}
+.calendar-mode-row button[aria-pressed=true]{background:#174c3c;color:white;box-shadow:0 1px 5px #173c3020}
+.calendar-month-navigation{display:flex;align-items:center;gap:7px;margin:17px 0 9px}
+.calendar-month-navigation h2{font-size:clamp(1rem,2.5vw,1.35rem);color:#173d31;flex:1;min-width:0;letter-spacing:-.025em}
+.calendar-arrow,.calendar-today-button{border:1px solid #d2dacc;background:#fffefb;color:#1c4d3e;font-weight:700;height:36px;min-width:36px;border-radius:8px}
+.calendar-arrow{font-size:1.65rem;line-height:1;display:grid;place-items:center}
+.calendar-today-button{font-size:.82rem;padding:0 10px}
+.calendar-arrow:hover,.calendar-today-button:hover{background:#e7eddf}
+.world-clock-page .calendar-month-table{min-width:0;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums}
+.calendar-month-table th,.calendar-month-table td{border:0;text-align:center!important;padding:0;background:none;color:#244237}
+.calendar-month-table th{font-size:.73rem;font-weight:650;color:#647469;height:28px}
+.calendar-month-table td{height:34px;font-size:.9rem;font-weight:580}
+.calendar-day-pill{display:flex;align-items:center;justify-content:center;width:min(100%,38px);height:34px;margin:auto;border-radius:8px}
+.calendar-day-pill[aria-current=date]{background:#174d3a;color:#fff;border:2px solid #d4b576;font-weight:800}
+.calendar-month-panel .calendar-month-legend{display:flex;align-items:center;gap:7px;font-size:.76rem;color:#576b5e;margin:10px 0 0}
+.calendar-month-legend span{display:inline-block;width:12px;height:12px;border-radius:4px;background:#174d3a;border:1px solid #d4b576}
+.world-city-section .clock-section-head{align-items:flex-end}
+.clock-section-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.clock-section-controls #clock-photo-toggle{min-height:43px;white-space:nowrap}
+.clock-section-controls .clock-format select{font-size:.85rem;padding:9px}
+.world-clock-page .clock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.world-clock-page .clock-grid .clock-visual-card{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;overflow:hidden;border-radius:18px;box-shadow:0 5px 18px #163c3010;min-width:0}
+.clock-photo-frame{aspect-ratio:16/9;position:relative;background:#24483a;overflow:hidden;isolation:isolate}
+.clock-photo-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .65s ease;pointer-events:none;z-index:0}
+.clock-photo-slide.is-active{opacity:1;z-index:1}
+.clock-photo-slide img{width:100%;height:100%;object-fit:cover;object-position:center}
+.clock-photo-slide figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 130px);background:#112e27df;color:#fffdfa;padding:5px 9px;border-radius:6px;font-size:.71rem;line-height:1.3}
+.clock-photo-controls{position:absolute;right:10px;bottom:10px;display:flex;z-index:2;align-items:center;gap:3px;border-radius:8px;padding:2px;background:#102e26e8;color:white}
+.clock-photo-controls button{height:34px;min-width:32px;border:0;border-radius:6px;color:white;font-size:1.55rem;line-height:1;background:transparent}
+.clock-photo-controls button:hover{background:#ffffff35}
+.clock-photo-controls span{font-size:.72rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock-card-info{padding:20px;display:flex;flex-direction:column;min-width:0}
+.clock-city-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}
+.clock-city-heading h3{font-size:clamp(1.04rem,2vw,1.36rem);color:#153e31}
+.clock-visual-card .clock-country{font-size:.82rem;margin:4px 0 15px}
+.clock-visual-card .clock-offset{white-space:nowrap;margin:0;font-size:.75rem;background:#edf1e9;color:#2b5947;font-weight:650}
+.clock-visual-card .clock-value{font-size:clamp(1.65rem,3.3vw,2.65rem);letter-spacing:-.055em;line-height:1.18}
+.clock-visual-card .clock-date{margin:5px 0 0;font-size:.84rem}
+.clock-credits-row{margin-top:18px;display:grid;gap:11px}
+.clock-photo-credits{font-size:.84rem;border:1px solid var(--line);background:#fffdf8;border-radius:10px;padding:10px 13px;color:var(--muted)}
+.clock-photo-credits summary{cursor:pointer;color:#194d3e;font-weight:700}
+.clock-photo-credits p{margin:9px 0}
+.clock-photo-credits li{margin:6px 0}
+.clock-photo-credits a{text-decoration:underline}
+@media(max-width:900px){.world-clock-page .clock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world-clock-page .calendar-v36{grid-template-columns:minmax(0,1fr) minmax(0,1.13fr)}}
+@media(max-width:690px){.world-clock-page .calendar-v36{grid-template-columns:minmax(0,1fr)}.world-clock-page .clock-grid{gap:13px}.world-city-section .clock-section-head{align-items:flex-start}.clock-section-controls{margin-top:8px}.clock-card-info{padding:16px}.clock-visual-card .clock-value{font-size:clamp(1.35rem,4.2vw,2rem)}}
+@media(max-width:490px){.world-clock-page .clock-grid{grid-template-columns:minmax(0,1fr)}.calendar-month-panel{padding:15px}.calendar-month-navigation{gap:5px}.calendar-today-button{padding:0 7px}.clock-visual-card .clock-value{font-size:2.2rem}.clock-card-info{padding:18px}.clock-photo-controls button{height:40px;min-width:39px}.clock-photo-slide figcaption{max-width:calc(100% - 148px)}}
+@media(prefers-reduced-motion:reduce){.clock-photo-slide{transition:none}}
