@@ -363,3 +363,25 @@
 .atlas-playback-dialog{border:1px solid #d9d6c5;border-radius:15px;background:#fffdf7;color:#153c32;width:min(760px,calc(100% - 28px));max-height:90vh;overflow:auto;padding:22px;box-shadow:0 18px 65px #10241955}
 .atlas-playback-dialog::backdrop{background:#0c231bcc}.playback-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}.playback-dialog-head h2{margin:0}.playback-dialog-head p{margin:4px 0}.atlas-playback-dialog audio,.atlas-playback-dialog video{display:block;width:100%;max-height:58vh}.atlas-video-frame{width:100%;aspect-ratio:16/9;border:0;margin:10px 0;background:#142b25}.atlas-play-action{margin:5px 5px 5px 0}.atlas-discovery-panel .searchpanel{align-items:end}.atlas-discovery-card{min-width:0;overflow-wrap:anywhere}.atlas-discovery-card h3{font-size:1.02rem}.atlas-discovery-card p{font-size:.88rem}.atlas-discovery-panel #atlas-discover-results{margin-top:12px}.atlas-playback-dialog #atlas-playback-status:empty{display:none}
 @media(max-width:600px){.atlas-playback-dialog{padding:16px}.atlas-discovery-panel .searchpanel{display:flex;flex-direction:column;align-items:stretch}.atlas-discovery-panel .searchpanel .field{width:100%}}
+
+/* V3.5.1 sitewide reference ticker and direct Home navigation. */
+.market-preview-row{min-height:53px;padding-block:5px;gap:8px}
+.market-preview-scroll{scroll-behavior:auto;scrollbar-width:none;max-width:820px}
+.market-preview-scroll::-webkit-scrollbar{display:none}
+.market-preview-quote{min-width:134px;padding-block:2px}
+.market-preview-heading>a{font-size:.82rem}.market-preview-status{font-size:.66rem}
+.market-preview-collapsed .market-preview-row{min-height:37px}
+.artist-listen{scroll-margin-top:14px}.artist-listen .artist-playback-status{margin:0 0 15px}
+.artist-listen .section-head{align-items:center;gap:12px;flex-wrap:wrap}
+.recording-playback{scroll-margin-top:14px}
+@media(max-width:760px){
+ .market-preview-row{grid-template-columns:1fr auto auto;min-height:0;padding-block:6px;gap:4px 8px}
+ .market-preview-scroll{grid-column:1/-1;grid-row:2;max-width:none}
+ .market-preview-quote{min-width:110px;padding-block:2px}
+ .market-rotation{grid-column:1/-1;grid-row:3;justify-content:flex-end}
+ .market-rotation button{min-height:28px}
+ .market-preview-collapsed .market-preview-row{min-height:34px}
+}
+
+/* Ethiopian flag accent: top-to-bottom green, yellow, red. */
+.v34-header::after{content:"";display:block;width:100%;height:9px;background:linear-gradient(to bottom,#078930 0 33.333%,#FCDD09 33.333% 66.666%,#DA121A 66.666% 100%);pointer-events:none}
