@@ -322,40 +322,48 @@ if ($('latest-load')) {
  }catch{fail()}
 })();
 
-// Market source carousel: never fetch or fabricate quotes. Move between existing
-// references slowly; honor reduced motion, focus, pointer and pause controls.
+// Market source ticker: continuous motion, no network calls or invented quotes.
+// Manual controls, touch/keyboard interaction and reduced motion pause movement.
 (function marketPreview(){
  const bar=document.getElementById('market-preview'),list=document.getElementById('market-preview-quotes'),button=document.getElementById('market-preview-toggle');
  if(!bar||!list||!button)return;
  const controls=document.getElementById('atlas-market-rotation'),prev=document.getElementById('atlas-market-prev'),next=document.getElementById('atlas-market-next'),pause=document.getElementById('atlas-market-pause');
  button.hidden=false;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=reduce.matches,hover=false,focused=false,interacting=false,last=null,position=list.scrollLeft||0,applied=position;
+ const sync=()=>{position=list.scrollLeft||0;applied=position;last=null;};
+ const max=()=>Math.max(0,list.scrollWidth-list.clientWidth);
  button.addEventListener('click',()=>{
   const expanded=button.getAttribute('aria-expanded')==='true';
   list.hidden=expanded;
   if(controls)controls.hidden=expanded;
   if(expanded)bar.classList.add('market-preview-collapsed');else bar.classList.remove('market-preview-collapsed');
-  button.setAttribute('aria-expanded',String(!expanded));button.textContent=expanded?'Show':'Hide';
+  button.setAttribute('aria-expanded',String(!expanded));button.textContent=expanded?'Show':'Hide';sync();
  });
- if(!controls||!prev||!next||!pause||typeof matchMedia!=='function')return;
- const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- let paused=reduce.matches,hover=false,focused=false,interacting=false;
+ if(!controls||!prev||!next||!pause)return;
  const state=()=>{pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Resume market ticker':'Pause market ticker');pause.setAttribute('aria-pressed',String(paused));};
- const max=()=>Math.max(0,list.scrollWidth-list.clientWidth);
  function move(dir){
   if(list.hidden||max()<2)return;
-  const first=list.querySelector('.market-preview-quote'),step=first?.getBoundingClientRect().width||120;
-  let dest=dir>0?(list.scrollLeft>=max()-2?0:Math.min(max(),list.scrollLeft+step)):(list.scrollLeft<=2?max():Math.max(0,list.scrollLeft-step));
-  list.scrollTo({left:dest,behavior:reduce.matches?'instant':'smooth'});
+  const step=list.querySelector('.market-preview-quote')?.getBoundingClientRect().width||132;
+  list.scrollLeft=dir>0?(list.scrollLeft>=max()-2?0:Math.min(max(),list.scrollLeft+step)):(list.scrollLeft<=2?max():Math.max(0,list.scrollLeft-step));sync();
  }
  controls.hidden=false;state();
  prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
- pause.addEventListener('click',()=>{paused=!paused;state();});
- list.addEventListener('pointerenter',()=>{hover=true;});list.addEventListener('pointerleave',()=>{hover=false;});
- list.addEventListener('focusin',()=>{focused=true;});list.addEventListener('focusout',e=>{if(!list.contains(e.relatedTarget))focused=false;});
- list.addEventListener('pointerdown',()=>{interacting=true;});
- document.addEventListener('pointerup',()=>{interacting=false;});document.addEventListener('pointercancel',()=>{interacting=false;});
- reduce.addEventListener?.('change',e=>{if(e.matches){paused=true;state();}});
- setInterval(()=>{if(!paused&&!hover&&!focused&&!interacting&&!document.hidden&&!list.hidden&&max()>2)move(1);},4200);
+ pause.addEventListener('click',()=>{paused=!paused;sync();state();});
+ list.addEventListener('pointerenter',()=>{hover=true;sync();});list.addEventListener('pointerleave',()=>{hover=false;sync();});
+ list.addEventListener('focusin',()=>{focused=true;sync();});list.addEventListener('focusout',e=>{if(!list.contains(e.relatedTarget)){focused=false;sync();}});
+ list.addEventListener('pointerdown',()=>{interacting=true;sync();});
+ document.addEventListener('pointerup',()=>{interacting=false;sync();});document.addEventListener('pointercancel',()=>{interacting=false;sync();});
+ reduce.addEventListener?.('change',e=>{if(e.matches){paused=true;sync();state();}});
+ function tick(t){
+  const end=max(),actual=list.scrollLeft||0;
+  if(Math.abs(actual-applied)>1){position=actual;applied=actual;last=t;}
+  if(!paused&&!hover&&!focused&&!interacting&&!document.hidden&&!list.hidden&&end>2){
+   if(last!==null){position+=Math.min(Math.max(t-last,0),50)*.040;if(position>end+1)position=0;list.scrollLeft=Math.min(end,position);applied=list.scrollLeft;}
+  }else{position=actual;applied=actual;}
+  last=t;requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
 })();
 // V3.4 interface language pilot. Only tagged UI strings switch; the original
 // article language remains untouched. Preference stays on the visitor's device.
