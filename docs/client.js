@@ -265,9 +265,19 @@ if ($('latest-load')) {
  const addis='Africa/Addis_Ababa';
  const format=document.getElementById('clock-format'),formatField=document.getElementById('clock-format-field');
  const status=document.getElementById('clock-status'),ethiopic=document.getElementById('ethiopic-date'),native=document.getElementById('ethiopic-native'),gregorian=document.getElementById('gregorian-date');
- let clockFormatters=[],headerFormatter,gregorianFormat,ethiopicFormat,amharicFormat;
+ let clockFormatters=[],headerFormatter,gregorianFormat,ethiopicFormat,ethiopicNumeric;
  const makeTime=(zone,hour12,seconds=false)=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit',...(seconds?{second:'2-digit'}:{}),...(hour12?{hour12:true}:{hourCycle:'h23'})});
  const makeDate=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ // Traditional Ethiopic numerals for days and the calendar years 1–9999.
+ function geez(n){
+  if(!Number.isInteger(n)||n<1||n>9999)return '';
+  const unit='፩፪፫፬፭፮፯፰፱',tens='፲፳፴፵፶፷፸፹፺';
+  const low=v=>(v>=10?tens[Math.floor(v/10)-1]:'')+(v%10?unit[v%10-1]:'');
+  return (n>=100?(Math.floor(n/100)===1?'':low(Math.floor(n/100)))+'፻':'')+low(n%100);
+ }
+ const months=['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜን'];
+ const weekdays={Monday:'ሰኞ',Tuesday:'ማክሰኞ',Wednesday:'ረቡዕ',Thursday:'ሐሙስ',Friday:'ዓርብ',Saturday:'ቅዳሜ',Sunday:'እሑድ'};
+
  function calendarFormat(locale){
   const f=new Intl.DateTimeFormat(locale,{calendar:'ethiopic',timeZone:addis,year:'numeric',month:'long',day:'numeric',numberingSystem:'latn'});
   return f.resolvedOptions().calendar==='ethiopic'?f:null;
@@ -292,7 +302,10 @@ if ($('latest-load')) {
   const part=type=>parts.find(x=>x.type===type)?.value;
   const month=part('month'),day=part('day'),year=part('year');
   ethiopic.textContent=month&&day&&year?month+' '+day+', '+year+' E.C.':'Ethiopian calendar unavailable on this browser';
-  if(amharicFormat&&month&&day&&year){native.textContent=amharicFormat.format(now);native.hidden=false;}else native.hidden=true;
+  const numeric=ethiopicNumeric?.formatToParts(now)||[];
+  const m=Number(numeric.find(p=>p.type==='month')?.value),w=weekdays[numeric.find(p=>p.type==='weekday')?.value];
+  const d=geez(Number(day)),y=geez(Number(year));
+  if(w&&months[m-1]&&d&&y){native.textContent=w+'፣ '+months[m-1]+' '+d+' '+y+' ዓ.ም.';native.hidden=false;}else native.hidden=true;
  }
  function render(){
   const now=new Date();
@@ -314,7 +327,7 @@ if ($('latest-load')) {
   if(header)headerFormatter=makeTime(addis,true);
   if(grid){
    gregorianFormat=new Intl.DateTimeFormat('en-US',{timeZone:addis,calendar:'gregory',weekday:'long',month:'long',day:'numeric',year:'numeric'});
-   try{ethiopicFormat=calendarFormat('en-US');amharicFormat=calendarFormat('am-ET');if(amharicFormat&&!amharicFormat.resolvedOptions().locale.startsWith('am'))amharicFormat=null;}catch{ethiopicFormat=null;amharicFormat=null;}
+   try{ethiopicFormat=calendarFormat('en-US');ethiopicNumeric=new Intl.DateTimeFormat('en-US',{calendar:'ethiopic',timeZone:addis,year:'numeric',month:'numeric',day:'numeric',weekday:'long',numberingSystem:'latn'});if(ethiopicNumeric.resolvedOptions().calendar!=='ethiopic')ethiopicNumeric=null;}catch{ethiopicFormat=null;ethiopicNumeric=null;}
    configure();grid.hidden=false;formatField.hidden=false;status.hidden=true;
    format.addEventListener('change',()=>{try{configure();render()}catch{fail()}});
   }
@@ -389,7 +402,18 @@ if ($('latest-load')) {
  const toggle=document.getElementById('clock-photo-toggle'),grid=document.getElementById('clock-grid');
  if(!toggle||!grid)return;
  const reduce=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
- let paused=Boolean(reduce?.matches),cursor=0;
+ const dialog=document.getElementById('atlas-city-photo-dialog'),dialogImg=document.getElementById('photo-dialog-image');
+ let enlarged=null,paused=Boolean(reduce?.matches),cursor=0;
+ function load(slide){const img=slide?.querySelector('img');if(img?.dataset.photoSrc&&!img.getAttribute('src'))img.src=img.dataset.photoSrc;return img;}
+ function updateDialog(g){
+  if(!dialog?.open||!dialogImg)return;
+  const slide=g.slides[g.index],image=load(slide);
+  if(!image)return;
+  dialogImg.src=image.getAttribute('src');dialogImg.alt=image.alt;
+  document.getElementById('photo-dialog-title').textContent=g.card.querySelector('h3')?.textContent||'City photo';
+  document.getElementById('photo-dialog-caption').textContent=slide.querySelector('figcaption')?.textContent||'';
+  document.getElementById('photo-dialog-count').textContent=(g.index+1)+' / '+g.slides.length;
+ }
  const galleries=[...grid.querySelectorAll('[data-city-gallery]')].map(card=>({
   card,slides:[...card.querySelectorAll('[data-photo-slide]')],controls:card.querySelector('[data-photo-controls]'),
   prev:card.querySelector('[data-photo-prev]'),next:card.querySelector('[data-photo-next]'),count:card.querySelector('[data-photo-count]'),
@@ -397,8 +421,9 @@ if ($('latest-load')) {
  })).filter(g=>g.slides.length>1&&g.controls&&g.prev&&g.next&&g.count);
  if(!galleries.length)return;
  function show(g,index){g.index=(index+g.slides.length)%g.slides.length;
+  load(g.slides[g.index]);load(g.slides[(g.index+1)%g.slides.length]);
   g.slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===g.index);slide.setAttribute('aria-hidden',String(i!==g.index));});
-  g.count.textContent=(g.index+1)+' / '+g.slides.length;
+  g.count.textContent=(g.index+1)+' / '+g.slides.length;if(enlarged===g)updateDialog(g);
  }
  function state(){toggle.textContent=paused?'Play photos':'Pause photos';toggle.setAttribute('aria-label',paused?'Resume rotating city photos':'Pause rotating city photos');}
  for(const g of galleries){
@@ -408,13 +433,22 @@ if ($('latest-load')) {
   g.card.addEventListener('pointerleave',()=>{g.hover=false;});
   g.card.addEventListener('focusin',()=>{g.focus=true;});
   g.card.addEventListener('focusout',e=>{if(!g.card.contains(e.relatedTarget))g.focus=false;});
-  show(g,0);g.controls.hidden=false;
+  show(g,g.slides.length>2?Math.floor(Math.random()*g.slides.length):0);g.controls.hidden=false;
+  const expand=g.card.querySelector('[data-photo-expand]');
+  if(expand&&dialog&&typeof dialog.showModal==='function')expand.addEventListener('click',()=>{enlarged=g;dialog.showModal();updateDialog(g);});
+  else if(expand)expand.hidden=true;
+ }
+ if(dialog&&dialogImg){
+  document.getElementById('photo-dialog-close').addEventListener('click',()=>dialog.close());
+  document.getElementById('photo-dialog-prev').addEventListener('click',()=>{if(enlarged)show(enlarged,enlarged.index-1);});
+  document.getElementById('photo-dialog-next').addEventListener('click',()=>{if(enlarged)show(enlarged,enlarged.index+1);});
+  dialog.addEventListener('close',()=>{if(enlarged){enlarged.holdUntil=Date.now()+15000;enlarged.card.querySelector('[data-photo-expand]')?.focus();}enlarged=null;dialogImg.removeAttribute('src');});
  }
  toggle.hidden=false;state();
  toggle.addEventListener('click',()=>{paused=!paused;state();});
  reduce?.addEventListener?.('change',e=>{if(e.matches){paused=true;state();}});
  setInterval(()=>{
-  if(paused||document.hidden||grid.hidden)return;
+  if(paused||document.hidden||grid.hidden||dialog?.open)return;
   const g=galleries[cursor++%galleries.length];
   if(!g.hover&&!g.focus&&Date.now()>=g.holdUntil)show(g,g.index+1);
  },1800);
@@ -709,4 +743,37 @@ const AtlasPlayback=(()=>{
    items=data.items;checked=start;expires=end;load.textContent='Refresh listings';render();
   }catch{items=[];checked=null;results.replaceChildren();status.textContent='Video discovery is unavailable right now. The Atlas catalog is still available. Try again later.';}finally{clearTimeout(timeout);load.disabled=false;}
  });
+})();
+
+// Filter validated publisher headlines locally; no requests are made here.
+(function atlasNewsFilter(){
+ const grid=document.getElementById('news-grid'),bar=document.getElementById('news-filter');
+ if(!grid||!bar)return;
+ const category=document.getElementById('news-category'),region=document.getElementById('news-region'),status=document.getElementById('news-filter-status');
+ const cards=[...grid.querySelectorAll('[data-news-category]')];
+ function update(){let n=0;for(const card of cards){card.hidden=Boolean(category.value&&category.value!==card.dataset.newsCategory||region.value&&region.value!==card.dataset.newsRegion);if(!card.hidden)n++;}status.textContent=n+' matching headline'+(n===1?'':'s');}
+ category.addEventListener('change',update);region.addEventListener('change',update);bar.hidden=false;update();
+})();
+// Home instrument gallery. First photo works without scripts; others load on demand.
+(function atlasHomePhotos(){
+ const root=document.getElementById('hero-photo-gallery');
+ if(!root)return;
+ const slides=[...root.querySelectorAll('[data-hero-slide]')],captions=[...root.querySelectorAll('[data-hero-caption]')];
+ const controls=document.getElementById('hero-gallery-controls'),prev=document.getElementById('hero-photo-prev'),next=document.getElementById('hero-photo-next'),pause=document.getElementById('hero-photo-pause'),count=document.getElementById('hero-photo-count');
+ if(slides.length<2||slides.length!==captions.length||!controls||!prev||!next||!pause||!count)return;
+ const reduce=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ let paused=Boolean(reduce?.matches),index=0,hover=false,focus=false,hold=0;
+ function load(i){const img=slides[i].querySelector('img');if(img?.dataset.heroSrc&&!img.getAttribute('src'))img.src=img.dataset.heroSrc;}
+ function show(n){index=(n+slides.length)%slides.length;load(index);load((index+1)%slides.length);
+  slides.forEach((s,i)=>{s.classList.toggle('is-active',i===index);s.setAttribute('aria-hidden',String(i!==index));captions[i].hidden=i!==index;});
+  count.textContent=(index+1)+' / '+slides.length;
+ }
+ function state(){pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Resume rotating instrument photos':'Pause rotating instrument photos');}
+ function manual(n){show(n);hold=Date.now()+12000;}
+ prev.addEventListener('click',()=>manual(index-1));next.addEventListener('click',()=>manual(index+1));pause.addEventListener('click',()=>{paused=!paused;state();});
+ root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});root.addEventListener('pointerleave',()=>hover=false);
+ root.addEventListener('focusin',()=>focus=true);root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))focus=false;});
+ reduce?.addEventListener?.('change',e=>{if(e.matches){paused=true;state();}});
+ show(Math.floor(Math.random()*slides.length));controls.hidden=false;state();
+ setInterval(()=>{if(!paused&&!document.hidden&&!hover&&!focus&&Date.now()>=hold)show(index+1)},7500);
 })();
