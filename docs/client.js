@@ -322,6 +322,104 @@ if ($('latest-load')) {
  }catch{fail()}
 })();
 
+// Calendar month navigator. Derive month length and weekdays from the browser's
+// calendar implementation, including the Ethiopian 13th month and leap day.
+(function atlasCalendarMonth(){
+ const panel=document.getElementById('calendar-month-controls');
+ if(!panel)return;
+ const fallback=document.getElementById('calendar-month-fallback');
+ const title=document.getElementById('calendar-month-title'),body=document.getElementById('calendar-month-body');
+ const eth=document.getElementById('calendar-ethiopic'),greg=document.getElementById('calendar-gregorian');
+ const prev=document.getElementById('calendar-prev'),next=document.getElementById('calendar-next'),reset=document.getElementById('calendar-return-today');
+ const DAY=86400000,zone='Africa/Addis_Ababa';
+ let mode='ethiopic',anchor,lastToday,follow=true;
+ try{
+  const formatters={};
+  function create(calendar){return new Intl.DateTimeFormat('en-US',{timeZone:zone,calendar,numberingSystem:'latn',year:'numeric',month:'long',day:'numeric'});}
+  formatters.gregory=create('gregory');
+  try{const f=create('ethiopic');if(f.resolvedOptions().calendar==='ethiopic')formatters.ethiopic=f;}catch{}
+  if(!formatters.ethiopic){mode='gregory';eth.disabled=true;eth.title='Ethiopian calendar unavailable in this browser';}
+  const dayformat=new Intl.DateTimeFormat('en-US',{timeZone:zone,calendar:'gregory',numberingSystem:'latn',year:'numeric',month:'numeric',day:'numeric'});
+  const parts=(formatter,ms)=>Object.fromEntries(formatter.formatToParts(new Date(ms)).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+  function today(){const d=parts(dayformat,Date.now());return Date.UTC(Number(d.year),Number(d.month)-1,Number(d.day),12);}
+  const monthStart=ms=>ms-(Number(parts(formatters[mode],ms).day)-1)*DAY;
+  function build(){
+   const t=today();lastToday=t;
+   const start=monthStart(anchor),first=parts(formatters[mode],start);
+   if(first.day!=='1')throw Error('Unsupported calendar month');
+   let total=1;
+   while(total<=31&&Number(parts(formatters[mode],start+total*DAY).day)!==1)total++;
+   if(total<5||total>31)throw Error('Unsupported month length');
+   title.textContent=first.month+' '+first.year+(mode==='ethiopic'?' E.C.':'');
+   eth.setAttribute('aria-pressed',String(mode==='ethiopic'));greg.setAttribute('aria-pressed',String(mode==='gregory'));
+   const offset=(new Date(start).getUTCDay()+6)%7;
+   const weeks=Math.ceil((offset+total)/7),rows=[];
+   for(let w=0;w<weeks;w++){
+    const tr=document.createElement('tr');
+    for(let col=0;col<7;col++){
+     const td=document.createElement('td'),n=w*7+col-offset+1;
+     if(n>=1&&n<=total){
+      const ms=start+(n-1)*DAY,pill=document.createElement('span');
+      pill.className='calendar-day-pill';pill.textContent=String(n);
+      pill.setAttribute('aria-label',formatters[mode].format(new Date(ms)));
+      if(ms===t)pill.setAttribute('aria-current','date');
+      td.append(pill);
+     }
+     tr.append(td);
+    }
+    rows.push(tr);
+   }
+   body.replaceChildren(...rows);
+   return {start,total};
+  }
+  function change(nextMode){if(!formatters[nextMode])return;mode=nextMode;follow=true;anchor=today();build();}
+  function navigate(dir){const {start,total}=build();anchor=dir<0?start-DAY:start+total*DAY;follow=false;build();}
+  eth.addEventListener('click',()=>change('ethiopic'));greg.addEventListener('click',()=>change('gregory'));
+  prev.addEventListener('click',()=>navigate(-1));next.addEventListener('click',()=>navigate(1));
+  reset.addEventListener('click',()=>{anchor=today();follow=true;build();});
+  anchor=today();build();
+  panel.hidden=false;fallback.hidden=true;
+  setInterval(()=>{const t=today();if(t!==lastToday){if(follow)anchor=t;build();}},15000);
+ }catch{panel.hidden=true;fallback.hidden=false;fallback.textContent='Month view unavailable in this browser. The current date remains above.';}
+})();
+
+// Local photo galleries. Only the photographs rotate; city clocks remain in
+// place. Manual navigation works even when motion is paused.
+(function atlasCityPhotos(){
+ const toggle=document.getElementById('clock-photo-toggle'),grid=document.getElementById('clock-grid');
+ if(!toggle||!grid)return;
+ const reduce=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ let paused=Boolean(reduce?.matches),cursor=0;
+ const galleries=[...grid.querySelectorAll('[data-city-gallery]')].map(card=>({
+  card,slides:[...card.querySelectorAll('[data-photo-slide]')],controls:card.querySelector('[data-photo-controls]'),
+  prev:card.querySelector('[data-photo-prev]'),next:card.querySelector('[data-photo-next]'),count:card.querySelector('[data-photo-count]'),
+  index:0,hover:false,focus:false,holdUntil:0
+ })).filter(g=>g.slides.length>1&&g.controls&&g.prev&&g.next&&g.count);
+ if(!galleries.length)return;
+ function show(g,index){g.index=(index+g.slides.length)%g.slides.length;
+  g.slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===g.index);slide.setAttribute('aria-hidden',String(i!==g.index));});
+  g.count.textContent=(g.index+1)+' / '+g.slides.length;
+ }
+ function state(){toggle.textContent=paused?'Play photos':'Pause photos';toggle.setAttribute('aria-label',paused?'Resume rotating city photos':'Pause rotating city photos');}
+ for(const g of galleries){
+  const manual=dir=>{show(g,g.index+dir);g.holdUntil=Date.now()+15000;};
+  g.prev.addEventListener('click',()=>manual(-1));g.next.addEventListener('click',()=>manual(1));
+  g.card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')g.hover=true;});
+  g.card.addEventListener('pointerleave',()=>{g.hover=false;});
+  g.card.addEventListener('focusin',()=>{g.focus=true;});
+  g.card.addEventListener('focusout',e=>{if(!g.card.contains(e.relatedTarget))g.focus=false;});
+  show(g,0);g.controls.hidden=false;
+ }
+ toggle.hidden=false;state();
+ toggle.addEventListener('click',()=>{paused=!paused;state();});
+ reduce?.addEventListener?.('change',e=>{if(e.matches){paused=true;state();}});
+ setInterval(()=>{
+  if(paused||document.hidden||grid.hidden)return;
+  const g=galleries[cursor++%galleries.length];
+  if(!g.hover&&!g.focus&&Date.now()>=g.holdUntil)show(g,g.index+1);
+ },1800);
+})();
+
 // Market source ticker: continuous motion, no network calls or invented quotes.
 // Manual controls, touch/keyboard interaction and reduced motion pause movement.
 (function marketPreview(){
