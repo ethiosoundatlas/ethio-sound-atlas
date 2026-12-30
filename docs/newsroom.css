@@ -1,0 +1,151 @@
+/* Page-specific editorial layout. Preserve the shared Atlas header and footer. */
+.atlas-newsroom {--news-accent:#a16b34;--news-border:#d8dbce;--news-paper:#fffdf8;--news-ink:#142f29;padding-top:30px;padding-bottom:48px}
+.atlas-newsroom [hidden]{display:none!important}
+.newsroom-masthead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr);gap:24px;align-items:stretch;background:#153b31;color:#fffaf0;padding:clamp(22px,3vw,38px);border-radius:15px;overflow:hidden;border-top:4px solid #c9a25f}
+.newsroom-intro{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}
+.newsroom-overline{font-size:.77rem;letter-spacing:.14em;font-weight:750;color:#f0cf8b;margin:0 0 12px}
+.newsroom-masthead h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.15rem,4.3vw,4rem);font-weight:600;line-height:1.08;letter-spacing:-.035em;color:#fffaf0;margin:0 0 14px}
+.newsroom-intro>p:not(.newsroom-overline){font-size:clamp(.94rem,1.2vw,1.1rem);max-width:530px;color:#e0e9dc;margin:0 0 22px;line-height:1.6}
+.newsroom-jumps{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;font-weight:700}
+.newsroom-jumps a{color:#f1d59b;text-decoration:underline;text-underline-offset:4px}
+.newsroom-masthead-photo{margin:0;display:flex;flex-direction:column;min-width:0;justify-content:center}
+.newsroom-masthead-photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 43%;border-radius:8px;display:block}
+.newsroom-masthead-photo figcaption{color:#d9e3d6;font-size:.72rem;line-height:1.4;margin-top:8px}
+.newsroom-masthead-photo figcaption a{color:#f3d89e;text-decoration:underline}
+.newsroom-latest,.newsroom-secondary{margin-top:34px;scroll-margin-top:16px}
+.newsroom-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.newsroom-section-head h2{font-size:clamp(1.5rem,2.4vw,2.2rem);letter-spacing:-.025em;color:var(--news-ink);line-height:1.2;margin:0}
+.newsroom-section-head p{font-size:.85rem;color:#52665b;margin:0}
+.newsroom-feed-details{border-top:1px solid var(--news-border);border-bottom:1px solid var(--news-border);margin:0 0 16px;padding:8px 0;font-size:.78rem;color:#53665a}
+.newsroom-feed-details summary{cursor:pointer;line-height:1.5}
+.newsroom-feed-details summary strong{color:#294d3c}
+.newsroom-feed-details>p{margin:6px 0}
+.newsroom-feed-details ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:7px 0;padding:0;list-style:none}
+.newsroom-feed-details li{font-size:.76rem}
+.newsroom-filter-panel{margin:18px 0 15px}
+.newsroom-topic-nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 13px}
+.newsroom-topic{border:1px solid #cdd8cb;background:#fffdf7;color:#234c3d;font:inherit;font-size:.84rem;font-weight:650;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.2;min-height:38px}
+.newsroom-topic[aria-pressed="true"]{background:#184b3b;border-color:#184b3b;color:#fff}
+.newsroom-topic:hover:not([aria-pressed="true"]){background:#e6eee0}
+.newsroom-controls{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.newsroom-controls label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;font-weight:700;color:#344e41}
+.newsroom-controls label:first-child{flex:1 1 350px;max-width:500px;min-width:0}
+.newsroom-controls label:nth-child(2){flex:0 1 210px;min-width:165px}
+.newsroom-controls input,.newsroom-controls select{border:1px solid #c7d0c2;border-radius:6px;padding:11px;background:#fffdf8;color:#173e31;font:inherit;font-size:.89rem;min-height:44px;width:100%;min-width:0}
+.newsroom-clear{border:1px solid #c7d0c2;background:transparent;color:#245542;padding:10px 14px;font:inherit;font-weight:650;font-size:.8rem;border-radius:6px;cursor:pointer;min-height:44px}
+.newsroom-clear:hover{background:#e5eee2}
+.newsroom-count{font-size:.8rem;color:#52665b;margin:10px 0 0}
+.newsroom-front{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin:20px 0 30px}
+.newsroom-lead{border-radius:12px;border:1px solid #c6d2bb;background:#e7eddc;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;min-width:0;align-items:flex-start;justify-content:space-between;border-top:4px solid #357054}
+.newsroom-front-label{font-size:.75rem;letter-spacing:.075em;text-transform:uppercase;font-weight:800;color:#365d46;margin:0 0 18px}
+.newsroom-type{color:#765025;font-size:.76rem;line-height:1.4;font-weight:750;margin:0 0 8px}
+.newsroom-lead h3{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.75rem,3.25vw,3rem);font-weight:600;letter-spacing:-.025em;line-height:1.13;margin:0 0 17px;overflow-wrap:anywhere}
+.newsroom-lead h3 a,.newsroom-story h4 a,.newsroom-brief h4 a{color:var(--news-ink)}
+.newsroom-lead h3 a:hover,.newsroom-story h4 a:hover,.newsroom-brief h4 a:hover{color:#267352;text-decoration:underline;text-underline-offset:3px}
+.newsroom-byline{font-size:.76rem;color:#53665a;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.newsroom-read{display:inline-block;border-radius:5px;margin-top:20px;background:#1b5140;color:white;font-size:.82rem;font-weight:700;padding:10px 15px}
+.newsroom-read:hover{background:#123b2d;color:white;text-decoration:none}
+.newsroom-briefing{background:#fffdf8;border:1px solid var(--news-border);border-radius:12px;padding:clamp(17px,2.1vw,25px);min-width:0}
+.newsroom-briefing>h3{font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;color:var(--news-ink);margin:0 0 6px}
+.newsroom-brief{border-top:1px solid var(--news-border);padding:12px 0 10px;min-width:0}
+.newsroom-brief:last-child{padding-bottom:0}
+.newsroom-brief .newsroom-type{margin:0 0 4px}
+.newsroom-brief h4{margin:0 0 6px;line-height:1.32;font-size:1rem;overflow-wrap:anywhere}
+.newsroom-editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.newsroom-edition{border:1px solid var(--news-border);background:var(--news-paper);border-radius:10px;padding:20px 21px 10px;min-width:0;border-top:3px solid var(--edition-color,#618b67)}
+.newsroom-edition[data-news-section="Music & albums"]{--edition-color:#356e50}
+.newsroom-edition[data-news-section="Film & cinema"]{--edition-color:#9c6548}
+.newsroom-edition[data-news-section="Theatre & Broadway"]{--edition-color:#765c8f}
+.newsroom-edition[data-news-section="Classical & orchestras"]{--edition-color:#977836}
+.newsroom-edition[data-news-section="Culture & festivals"]{--edition-color:#c18445}
+.newsroom-edition[data-news-section="Industry"]{--edition-color:#457e83}
+.newsroom-edition-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0 0 8px;padding:0 0 10px;border-bottom:1px solid var(--news-border)}
+.newsroom-edition-head h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.025em;margin:0}
+.newsroom-edition-count{font-size:.74rem;color:#54675c;font-weight:650;flex:none}
+.newsroom-story{padding:12px 0;border-bottom:1px solid #e5e7de;min-width:0}
+.newsroom-story:last-child{border-bottom:0}
+.newsroom-story h4{font-size:1.02rem;line-height:1.38;margin:0 0 5px;font-weight:720;overflow-wrap:anywhere}
+.newsroom-story h4 a{display:inline}
+.newsroom-external{color:#507963;font-size:.72rem;font-weight:500;white-space:nowrap;display:inline-block}
+.newsroom-region-label{font-size:.71rem;font-weight:700;color:#775b35;margin:0 0 3px}
+.newsroom-empty,.newsroom-unavailable{padding:18px 20px;background:#fbf7ec;border:1px solid #ded7c4;border-radius:8px;color:#52665b;font-size:.92rem}
+.newsroom-edition.is-empty{padding-bottom:18px}
+.newsroom-edition .newsroom-empty-topic{font-size:.84rem;margin:8px 0;color:#53665a}
+.newsroom-edition .newsroom-empty-topic a{font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.newsroom-secondary{padding-top:20px;border-top:2px solid #c3cdbd}
+.newsroom-archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.newsroom-archive-item{border-bottom:1px solid var(--news-border);padding:15px 3px;min-width:0}
+.newsroom-topic-label{display:inline-block;font-size:.74rem;color:#875d2e;font-weight:750;margin-bottom:5px}
+.newsroom-archive-item h3{font-size:1rem;line-height:1.4;margin:7px 0;font-weight:720}
+.newsroom-archive-item p:not(.newsroom-byline){margin:6px 0 8px;font-size:.86rem;color:#52665b}
+.newsroom-archive-item>a{font-size:.8rem;font-weight:650;text-decoration:underline}
+.newsroom-publishers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;background:#e8ede1;border:1px solid #d2dbcd;padding:20px;border-radius:10px}
+.newsroom-source-group h3{font-size:.94rem;margin:0 0 10px}
+.newsroom-source-group ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.newsroom-source-group a{font-size:.83rem;color:#1a5440;line-height:1.4}
+@media(max-width:850px){.newsroom-masthead{gap:17px;grid-template-columns:1.2fr .8fr;padding:23px}.newsroom-masthead-photo img{aspect-ratio:4/3}.newsroom-publishers{grid-template-columns:repeat(2,minmax(0,1fr))}.newsroom-editions{gap:14px}.newsroom-edition{padding:16px 15px 8px}}
+@media(max-width:640px){.atlas-newsroom{padding-top:18px}.newsroom-masthead{grid-template-columns:1fr;padding:21px;gap:16px}.newsroom-masthead h1{font-size:clamp(2rem,8vw,3.1rem)}.newsroom-masthead-photo img{aspect-ratio:16/9}.newsroom-masthead-photo figcaption{font-size:.7rem}.newsroom-latest,.newsroom-secondary{margin-top:27px}.newsroom-front,.newsroom-editions,.newsroom-archive{grid-template-columns:1fr;gap:14px}.newsroom-filter-panel{margin:14px 0}.newsroom-topic-nav{gap:6px}.newsroom-topic{font-size:.79rem;padding:8px 10px}.newsroom-controls label:first-child{flex:1 1 100%;max-width:none}.newsroom-controls label:nth-child(2){flex:1 1 150px;min-width:0}.newsroom-lead{padding:20px}.newsroom-front-label{margin-bottom:14px}.newsroom-briefing{padding:15px}.newsroom-archive{gap:0}.newsroom-publishers{padding:15px;gap:17px 12px}.newsroom-section-head{gap:4px}.newsroom-edition-head h3{font-size:1.15rem}}
+@media(max-width:340px){.newsroom-publishers{grid-template-columns:1fr}.newsroom-masthead{padding:15px}.newsroom-jumps{gap:10px}}
+.newsroom-front:has(>.newsroom-lead:only-child){grid-template-columns:1fr}
+
+/* Newsroom-only refinements: two-dimensional filters and regional editions. */
+.newsroom-filter-panel{margin-bottom:9px}
+.newsroom-filter-row{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.newsroom-filter-label{flex:0 0 43px;font-size:.76rem;font-weight:800;color:#52665b}
+.newsroom-region-nav,.newsroom-topic-nav{display:flex;gap:7px;flex-wrap:wrap;margin:0}
+.newsroom-region-nav .newsroom-topic{border-radius:6px;padding-inline:15px;background:#e9eee1}
+.newsroom-region-nav .newsroom-topic[aria-pressed="true"]{background:#184b3b;color:#fff}
+.newsroom-controls{padding-top:5px}
+.newsroom-feed-details{margin:4px 0 15px;padding:5px 0;border-top:0;font-size:.74rem}
+.newsroom-feed-details summary strong{font-weight:650}
+.newsroom-front{margin-top:16px}
+.newsroom-spotlight-meta{display:flex;gap:6px 9px;flex-wrap:wrap;align-items:center;font-size:.74rem;line-height:1.4;font-weight:700;color:#576f59;margin:0 0 8px}
+.newsroom-category-label{display:inline-block;font-size:.73rem;line-height:1.2;font-weight:720;border-radius:4px;max-width:100%;padding:4px 7px;background:#e5ebdc;color:#315240}
+.newsroom-category-label[data-category-tone="Film & cinema"]{background:#f2e1dc;color:#753e2e}
+.newsroom-category-label[data-category-tone="Theatre & Broadway"]{background:#ebe4f0;color:#634b79}
+.newsroom-category-label[data-category-tone="Classical & orchestras"]{background:#f1e7cc;color:#75551f}
+.newsroom-category-label[data-category-tone="Culture & festivals"]{background:#f4e5d2;color:#855126}
+.newsroom-category-label[data-category-tone="Industry"]{background:#deebec;color:#3b6569}
+.newsroom-region-block{margin:28px 0 32px;min-width:0}
+.newsroom-region-head{display:flex;align-items:baseline;justify-content:space-between;gap:9px;border-bottom:2px solid #638766;padding:0 0 10px;margin-bottom:14px}
+.newsroom-region-head h2{font-size:clamp(1.35rem,2.15vw,1.85rem);line-height:1.25;letter-spacing:-.023em;margin:0;color:var(--news-ink)}
+.newsroom-region-head .newsroom-edition-count{font-size:.79rem}
+.newsroom-region-block[data-news-region-section="Africa"] .newsroom-region-head{border-color:#b28c4d}
+.newsroom-region-block[data-news-region-section="Global"] .newsroom-region-head{border-color:#668693}
+.newsroom-regional-stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding:0 20px;background:var(--news-paper);border:1px solid var(--news-border);border-radius:10px}
+.newsroom-regional-stories .newsroom-story{padding:15px 0}
+.newsroom-regional-stories .newsroom-story:last-child{border-bottom:1px solid #e5e7de}
+.newsroom-story-topic{margin:0 0 5px}
+.newsroom-story h3{font-size:1.04rem;line-height:1.34;margin:0 0 6px;font-weight:720;overflow-wrap:anywhere}
+.newsroom-story h3 a{color:var(--news-ink)}
+.newsroom-story h3 a:hover{color:#267352;text-decoration:underline;text-underline-offset:3px}
+.newsroom-byline{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+.newsroom-publisher-mark{color:#3a6552;font-size:.63rem;line-height:1.2;letter-spacing:.025em;font-weight:800;min-width:28px;min-height:23px;display:inline-flex;align-items:center;justify-content:center;background:#e5ede0;border:1px solid #d4e0d0;border-radius:4px;flex:none;padding:3px}
+.newsroom-source-group li{display:grid;gap:3px;padding:5px 0;border-bottom:1px solid #d4ded0}
+.newsroom-source-group li:last-child{border-bottom:0}
+.newsroom-source-group a{display:flex;gap:6px;align-items:center}
+.newsroom-source-kind{font-size:.67rem;color:#53665a;margin-left:35px;line-height:1.3}
+.newsroom-source-kind.is-feed{color:#276144;font-weight:650}
+.newsroom-source-kind.is-directory{color:#6a6051}
+/* Smaller news-page tickers retain their original scroll and pause behavior. */
+.newsroom-page .market-preview-row{min-height:39px;padding-block:3px;gap:7px}
+.newsroom-page .market-preview-heading{gap:0}
+.newsroom-page .market-preview-status{font-size:.64rem;line-height:1.3}
+.newsroom-page .market-preview-quote{display:flex;gap:5px;align-items:center;min-width:121px;padding:3px 7px}
+.newsroom-page .market-preview-quote>strong:empty{display:none}
+.newsroom-page .market-preview-quote small{font-size:.65rem}
+.newsroom-page .market-preview-scroll{padding-bottom:0}
+.newsroom-page .ticker-row{min-height:34px;gap:8px;padding-block:1px}
+.newsroom-page .ticker-track{padding-block:2px}
+.newsroom-page .ticker-control{min-height:27px;padding:3px 8px}
+@media(max-width:760px){.newsroom-page .market-preview-row{grid-template-columns:minmax(0,1fr) auto auto;gap:3px 7px}.newsroom-page .market-rotation{grid-row:2;grid-column:3;justify-content:flex-end;gap:2px}.newsroom-page .market-preview-scroll{grid-row:2;grid-column:1/3}.newsroom-page .market-preview-collapsed .market-preview-row{min-height:34px}.newsroom-page .market-rotation button{min-width:25px;padding-inline:4px;min-height:25px;font-size:.69rem}.newsroom-page .ticker-more{display:none}}
+@media(max-width:640px){.newsroom-filter-row{display:block;margin-bottom:12px}.newsroom-filter-label{display:block;margin-bottom:5px}.newsroom-region-nav .newsroom-topic{padding-inline:11px;font-size:.78rem}.newsroom-regional-stories{grid-template-columns:1fr;padding-inline:15px}.newsroom-regional-stories .newsroom-story:last-child{border-bottom:0}.newsroom-region-block{margin-block:24px}.newsroom-source-group a{align-items:flex-start}.newsroom-source-kind{margin-left:0}.newsroom-publisher-name{overflow-wrap:anywhere}}
+
+/* Optional, short publisher excerpts: no empty summary slots. */
+.newsroom-summary-block{margin:6px 0 9px}
+.newsroom-summary{font-size:.87rem;line-height:1.48;color:#405b50;margin:0 0 4px;overflow-wrap:anywhere}
+.newsroom-summary-credit{font-size:.68rem;line-height:1.35;color:#52665b;margin:0;overflow-wrap:anywhere}
+.newsroom-summary-credit a{color:#245542;text-decoration:underline;text-underline-offset:2px}
+.newsroom-lead .newsroom-summary{font-size:1rem;line-height:1.55;max-width:560px}
+.newsroom-lead .newsroom-summary-block{margin:8px 0 14px}
+.newsroom-brief .newsroom-summary{font-size:.84rem}
