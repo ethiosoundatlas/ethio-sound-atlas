@@ -538,7 +538,7 @@ const AtlasPlayback=(()=>{
  const formats=new Map([['mp3','audio'],['m4a','audio'],['wav','audio'],['ogg','audio'],['mp4','video'],['webm','video']]);
  let objectURL=null,player=null,selected=null;
  const tidy=(v,n)=>String(v||'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/gu,'').trim().slice(0,n);
- function invalidate(){draft.hidden=true;message.value='';result.textContent='';email.href='mailto:ethiosoundatlas@gmail.com';}
+ function invalidate(){draft.hidden=true;message.value='';result.textContent='';email.href='mailto:contact@ethiosoundatlas.com';}
  function dispose(){if(player){player.pause();player.removeAttribute('src');player.load();player=null;}if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}selected=null;preview.replaceChildren();preview.hidden=true;clear.hidden=true;}
  function reset(){dispose();file.value='';status.textContent='No file selected.';invalidate();}
  file.addEventListener('change',()=>{
@@ -562,7 +562,7 @@ const AtlasPlayback=(()=>{
   const fd=new FormData(form),title=tidy(fd.get('title'),180),creator=tidy(fd.get('creator'),120),category=tidy(fd.get('category'),40),description=tidy(fd.get('description'),650),access=tidy(fd.get('accessibility'),3000);
   if(!title||!creator||!description||!access||!['Music','Dance','Celebrations','Travel','Stories','Interviews','Heritage'].includes(category)||!fd.get('confirm')){result.textContent='Complete all fields and confirm your permission to submit.';return;}
   const body=['Media contribution for editorial review','Title: '+title,'Public credit: '+creator,'Category: '+category,'Description: '+description,'Accessibility description / transcript: '+access,'File: '+(selected?selected.name+' ('+selected.kind+', '+(selected.size/1024/1024).toFixed(2)+' MB; not attached)':'I will arrange file transfer'),'I confirm I own this material or have permission for public playback on Ethio Sound Atlas. Please provide instructions for secure file transfer and rights review.'].join('\n\n');
-  message.value=body;email.href='mailto:ethiosoundatlas@gmail.com?subject='+encodeURIComponent('Atlas media contribution: '+title.slice(0,80))+'&body='+encodeURIComponent(body);
+  message.value=body;email.href='mailto:contact@ethiosoundatlas.com?subject='+encodeURIComponent('Atlas media contribution: '+title.slice(0,80))+'&body='+encodeURIComponent(body);
   draft.hidden=false;result.textContent='Draft prepared locally. Nothing has been sent or uploaded.';
  });
  copy.addEventListener('click',async()=>{if(draft.hidden)return;try{await navigator.clipboard.writeText(message.value);result.textContent='Draft copied. Nothing has been sent.';}catch{message.focus();message.select();result.textContent='Copy the selected draft manually.';}});
