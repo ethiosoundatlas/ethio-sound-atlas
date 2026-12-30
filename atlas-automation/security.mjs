@@ -35,7 +35,8 @@ export function validateReply(headers,limit=MAX_JSON_BYTES,format='json'){
  if(headers['content-encoding']&&headers['content-encoding']!=='identity')throw Error('Compressed response rejected');
  if(headers['content-length']&&(!/^\d+$/.test(String(headers['content-length']))||Number(headers['content-length'])>limit))throw Error('Response too large');
 }
-export function publicFetch(hosts,{limit=MAX_JSON_BYTES,timeout=15000,format='json'}={}){
+export function publicFetch(hosts,{limit=MAX_JSON_BYTES,timeout=15000,format='json',userAgent='EthioSoundAtlas/3.1'}={}){
+ if(!boundedText(userAgent,240))throw Error('Invalid User-Agent');
  return async (value,opts={})=>{
   const safe=safePublicURL(value,hosts);
   if(!safe)throw Error('Blocked external URL');
@@ -43,7 +44,7 @@ export function publicFetch(hosts,{limit=MAX_JSON_BYTES,timeout=15000,format='js
   // Resolve once, validate, then pin the connection to that IP while retaining
   // certificate verification for the original approved DNS hostname.
   return new Promise((resolve,reject)=>{
-   const req=https.request(u,{method:'GET',agent:false,family:4,autoSelectFamily:false,lookup:(_hostname,options,callback)=>options?.all?callback(null,[{address,family:4}]):callback(null,address,4),headers:{Accept:format==='xml'?'application/rss+xml, application/xml, text/xml':'application/json','Accept-Encoding':'identity','User-Agent':'EthioSoundAtlas/3.1'},minVersion:'TLSv1.2',rejectUnauthorized:true,signal:opts.signal},res=>{
+   const req=https.request(u,{method:'GET',agent:false,family:4,autoSelectFamily:false,lookup:(_hostname,options,callback)=>options?.all?callback(null,[{address,family:4}]):callback(null,address,4),headers:{Accept:format==='xml'?'application/rss+xml, application/xml, text/xml':'application/json','Accept-Encoding':'identity','User-Agent':userAgent},minVersion:'TLSv1.2',rejectUnauthorized:true,signal:opts.signal},res=>{
     const status=res.statusCode||0;
     if(status!==200){res.destroy();resolve({ok:false,status,json:async()=>{throw Error('Request failed')}});return}
     try{validateReply(res.headers,limit,format)}catch(e){res.destroy();reject(e);return}
