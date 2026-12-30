@@ -1,0 +1,27 @@
+name: Atlas photo discovery (review only)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 13 * * 2'
+permissions: {}
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout reviewed repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Discover city and instrument photo metadata
+        run: node atlas-automation/discover-photos.mjs
+      - name: Upload candidates for human review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-photo-review
+          path: _atlas_photo_review/photo-candidates.json
+          if-no-files-found: error
+          retention-days: 14
