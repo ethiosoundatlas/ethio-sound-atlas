@@ -5,7 +5,9 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import crypto from 'node:crypto';
 import {publicFetch} from './security.mjs';
-import {renderEvents,renderHomeEvents,renderArchiveEvents} from './render-events.mjs';
+import {renderHomeEvents,renderArchiveEvents} from './render-events.mjs';
+import {renderExperiences} from './render-experiences.mjs';
+import {discoverProviderEvents} from './discover-events.mjs';
 import {stageReviewedMedia} from './render-media.mjs';
 import {refreshNews,createNewsFetcher} from './render-news.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -37,10 +39,10 @@ export function renderStatus(html,payload,now=new Date()){
  return html;
 }
 const sha=raw=>crypto.createHash('sha256').update(raw).digest('hex');
-export async function stage({source=path.join(root,'docs'),target=path.join(root,'_atlas_site'),manifest=path.join(root,'atlas-automation','manifest.json'),fetcher=publicFetch(['www.gov.uk']),now=new Date(),eventFile=path.join(root,'atlas-automation','approved-events.json'),mediaFile=path.join(root,'atlas-automation','approved-media.json'),embedFile=path.join(root,'atlas-automation','approved-embeds.json'),mediaDirectory=path.join(root,'atlas-automation','media'),newsFetcher=null}={}){
+export async function stage({source=path.join(root,'docs'),target=path.join(root,'_atlas_site'),manifest=path.join(root,'atlas-automation','manifest.json'),fetcher=publicFetch(['www.gov.uk']),now=new Date(),eventFile=path.join(root,'atlas-automation','approved-events.json'),mediaFile=path.join(root,'atlas-automation','approved-media.json'),embedFile=path.join(root,'atlas-automation','approved-embeds.json'),mediaDirectory=path.join(root,'atlas-automation','media'),newsFetcher=null,eventDetailsFile=path.join(root,'atlas-automation','approved-event-details.json'),discoveryOptions={}}={}){
  const m=JSON.parse(await fs.readFile(manifest,'utf8'));
  const allowed=Object.keys(m).sort();
- if(!allowed.length||allowed.length>500||allowed.some(n=>!(/^(?:[a-z0-9-]+\.html|styles\.css|client\.js|newsroom\.(?:css|js)|robots\.txt|krar-photo\.jpg|atlas-logo\.svg|atlas-search-index\.js|artist-photo-(?:mulatu\.jpg|emahoy\.png|aster\.jpg|mahmoud\.jpg)|city-photo-(?:addis|washington|london|dubai|toronto|nairobi)-(?:[1-9]|[12][0-9]|30)\.jpg|home-instrument-(?:[1-9]|1[0-9]|20)\.jpg|CNAME|\.nojekyll)$/.test(n))))throw Error('Invalid manifest');
+ if(!allowed.length||allowed.length>500||allowed.some(n=>!(/^(?:[a-z0-9-]+\.html|styles\.css|client\.js|atlas-experience\.js|event-flyer-[a-z0-9-]+\.jpg|newsroom\.(?:css|js)|robots\.txt|krar-photo\.jpg|atlas-logo\.svg|atlas-search-index\.js|artist-photo-(?:mulatu\.jpg|emahoy\.png|aster\.jpg|mahmoud\.jpg)|city-photo-(?:addis|washington|london|dubai|toronto|nairobi)-(?:[1-9]|[12][0-9]|30)\.jpg|home-instrument-(?:[1-9]|1[0-9]|20)\.jpg|CNAME|\.nojekyll)$/.test(n))))throw Error('Invalid manifest');
  const sourceStat=await fs.lstat(source);
  if(!sourceStat.isDirectory()||sourceStat.isSymbolicLink())throw Error('Invalid public source directory');
  const names=(await fs.readdir(source)).sort();
@@ -67,7 +69,11 @@ export async function stage({source=path.join(root,'docs'),target=path.join(root
  const eventStat=await fs.lstat(eventFile);
  if(!eventStat.isFile()||eventStat.isSymbolicLink()||eventStat.size>256*1024)throw Error('Invalid reviewed event file');
  const events=JSON.parse(await fs.readFile(eventFile,'utf8'));
- output.set('events.html',Buffer.from(renderEvents(output.get('events.html').toString('utf8'),events,now)));
+ const detailStat=await fs.lstat(eventDetailsFile);
+ if(!detailStat.isFile()||detailStat.isSymbolicLink()||detailStat.size>256*1024)throw Error('Invalid approved event detail file');
+ const details=JSON.parse(await fs.readFile(eventDetailsFile,'utf8'));
+ const discovery=await discoverProviderEvents({...discoveryOptions,now});
+ renderExperiences(output,events,details,now,discovery);
  output.set('index.html',Buffer.from(renderHomeEvents(output.get('index.html').toString('utf8'),events,now)));
  output.set('archive.html',Buffer.from(renderArchiveEvents(output.get('archive.html').toString('utf8'),events,now)));
  await stageReviewedMedia({output,mediaFile,embedFile,mediaDirectory,now});
@@ -91,5 +97,5 @@ export async function runPublishing(options={},logger=console){
  }
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- process.exitCode=await runPublishing({newsFetcher:createNewsFetcher()});
+ process.exitCode=await runPublishing({newsFetcher:createNewsFetcher(),discoveryOptions:{enabled:process.env.ATLAS_TICKETMASTER_DISCOVERY_ENABLED==='true',key:process.env.ATLAS_TICKETMASTER_API_KEY||''}});
 }

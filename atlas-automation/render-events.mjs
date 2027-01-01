@@ -24,7 +24,7 @@ function eventClock(value,timezone){
 const cutoff=e=>Date.parse(e.end??e.start);
 const expiry=e=>Date.parse(e.reviewed_on+'T00:00:00Z')+MAX_AGE;
 const attrs=e=>' data-event-end="'+new Date(cutoff(e)).toISOString()+'" data-event-expiry="'+new Date(expiry(e)).toISOString()+'"';
-function validate(data,now,archive=false){
+export function validateEvents(data,now,archive=false){
  if(!data||data.schema_version!==1||Object.keys(data).sort().join(',')!=='items,schema_version'||!Array.isArray(data.items)||data.items.length>200)throw Error('Invalid reviewed event schema');
  const ids=new Set(),urls=new Set(),out=[];
  for(const e of data.items){
@@ -36,7 +36,7 @@ function validate(data,now,archive=false){
    !bounded(e.source_url,500)||!safeSource(e))throw Error('Invalid reviewed event record');
   if(ids.has(e.id)||urls.has(e.source_url))throw Error('Duplicate reviewed event');
   ids.add(e.id);urls.add(e.source_url);
-  if(e.status==='approved'&&(archive?cutoff(e)<=now:cutoff(e)>now&&expiry(e)>now))out.push(e);
+  if(e.status==='approved'&&(archive===null||(archive?cutoff(e)<=now:cutoff(e)>now&&expiry(e)>now)))out.push(e);
  }
  return out.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
 }
@@ -48,15 +48,15 @@ function slot(html,open,close,body){
 const empty='<div class="nofeed" data-reviewed-empty><strong>No current reviewed listings.</strong><p>See event providers below or <a href="submit.html">share an event</a>.</p></div>';
 export function renderEvents(html,data,now=new Date()){
  if(!Number.isFinite(now.getTime()))throw Error('Invalid build date');
- const items=validate(data,now.getTime());
+ const items=validateEvents(data,now.getTime());
  const cards=items.map(e=>'<article class="card feature"'+attrs(e)+'><div><span class="pill">'+esc(e.category)+'</span></div><h3>'+esc(e.title)+'</h3><p><strong>'+esc(e.city)+'</strong> · '+esc(e.venue)+'</p><p><time datetime="'+esc(e.start)+'">'+esc(eventClock(e.start,e.timezone))+'</time>'+(e.end?' to <time datetime="'+esc(e.end)+'">'+esc(eventClock(e.end,e.timezone))+'</time>':' · End time not listed')+'</p><p>Organizer: '+esc(e.organizer)+'</p><p class="muted">Source: '+esc(e.source)+' · Listing reviewed '+esc(e.reviewed_on)+'</p><a href="'+esc(e.source_url)+'" target="_blank" rel="noopener noreferrer">Original event listing ↗</a></article>').join('');
  const body='<section class="section" data-reviewed-events><div class="section-head"><div><h2>Upcoming events</h2><p><span data-reviewed-count>'+items.length+' current listing'+(items.length===1?'':'s')+'</span> · Confirm availability and changes with the organizer.</p></div></div><div class="grid">'+cards+'</div>'+empty.replace('data-reviewed-empty','data-reviewed-empty'+(items.length?' hidden':''))+'<p class="muted spaced">Listings are reviewed against original sources and expire after seven days without review, at the event end, or at the start time when no end is listed.</p></section>';
  return slot(html,OPEN,CLOSE,body);
 }
 export function renderHomeEvents(html,data,now=new Date()){
  if(!Number.isFinite(now.getTime()))throw Error('Invalid build date');
- const items=validate(data,now.getTime()).slice(0,3);
- const cards=items.map(e=>'<a href="events.html" class="event-preview"'+attrs(e)+'><time datetime="'+esc(e.start)+'">'+esc(new Intl.DateTimeFormat('en-US',{timeZone:e.timezone,month:'short',day:'numeric',year:'numeric'}).format(new Date(e.start)))+'</time><strong>'+esc(e.title)+'</strong><small>'+esc(e.city)+'</small></a>').join('');
+ const items=validateEvents(data,now.getTime()).slice(0,3);
+ const cards=items.map(e=>'<a href="event.html#event-'+esc(e.id)+'" class="event-preview"'+attrs(e)+'><time datetime="'+esc(e.start)+'">'+esc(new Intl.DateTimeFormat('en-US',{timeZone:e.timezone,month:'short',day:'numeric',year:'numeric'}).format(new Date(e.start)))+'</time><strong>'+esc(e.title)+'</strong><small>'+esc(e.city)+'</small></a>').join('');
  const body='<div class="event-preview-list" data-reviewed-events>'+cards+'<p class="muted" data-reviewed-empty'+(items.length?' hidden':'')+'>See <a href="events.html">the events page</a> for current sources or share a listing.</p></div>';
  return slot(html,'<!--ESA_HOME_EVENTS_START-->','<!--ESA_HOME_EVENTS_END-->',body);
 }
@@ -64,7 +64,7 @@ export function renderHomeEvents(html,data,now=new Date()){
 // Archive only source-reviewed listings whose original end (or start when no end exists) has passed.
 export function renderArchiveEvents(html,data,now=new Date()){
  if(!Number.isFinite(now.getTime()))throw Error('Invalid build date');
- const items=validate(data,now.getTime(),true).reverse();
- const cards=items.map(e=>'<article class="card"><span class="pill">Past scheduled listing</span><h3>'+esc(e.title)+'</h3><p>'+esc(e.city)+' · '+esc(e.venue)+'</p><p><time datetime="'+esc(e.start)+'">'+esc(eventClock(e.start,e.timezone))+'</time></p><p class="muted">Original source: '+esc(e.source)+' · reviewed '+esc(e.reviewed_on)+'</p><a href="'+esc(e.source_url)+'" target="_blank" rel="noopener noreferrer">Original event listing ↗</a></article>').join('');
+ const items=validateEvents(data,now.getTime(),true).reverse();
+ const cards=items.map(e=>'<article class="card"><span class="pill">Past scheduled listing</span><h3><a href="event.html#event-'+esc(e.id)+'">'+esc(e.title)+'</a></h3><p>'+esc(e.city)+' · '+esc(e.venue)+'</p><p><time datetime="'+esc(e.start)+'">'+esc(eventClock(e.start,e.timezone))+'</time></p><p class="muted">Original source: '+esc(e.source)+' · reviewed '+esc(e.reviewed_on)+'</p><a href="'+esc(e.source_url)+'" target="_blank" rel="noopener noreferrer">Original event listing ↗</a></article>').join('');
  return slot(html,'<!--ESA_ARCHIVE_EVENTS_START-->','<!--ESA_ARCHIVE_EVENTS_END-->',items.length?'<div class="grid">'+cards+'</div>':'<p class="notice">No past reviewed event listings are available yet.</p>');
 }

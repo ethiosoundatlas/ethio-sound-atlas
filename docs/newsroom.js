@@ -15,7 +15,7 @@
   let explicitEmpty=false;
   if(front)front.hidden=filtered;
   for(const card of cards){
-   if((!topic||card.dataset.newsCategory===topic)&&(!area||card.dataset.newsRegion===area)&&(!query||card.textContent.toLocaleLowerCase().includes(query))){
+   if((!topic||card.dataset.newsCategory===topic)&&(!area||card.dataset.newsRegion===area)&&(!query||(card.dataset.searchText||card.textContent.toLocaleLowerCase()).includes(query))){
     matched.add(card);
     if(filtered||card.dataset.newsFeatured!=='true')eligible.add(card);
    }
@@ -28,7 +28,7 @@
     if(!isExpanded)entries.slice(limit).forEach(card=>card.hidden=true);
     more.hidden=!canExpand;
     more.setAttribute('aria-expanded',String(canExpand&&isExpanded));
-    more.textContent=isExpanded?'Show fewer headlines':'View '+(entries.length-limit)+' more headline'+(entries.length-limit===1?'':'s');
+    more.textContent=!canExpand?'View more':isExpanded?'Show fewer headlines':'View '+(entries.length-limit)+' more headline'+(entries.length-limit===1?'':'s');
    }
    section.hidden=!entries.length;
    const count=section.querySelector('[data-news-count]');
