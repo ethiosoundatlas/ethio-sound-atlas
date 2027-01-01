@@ -777,3 +777,10 @@ const AtlasPlayback=(()=>{
  show(Math.floor(Math.random()*slides.length));controls.hidden=false;state();
  setInterval(()=>{if(!paused&&!document.hidden&&!hover&&!focus&&Date.now()>=hold)show(index+1)},7500);
 })();
+
+// Shared local event, collection and sharing tools.
+if(document.head&&typeof document.createElement==='function'){
+ const experienceScript=document.createElement('script');
+ experienceScript.src='atlas-experience.js?v=370';
+ document.head.append(experienceScript);
+}

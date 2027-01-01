@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "habesha-nye-continent-dc-2026",
+      "address": "1110 Vermont Ave NW, Washington, DC 20005, USA",
+      "organizer_url": "https://posh.vip/g/et-nation",
+      "performers": [
+        {"name": "Sora Prince", "url": "https://www.instagram.com/djsora_prince/"},
+        {"name": "Lucky", "url": "https://www.instagram.com/lucky_ambis/"},
+        {"name": "TE", "url": "https://www.instagram.com/te.worldmusic/"}
+      ],
+      "flyer": null
+    }
+  ]
+}
